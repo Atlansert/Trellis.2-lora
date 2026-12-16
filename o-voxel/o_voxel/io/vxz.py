@@ -98,10 +98,10 @@ def _decompress(data: bytes, algo: Literal['none', 'deflate', 'lzma', 'zstd'], l
 def read_vxz_info(file) -> Dict:
     """
     Read the header of a VXZ file without decompressing the binary data.
-
+    
     Args:
         file_path: Path or file-like object to the VXZ file.
-
+        
     Returns:
         Dict: the header of the VXZ file.
     """
@@ -110,11 +110,11 @@ def read_vxz_info(file) -> Dict:
             file_data = f.read()
     else:
         file_data = file.read()
-
+        
     assert file_data[:3] == b'VXZ', "Invalid file type"
     version = file_data[3]
     assert version == 0, "Invalid file version"
-
+    
     bin_start = struct.unpack('>I', file_data[4:8])[0]
     structure_data = json.loads(file_data[8:bin_start].decode())
     return structure_data
@@ -123,11 +123,11 @@ def read_vxz_info(file) -> Dict:
 def read_vxz(file, num_threads: int = -1) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
     """
     Read a VXZ file containing voxels.
-
+    
     Args:
         file_path: Path or file-like object to the VXZ file.
         num_threads: the number of threads to use for reading the file.
-
+        
     Returns:
         torch.Tensor: the coordinates of the voxels.
         Dict[str, torch.Tensor]: the attributes of the voxels.
@@ -137,24 +137,24 @@ def read_vxz(file, num_threads: int = -1) -> Union[torch.Tensor, Dict[str, torch
             file_data = f.read()
     else:
         file_data = file.read()
-
+        
     num_threads = num_threads if num_threads > 0 else os.cpu_count()
-
+    
     # Parse header
     assert file_data[:3] == b'VXZ', "Invalid file type"
     version = file_data[3]
     assert version == 0, "Invalid file version"
-
+    
     bin_start = struct.unpack('>I', file_data[4:8])[0]
     structure_data = json.loads(file_data[8:bin_start].decode())
     bin_data = file_data[bin_start:]
-
+    
     # Decode chunks
     chunk_size = structure_data['chunk_size']
     chunk_depth = np.log2(chunk_size)
     assert chunk_depth.is_integer(), f"Chunk size must be a power of 2, got {chunk_size}"
     chunk_depth = int(chunk_depth)
-
+    
     def worker(chunk_info):
         decompressed = {}
         chunk_data = bin_data[chunk_info['ptr'][0]:chunk_info['ptr'][0]+chunk_info['ptr'][1]]
@@ -165,14 +165,14 @@ def read_vxz(file, num_threads: int = -1) -> Union[torch.Tensor, Dict[str, torch
         svo = torch.tensor(np.frombuffer(decompressed['svo'], dtype=np.uint8))
         morton_code = _C.decode_sparse_voxel_octree_cpu(svo, chunk_depth)
         coord = decode_seq(morton_code.int()).cpu()
-
+        
         # deinterleave attributes
         if structure_data['attr_interleave'] == 'none':
             all_attr = []
             for k, chs in structure_data['attr']:
                 for i in range(chs):
                     all_attr.append(torch.tensor(decompressed[f'{k}_{i}']))
-            all_attr = torch.stack(all_attr, dim=1)
+            all_attr = torch.stack(all_attr, dim=1)     
         elif structure_data['attr_interleave'] == 'as_is':
             all_attr = []
             for k, chs in structure_data['attr']:
@@ -181,7 +181,7 @@ def read_vxz(file, num_threads: int = -1) -> Union[torch.Tensor, Dict[str, torch
         elif structure_data['attr_interleave'] == 'all':
             all_chs = sum(chs for k, chs in structure_data['attr'])
             all_attr = decompressed['attr'].reshape(-1, all_chs)
-
+        
         # unfilter
         if structure_data['filter'] == 'none':
             pass
@@ -189,7 +189,7 @@ def read_vxz(file, num_threads: int = -1) -> Union[torch.Tensor, Dict[str, torch
             all_attr = _C.decode_sparse_voxel_octree_attr_parent_cpu(svo, chunk_depth, all_attr)
         elif structure_data['filter'] == 'neighbor':
             all_attr = _C.decode_sparse_voxel_octree_attr_neighbor_cpu(coord, chunk_size, all_attr)
-
+        
         # final
         attr = {}
         ch = 0
@@ -200,13 +200,13 @@ def read_vxz(file, num_threads: int = -1) -> Union[torch.Tensor, Dict[str, torch
             'coord': coord,
             'attr': attr,
         }
-
+            
     if num_threads == 1:
         chunks = [worker(info) for info in structure_data['chunks']]
     else:
         with ThreadPoolExecutor(max_workers=num_threads) as executor:
             chunks = list(executor.map(worker, structure_data['chunks']))
-
+    
     # Combine chunks
     coord = []
     attr = {k: [] for k, _ in structure_data['attr']}
@@ -233,7 +233,7 @@ def write_vxz(
 ):
     """
     Write a VXZ file containing voxels.
-
+    
     Args:
         file: Path or file-like object to the VXZ file.
         coord: the coordinates of the voxels.
@@ -250,10 +250,10 @@ def write_vxz(
         assert coord.shape[0] == v.shape[0], f"Number of coordinates and attributes do not match for key {k}"
         assert v.dtype == torch.uint8, f"Attributes must be uint8, got {v.dtype} for key {k}"
     assert attr_interleave in ['none', 'as_is', 'all'], f"Invalid attr_interleave value: {attr_interleave}"
-
+    
     compression_level = compression_level or DEFAULT_COMPRESION_LEVEL[compression]
     num_threads = num_threads if num_threads > 0 else os.cpu_count()
-
+    
     file_info = {
         'num_voxel': coord.shape[0],
         'chunk_size': chunk_size,
@@ -268,16 +268,16 @@ def write_vxz(
         'chunks': [],
     }
     bin_data = b''
-
+    
     # Split into chunks
     chunk_depth = np.log2(chunk_size)
     assert chunk_depth.is_integer(), f"Chunk size must be a power of 2, got {chunk_size}"
     chunk_depth = int(chunk_depth)
-
-    chunk_coord = coord // chunk_size
+    
+    chunk_coord = coord // chunk_size 
     coord = coord % chunk_size
     unique_chunk_coord, inverse = torch.unique(chunk_coord, dim=0, return_inverse=True)
-
+    
     chunks = []
     for idx, chunk_xyz in enumerate(unique_chunk_coord.tolist()):
         chunk_mask = (inverse == idx)
@@ -286,7 +286,7 @@ def write_vxz(
             'coord': coord[chunk_mask],
             'attr': {k: v[chunk_mask] for k, v in attr.items()},
         })
-
+    
     # Compress each chunk
     with ThreadPoolExecutor(max_workers=num_threads) as executor:
         def worker(chunk):
@@ -299,7 +299,7 @@ def write_vxz(
             attr = torch.cat([v.cpu()[sorted_idx] for v in chunk['attr'].values()], dim=1)
             svo = _C.encode_sparse_voxel_octree_cpu(morton_code, chunk_depth)
             svo_bytes = _compress(svo.numpy().tobytes(), compression, compression_level)
-
+            
             # filter
             if filter == 'none':
                 attr = attr.numpy()
@@ -307,7 +307,7 @@ def write_vxz(
                 attr = _C.encode_sparse_voxel_octree_attr_parent_cpu(svo, chunk_depth, attr).numpy()
             elif filter == 'neighbor':
                 attr = _C.encode_sparse_voxel_octree_attr_neighbor_cpu(coord, chunk_size, attr).numpy()
-
+            
             # interleave attributes
             attr_bytes = {}
             if attr_interleave == 'none':
@@ -323,36 +323,36 @@ def write_vxz(
                     ch += chs
             elif attr_interleave == 'all':
                 attr_bytes['attr'] = _compress(attr.tobytes(), compression, compression_level)
-
+            
             ## buffer for each chunk
-            chunk_info = {'idx': chunk['idx']}
+            chunk_info = {'idx': chunk['idx']}            
             bin_data = b''
-
+            
             ### svo
             chunk_info['svo'] = [len(bin_data), len(svo_bytes)]
             bin_data += svo_bytes
-
+            
             ### attr
             for k, v in attr_bytes.items():
                 chunk_info[k] = [len(bin_data), len(v)]
                 bin_data += v
-
+            
             return chunk_info, bin_data
-
+            
         chunks = list(executor.map(worker, chunks))
-
+    
     for chunk_info, chunk_data in chunks:
         chunk_info['ptr'] = [len(bin_data), len(chunk_data)]
         bin_data += chunk_data
         file_info['chunks'].append(chunk_info)
-
+        
     file_info['compressed_size'] = len(bin_data)
     file_info['compress_ratio'] = file_info['raw_size'] / file_info['compressed_size']
-
+    
     # File parts
     structure_data = json.dumps(file_info).encode()
     header = b'VXZ\x00' + struct.pack('>I', len(structure_data) + 8)
-
+    
     # Write to file
     if isinstance(file, str):
         with open(file, 'wb') as f:

@@ -1,0 +1,99 @@
+{
+  "schema": "trellis.doc-cleanup-20261015.v1",
+  "deleted": [
+    {
+      "path": "AUDIT_lora_20261009.md",
+      "status": "deleted",
+      "bytes": 8813,
+      "sha256": "461ff1e587f62c823007fc1e2c3bbb18fc607439ba7b6709939231237750994a",
+      "reason": "superseded LoRA audit (2026-10-10)"
+    },
+    {
+      "path": "FULL_AUDIT_20261013.md",
+      "status": "deleted",
+      "bytes": 19544,
+      "sha256": "f14dbfbaa770394ef029e999d1e903360e38326e1ed09cf25711bd538f94a751",
+      "reason": "superseded full audit; replaced by DATA_RECHECK_20261015.md"
+    },
+    {
+      "path": "HANDOFF.md",
+      "status": "deleted",
+      "bytes": 30996,
+      "sha256": "10613e119ed5604b1a171d59fbd5b0f0adc60c0625b46776a4d54651d5910ba5",
+      "reason": "superseded handoff for an earlier phase"
+    },
+    {
+      "path": "HANDOFF_NEXT_20261012.md",
+      "status": "deleted",
+      "bytes": 28050,
+      "sha256": "c49b2ddd14f7a86d18f4d893b1d8c379e1d5a7e21788be298120b1b4af55aee3",
+      "reason": "superseded handoff for an earlier phase"
+    },
+    {
+      "path": "REPORT_20261010_lora_dinov3_rebuild.md",
+      "status": "deleted",
+      "bytes": 72913,
+      "sha256": "f94ac0277175a8abd4eba1c120c360b60be3c9ffe10d2a2840df7ba781dba943",
+      "reason": "superseded rebuild report"
+    },
+    {
+      "path": "TRELLIS2_DATA_REMEDIATION_PLAN_20261014.md",
+      "status": "deleted",
+      "bytes": 22522,
+      "sha256": "e035e3c21b9909c32dcf4fbe7909c88a712aa7fff6d0b60f9b4d75516272ed8b",
+      "reason": "plan already executed; superseded by current pool state"
+    },
+    {
+      "path": "TRELLIS2_MULTI_AGENT_COMMAND_GUIDE_20261014.md",
+      "status": "deleted",
+      "bytes": 13630,
+      "sha256": "d9789948e28a181be6f1f3a4cf6a905efaf5f5a5216797bc9e618db294645a1c",
+      "reason": "multi-agent command guide no longer used"
+    },
+    {
+      "path": "diagnostics/pool_verify_v2/DATA_UPDATE_CHECK_AND_PLAN.md",
+      "status": "deleted",
+      "bytes": 9096,
+      "sha256": "e8dd3fa923820a619364be5199ec70f4daa96a0d6805d4af1317ff38e1d254d3",
+      "reason": "contains the withdrawn mirror/root_world conclusions"
+    },
+    {
+      "path": "diagnostics/pool_screen_v1/POOL_SCREEN_RESULT.md",
+      "status": "deleted",
+      "bytes": 5811,
+      "sha256": "9d76cbca07ffd05f53164ef903f5c689e2dd0bd19766e4403ef7e6e434ca003b",
+      "reason": "screening of the pre-rebuild pool; superseded"
+    },
+    {
+      "path": "diagnostics/pool_screen_v1/CLEANUP_AND_AXIS_REPORT.md",
+      "status": "deleted",
+      "bytes": 5418,
+      "sha256": "cba8199d046abb6d29199ee1206f26503fc6b538fded810b2331bd9e6a9a6bce",
+      "reason": "pre-rebuild cleanup report; superseded"
+    },
+    {
+      "path": "diagnostics/dedup_20261015/DEDUP_AND_REVIEW_SHORTLIST.md",
+      "status": "deleted",
+      "bytes": 5426,
+      "sha256": "d9ee748a553a55970a439dea725a749ab0452c648fae15303dedbfa25972e5bc",
+      "reason": "duplicate of the root report DEDUP_AND_REVIEW_20261015.md"
+    },
+    {
+      "path": "diagnostics/recheck_20261015_readonly_v1/FINAL_RECHECK_REPORT.md",
+      "status": "deleted",
+      "bytes": 7588,
+      "sha256": "9c855fe0149d9bb5330f9ea04f74a4ee5f6228b21c4b33b50e61b551023ce576",
+      "reason": "duplicate of the root report DATA_RECHECK_20261015.md"
+    }
+  ],
+  "kept_root_docs": [
+    "DATA_RECHECK_20261015.md",
+    "DEDUP_AND_REVIEW_20261015.md",
+    "POOL_CLEANUP_RESULT_20261015.md",
+    "PROJECT_CODE_GUIDE.md",
+    "README.md",
+    "REPO_NOTES.md",
+    "SECURITY.md"
+  ],
+  "note": "deleted copies are recorded by name, size and sha256; content is superseded by the current status document"
+}

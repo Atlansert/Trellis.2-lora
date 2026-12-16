@@ -1,0 +1,230 @@
+{
+  "schema": "trellis.eval-e2e3e4.v1",
+  "run_dir": "/data/lzx/TRELLIS.2/diagnostics/eval_pool1302_v1/holdout40",
+  "metrics_sha256": "92b63b7f7179b12f15f97b45229280790c16754ec192976ae56b456e811a1fd5",
+  "e4_index_sha256": "3eb828a0dc7f5c2e20141112bc2a46c34a705d9939f1c92d218f589f054277ff",
+  "weights": {
+    "ss_lora": {
+      "path": "/data/lzx/TRELLIS.2/results/pool1302_ss_flow_lora_64_canon_axis10/ckpts/denoiser_ema0.9999_step0020000.pt",
+      "sha256": "6805ba80be18293fa85d1e61e51086ab0f6f5202851d56564c28a22e0af88289"
+    },
+    "shape_lora": {
+      "path": "/data/lzx/TRELLIS.2/results/pool1302_shape_flow_lora_1024_v2/ckpts/denoiser_ema0.9999_step0020000.pt",
+      "sha256": "b5bff039574623ee1df587d7b412e7c35c2ab30bb14254746781e1f79a0a5831"
+    }
+  },
+  "samplers": {
+    "ss_steps": 12,
+    "shape_steps": 12,
+    "tex_steps": 12
+  },
+  "n_objects": 40,
+  "e2_reconstruction": {
+    "base": {
+      "n": 40,
+      "success": 40,
+      "failed": 0,
+      "all_finite": true,
+      "longest_index_hist": {
+        "0": 4,
+        "1": 36
+      },
+      "offangle_median": 0.9711125618814697,
+      "offangle_p95": 89.98757281074556,
+      "offangle_max": 89.99771963977459,
+      "orientation_failures": 4
+    },
+    "pool1302": {
+      "n": 40,
+      "success": 40,
+      "failed": 0,
+      "all_finite": true,
+      "longest_index_hist": {
+        "1": 40
+      },
+      "offangle_median": 0.9285480816744343,
+      "offangle_p95": 2.497452583733308,
+      "offangle_max": 3.15666758060598,
+      "orientation_failures": 0
+    },
+    "note": "full 1024 pipeline (SS flow -> shape flow -> shape decoder); texture sampling disabled (0 steps) because every metric here is geometric and texture does not affect it"
+  },
+  "e3_geometry": {
+    "chamfer_summary": {
+      "n": 40,
+      "base_mean": 0.029138642298323036,
+      "lora_mean": 0.006934321926247844,
+      "base_median": 0.009982504113229384,
+      "lora_median": 0.005761895647655634,
+      "delta_mean": -0.022204320372075197,
+      "delta_median": -0.0037973017251955675,
+      "lora_better_count": 38,
+      "base_better_count": 2,
+      "lora_better_fraction": 0.95,
+      "method_note": "symmetric Chamfer on area-weighted surface samples; GT=canonical_geometry.npz; similarity transform only (no rotation/mirror/ICP)"
+    },
+    "orientation": {
+      "base_failures": 4,
+      "base_failure_oids": [
+        "aef5c0d71a0555c1",
+        "5f57764f9b92473a",
+        "ee4a54ce6008dcdb",
+        "41f090eff10a2a5e"
+      ],
+      "pool1302_failures": 0,
+      "pool1302_failure_oids": [],
+      "criterion": "longest AABB axis must be index 1 (length) under raw axes (depth,length,up)"
+    },
+    "lora_worse_than_base": [
+      {
+        "oid": "d8097f34b8dea20b",
+        "name": "a04addde-CR450AF_09_FrontSide_cgt-20260811224914-k5dl8_20260811_225316",
+        "base": 0.00940031613521299,
+        "pool1302": 0.010177544229949313,
+        "delta": 0.0007772280947363226
+      },
+      {
+        "oid": "383bda2e20181ac7",
+        "name": "226_cgt-20260819084901-lln5p_20260819_085532",
+        "base": 0.023024275702245613,
+        "pool1302": 0.029389901868537713,
+        "delta": 0.006365626166292101
+      }
+    ],
+    "largest_improvements": [
+      {
+        "oid": "5f57764f9b92473a",
+        "name": "Concept050_CR200型动车组 FXD1-J0289 武局_P",
+        "base": 0.19079095113387834,
+        "pool1302": 0.006159445141870322,
+        "delta": -0.184631505992008
+      },
+      {
+        "oid": "41f090eff10a2a5e",
+        "name": "009_cgt-20260815002438-ckp6x_20260815_002908",
+        "base": 0.1814817871512341,
+        "pool1302": 0.005044362579799002,
+        "delta": -0.17643742457143508
+      },
+      {
+        "oid": "aef5c0d71a0555c1",
+        "name": "Concept037_CR200型动车组 FXD1-J0232 昆局_P",
+        "base": 0.1812303692767127,
+        "pool1302": 0.009749559677172647,
+        "delta": -0.17148080959954007
+      },
+      {
+        "oid": "ee4a54ce6008dcdb",
+        "name": "187_cgt-20260819051148-5l2vr_20260819_051518",
+        "base": 0.17606180245510905,
+        "pool1302": 0.0061971299797642255,
+        "delta": -0.1698646724753448
+      },
+      {
+        "oid": "c10723492f7eb7ef",
+        "name": "152_cgt-20260819023408-l5zgh_20260819_024141",
+        "base": 0.03942322688550112,
+        "pool1302": 0.007561883046117641,
+        "delta": -0.03186134383938348
+      }
+    ],
+    "method": "symmetric Chamfer on area-weighted surface samples; GT=canonical_geometry.npz; similarity transform only (no rotation/mirror/ICP)",
+    "gt_source": "data_for_train/<object>/canonical_geometry.npz (same canonical frame as training targets)"
+  },
+  "e4_visual": {
+    "sheets": [
+      {
+        "path": "diagnostics/eval_pool1302_v1/e4_worst/e4_worst_0000.png",
+        "sha256": "7d2ae7638de792b8374e6f430c5c6bf0499577a6d16ef32d4d5fb641dada0b3b",
+        "objects": [
+          "383bda2e20181ac7",
+          "d8097f34b8dea20b",
+          "58ab4716e7b36b2d",
+          "a6a6864290ae0ea1",
+          "ddb81eb6d6ec529f",
+          "55d758b11fd44d93",
+          "dde30dc2ba444848",
+          "ad9d18311a044495"
+        ]
+      },
+      {
+        "path": "diagnostics/eval_pool1302_v1/e4_worst/e4_worst_0008.png",
+        "sha256": "5753f9a295fe6117f5a8b11c99b591eb8cb3c6bc134261cb26915b5e43ba2c58",
+        "objects": [
+          "8b95aed38adf031b",
+          "a1b3b84b1336d1bd",
+          "bb2e3a19d08d9a35",
+          "15c5c3e0cfaee4e2",
+          "9b7a68aadbb741c7",
+          "b15ec4f7ead09db3",
+          "6d1d8ed42af348f3",
+          "4ccc78861538ec31"
+        ]
+      },
+      {
+        "path": "diagnostics/eval_pool1302_v1/e4_worst/e4_worst_0016.png",
+        "sha256": "5afa9e22492b3faf2b92ae6a0e85a683ace656cb3fd4fdd1ec85ce3f34976947",
+        "objects": [
+          "137fc403c712bbf3",
+          "c1f9ea4c23066635",
+          "791dae564c48ecdb",
+          "923f8a687460a06f",
+          "de0773ce6172db95",
+          "22cc887645230216",
+          "f95fbfca308c3a6e",
+          "f8b5404155194158"
+        ]
+      },
+      {
+        "path": "diagnostics/eval_pool1302_v1/e4_worst/e4_worst_0024.png",
+        "sha256": "ae7778016c77e5080b3b2d957b39d1a6e6d0fea1f6b08046e11e793839d8628d",
+        "objects": [
+          "516b55a5159d20fe",
+          "f11157709579a5eb",
+          "d76371ef98d4c9dc",
+          "2ba75374d68c85af",
+          "fb61bf8cdbd98cc3",
+          "fa3b70d8f2a355a6",
+          "f172080aa5e4778a",
+          "e9e0d97868097a3c"
+        ]
+      },
+      {
+        "path": "diagnostics/eval_pool1302_v1/e4_worst/e4_worst_0032.png",
+        "sha256": "548ab77a0f35df12bf39ef02eb032e319735c314cddc56d5bc5c5d17adef65b9",
+        "objects": [
+          "ccf25bbb90854401",
+          "6296713b8bdf5008",
+          "370d7f11846769e8",
+          "c10723492f7eb7ef",
+          "ee4a54ce6008dcdb",
+          "aef5c0d71a0555c1",
+          "41f090eff10a2a5e",
+          "5f57764f9b92473a"
+        ]
+      }
+    ],
+    "order": "worst",
+    "camera": "fixed side view: horiz=raw idx1 (length), vert=raw idx2 (up); depth=raw idx0",
+    "transform": "translate + uniform scale only; no rotation, no mirror, no ICP",
+    "purpose": "human review; E4 deliberately emits NO automatic verdict"
+  },
+  "verdict": {
+    "e2": "PASS",
+    "e3_chamfer": "LoRA better",
+    "e3_orientation": "PASS (LoRA 0 failures)",
+    "e4": "requires human review of the PNG sheets"
+  },
+  "not_claimed": [
+    "training_approved",
+    "quality_acceptance",
+    "texture/PBR quality (texture targets were deliberately postponed)",
+    "generalization beyond this domain (all objects are train-form rolling stock)"
+  ],
+  "limits": [
+    "sample size 40 of 156 holdout objects (stable hash-order sampling, seedable)",
+    "Chamfer uses area-weighted surface samples (20k each), not exact triangle distance",
+    "GT is canonical_geometry.npz, the same source the training targets were encoded from, so E3 measures fidelity to that frame, not absolute real-world correctness",
+    "similarity transform only (translate + uniform scale); no ICP, no rotation search"
+  ]
+}

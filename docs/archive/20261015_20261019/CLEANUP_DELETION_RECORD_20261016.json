@@ -1,0 +1,286 @@
+{
+  "schema": "trellis.cleanup-deletion.v1",
+  "executed_utc": "2026-10-16T08:07:37.437138+00:00",
+  "approved_by_user": "m01310 「清除A1和A2」",
+  "manifest": "CLEANUP_MANIFEST_20261016.md (sha256 9be12d5fadd499c68fd84037864d2ffa645d338c1926f769d2d9a488665eaffa)",
+  "scope": "ONLY groups A1 and A2; B/C/D untouched, no other file removed",
+  "rule": "SS lora keep <=40k; shape flow lora keep <=30k; tex flow lora keep <=30k; delete weight files above",
+  "deleted_count": 39,
+  "freed_bytes": 83408778283,
+  "freed_gib": 77.68,
+  "files": [
+    {
+      "group": "A1",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_flow_512_lora/ckpts/denoiser_ema0.9999_step0040000.pt",
+      "size_bytes": 5188009133,
+      "mtime": "2026-09-10T21:30:27.862839",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A1",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_flow_512_lora/ckpts/denoiser_step0040000.pt",
+      "size_bytes": 5187999609,
+      "mtime": "2026-09-10T21:30:25.146853",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A1",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_flow_512_lora/ckpts/misc_step0040000.pt",
+      "size_bytes": 37620113,
+      "mtime": "2026-09-10T21:30:22.446866",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A1",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_flow_512_lora/ckpts/denoiser_ema0.9999_step0050000.pt",
+      "size_bytes": 5188009133,
+      "mtime": "2026-09-10T22:49:58.123042",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A1",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_flow_512_lora/ckpts/denoiser_step0050000.pt",
+      "size_bytes": 5187999609,
+      "mtime": "2026-09-10T22:49:55.011095",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A1",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_flow_512_lora/ckpts/misc_step0050000.pt",
+      "size_bytes": 37620241,
+      "mtime": "2026-09-10T22:49:52.839132",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A1",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_flow_512_lora/ckpts/denoiser_ema0.9999_step0060000.pt",
+      "size_bytes": 5188009133,
+      "mtime": "2026-09-11T00:07:31.137462",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A1",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_flow_512_lora/ckpts/denoiser_step0060000.pt",
+      "size_bytes": 5187999609,
+      "mtime": "2026-09-11T00:07:28.249506",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A1",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_flow_512_lora/ckpts/misc_step0060000.pt",
+      "size_bytes": 37620113,
+      "mtime": "2026-09-11T00:07:25.721544",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_ema0.9999_step0040000.pt",
+      "size_bytes": 2603598053,
+      "mtime": "2026-09-11T20:15:50.972342",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_step0040000.pt",
+      "size_bytes": 2594249649,
+      "mtime": "2026-09-11T20:15:48.684391",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/misc_step0040000.pt",
+      "size_bytes": 18941457,
+      "mtime": "2026-09-11T20:15:48.272399",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_ema0.9999_step0050000.pt",
+      "size_bytes": 2603598053,
+      "mtime": "2026-09-11T21:15:05.321847",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_step0050000.pt",
+      "size_bytes": 2594249649,
+      "mtime": "2026-09-11T21:15:01.521894",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/misc_step0050000.pt",
+      "size_bytes": 18941457,
+      "mtime": "2026-09-11T21:15:02.113887",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_ema0.9999_step0060000.pt",
+      "size_bytes": 2603598053,
+      "mtime": "2026-09-11T22:15:38.052915",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_step0060000.pt",
+      "size_bytes": 2594249649,
+      "mtime": "2026-09-11T22:15:35.032969",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/misc_step0060000.pt",
+      "size_bytes": 18941457,
+      "mtime": "2026-09-11T22:15:34.764973",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_ema0.9999_step0070000.pt",
+      "size_bytes": 2603598053,
+      "mtime": "2026-09-11T23:13:21.748466",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_step0070000.pt",
+      "size_bytes": 2594249649,
+      "mtime": "2026-09-11T23:13:19.712494",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/misc_step0070000.pt",
+      "size_bytes": 18941457,
+      "mtime": "2026-09-11T23:13:18.972504",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_ema0.9999_step0080000.pt",
+      "size_bytes": 2603598053,
+      "mtime": "2026-09-12T00:08:08.986866",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_step0080000.pt",
+      "size_bytes": 2594249649,
+      "mtime": "2026-09-12T00:08:06.894875",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/misc_step0080000.pt",
+      "size_bytes": 18941457,
+      "mtime": "2026-09-12T00:08:05.698880",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_ema0.9999_step0090000.pt",
+      "size_bytes": 2603598053,
+      "mtime": "2026-09-12T01:01:59.328405",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_step0090000.pt",
+      "size_bytes": 2594249649,
+      "mtime": "2026-09-12T01:01:57.620430",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/misc_step0090000.pt",
+      "size_bytes": 18941457,
+      "mtime": "2026-09-12T01:01:56.732443",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_ema0.9999_step0100000.pt",
+      "size_bytes": 2603598053,
+      "mtime": "2026-09-12T01:55:52.885590",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_step0100000.pt",
+      "size_bytes": 2594249649,
+      "mtime": "2026-09-12T01:55:50.677617",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/misc_step0100000.pt",
+      "size_bytes": 18941457,
+      "mtime": "2026-09-12T01:55:50.365621",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_ema0.9999_step0110000.pt",
+      "size_bytes": 2603598053,
+      "mtime": "2026-09-12T02:49:47.870277",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_step0110000.pt",
+      "size_bytes": 2594249649,
+      "mtime": "2026-09-12T02:49:46.026311",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/misc_step0110000.pt",
+      "size_bytes": 18941457,
+      "mtime": "2026-09-12T02:49:45.246325",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_ema0.9999_step0120000.pt",
+      "size_bytes": 2603598053,
+      "mtime": "2026-09-12T03:43:53.388349",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_step0120000.pt",
+      "size_bytes": 2594249649,
+      "mtime": "2026-09-12T03:43:51.444372",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/misc_step0120000.pt",
+      "size_bytes": 18941457,
+      "mtime": "2026-09-12T03:43:50.780380",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_ema0.9999_step0130000.pt",
+      "size_bytes": 2603598053,
+      "mtime": "2026-09-12T04:40:36.326125",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/denoiser_step0130000.pt",
+      "size_bytes": 2594249649,
+      "mtime": "2026-09-12T04:40:33.806182",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    },
+    {
+      "group": "A2",
+      "path": "/data/lzx/TRELLIS.2/results/multiview_1186_tex_flow_lora_1024/ckpts/misc_step0130000.pt",
+      "size_bytes": 18941457,
+      "mtime": "2026-09-12T04:40:33.374191",
+      "sha256_note": "not hashed (deleted by approval; size+mtime recorded)"
+    }
+  ]
+}

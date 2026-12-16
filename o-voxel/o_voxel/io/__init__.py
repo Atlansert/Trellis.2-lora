@@ -8,10 +8,10 @@ from .vxz import *
 def read(file_path: str) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
     """
     Read a file containing voxels.
-
+    
     Args:
         file_path: Path to the file.
-
+        
     Returns:
         torch.Tensor: the coordinates of the voxels.
         Dict[str, torch.Tensor]: the attributes of the voxels.
@@ -24,12 +24,12 @@ def read(file_path: str) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
         return read_vxz(file_path)
     else:
         raise ValueError(f"Unsupported file type {file_path}")
-
-
+    
+    
 def write(file_path: str, coord: torch.Tensor, attr: Dict[str, torch.Tensor], **kwargs):
     """
     Write a file containing voxels.
-
+    
     Args:
         file_path: Path to the file.
         coord: the coordinates of the voxels.

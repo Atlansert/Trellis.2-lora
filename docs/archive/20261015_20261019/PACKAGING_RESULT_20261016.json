@@ -1,0 +1,108 @@
+{
+ "schema": "trellis.pool1302-packaging-result.v1",
+ "date": "2026-10-16",
+ "training_approved": false,
+ "package": {
+  "root": "/data/lzx/TRELLIS.2/training_data/pool1302",
+  "train_objects": 1146,
+  "holdout_objects": 156,
+  "total_objects": 1302,
+  "bytes_train": 3758096384,
+  "bytes_total_measured_gb": 3.9,
+  "render_bytes_copied_gb": 3.13,
+  "id_rule": "sha256(mesh_textured_pbr.glb)[:16]",
+  "id_matches_manifest_prefix": 1302,
+  "id_collisions": 0
+ },
+ "provenance_hashes": {
+  "pool_manifest_sha256": "f2f0620c20132b877df97c9fbb26da8c003fb4c5eb9676f5e0d9b84c89dadf73",
+  "pool_validation_sha256": "ca5c4a179914b7afa8cfc7e1835d663e7c3136bc092f3e6a89d5c02a3b9c243d",
+  "split_proposal_sha256": "d5f5e627f282bc47fcb700edf18735d2d6bcf3ccd66278eafcf488aa4d4f1bfd",
+  "view_cache_sha256": "f961f6c9318f57d4a8a3ec9293fb02633612449c0e50a64c5a1bee629f278d82",
+  "view_selection_sha256": "45dedeabc9de413104a3e3b1e1ab56675beb191ea713ab277622f58496967da8",
+  "loadcheck_sha256": "3ccd9a37a0910a86be20bf5b315009e1f44978dc35753fb09785d6feb3b162eb",
+  "crosscheck_sha256": "5a21d55c3d4c0977f33f15ff8fae94d8735092e4489b260bbcce5646855cc580",
+  "ss_config_sha256": "2a49ff847b7ee379c0535d9e2bdd102bc67be14c97875a102e3046721efadcd5",
+  "shape_config_sha256": "be35f6afff2a862b1137c604981727d357edcf13b9cebab7057a52c0f18c8371",
+  "ss_config_holdout_sha256": "2b50829723ca6457ec7668bc160a690bab2dc203c05cbee6c6cc6804537c7b86",
+  "crosscheck_script_sha256": "2500175f34be47511e1e8016e80d0a34737a21a02b2392788f67b4bd0c6a0d73",
+  "ss_launcher_sha256": "ee0a0183ab090fb276fcf377fc4e836e1eb9a679b0c19b92be208cd0111c66ef",
+  "shape_launcher_sha256": "f2deac9f8d3a00bcda9f28411bae3e89d5f7a66eda63aec789744ac87a78a45e",
+  "packaging_md_sha256": "10a607a37283e45942dce7ec6cf1b7a52f83e49cdd5d3e52cc7679bbdbbcf167",
+  "builder_sha256_at_emit_time": "ee1dfa158191416b4c81fd8c20339bb5dfa0ad31c1f3c44b0cdc953b95dfc89f",
+  "builder_sha256_current": "9a009f8da37ddce7840509d32690311df2e4f5339459680612b3495f9f63b149"
+ },
+ "verification": {
+  "hash_recheck_problems": 0,
+  "png_checked": 31248,
+  "npz_checked": 2604,
+  "transforms_checked": 1302,
+  "metadata_csv_checked": 10,
+  "dataset_instantiation": {
+   "ss_train": {
+    "objects": 1146,
+    "view_pairs": 2292
+   },
+   "ss_holdout": {
+    "objects": 156,
+    "view_pairs": 312
+   },
+   "shape_train": {
+    "objects": 1146
+   },
+   "shape_holdout": {
+    "objects": 156
+   }
+  },
+  "ss_kept_side_views_per_object_train": {
+   "2": 1146
+  },
+  "note_on_dataset_instantiation": "import-only, CUDA_VISIBLE_DEVICES=6, no kernels launched, no VRAM held",
+  "hash_self_check": "consistent after recording both builder revisions"
+ },
+ "view_offaxis": {
+  "definition": "arccos(|long_axis . camera_right_world_view|)",
+  "long_axis_source": "PCA of ss_support64.npz (pool pipeline convention, index1=length)",
+  "reproduces_legacy": "data_toolkit/build_ss_canonical_contract.py::pose()",
+  "median_abs_delta_vs_legacy_deg": 0.0,
+  "frac_within_0.01deg": 0.707,
+  "legacy_cache_defect": {
+   "views_legacy_called_side_but_actually_offaxis": 676,
+   "objects_affected": 338,
+   "fraction_of_pool": 0.2596,
+   "arbiter": "foreground silhouette aspect ratio from rendered alpha (angle-independent)",
+   "all_verdicts_confirm_recompute": true
+  },
+  "selected_views_histogram": {
+   "2": 1302
+  },
+  "aspect_argmax_inside_selection": 1182,
+  "aspect_conflict_objects": 120,
+  "aspect_conflict_is_by_design": true
+ },
+ "patch_applied": {
+  "file": "diagnostics/data_rebuild_batch_v1/encoding_prepare/batch_encoding_contract.py",
+  "before_sha256": "71f4aea1dbf04df00bf1be2b99808d0bb81bbdca15f3ed879a7acc01075af781",
+  "after_sha256": "d89602dd02e4896416f61258ce11220e166d2dacf490a5c24e77f5ac306768ae",
+  "backup": "batch_encoding_contract.py.prev_20261016",
+  "approved_by_user": true,
+  "change": "checkpoint dependency hashing memoized by (path,size,mtime_ns) via dep_sha(); artifact hashes still uncached",
+  "measured": {
+   "calls": 120,
+   "cold_s": 4.15,
+   "hot_s": 1.5,
+   "per_object_s": [
+    0.0346,
+    0.0125
+   ],
+   "cache_entries": 8
+  },
+  "correction": "the saving is NOT 2.4 TB of duplicate reads; artifact hashing remains the dominant cost",
+  "provenance_impact": "none: this module's hash is not recorded by any pool artifact"
+ },
+ "not_done": [
+  "texture/PBR targets for 962 textured objects (see PENDING_TEXTURE_WORK.md)",
+  "training launch (awaiting instruction)"
+ ],
+ "builder_revision_note": "PACKAGE.json \u7684 source.builder_sha256 = ee1dfa158191416b \u662f emit \u8fd0\u884c\u90a3\u4e00\u523b\u751f\u6210\u4ea7\u7269\u7684\u811a\u672c\u7248\u672c\uff1b\u5176\u540e\u811a\u672c\u53c8\u4fee\u4e86\u4e24\u5904**\u9a8c\u8bc1/\u53d6\u6570**\u7f3a\u9677\uff08selection \u91cc\u6ca1\u6709 angles/aspects \u952e\u5bfc\u81f4 emit \u53d6\u6570\u5931\u8d25\uff1bverify \u7684 counts \u6bd4\u8f83\u628a total \u952e\u4e5f\u7b97\u8fdb\u53bb\u5bfc\u81f4\u5047\u62a5\u9519\uff09\uff0c\u5f53\u524d\u78c1\u76d8\u7248\u672c\u4e3a 9a009f8da37ddce7\u3002\u4e24\u5904\u4fee\u6539\u90fd\u4e0d\u6539\u53d8\u5df2\u843d\u76d8\u4ea7\u7269\uff1aemit \u7684\u4ea7\u7269\u7531 emit-time \u7248\u672c\u5199\u51fa\u5e76\u5df2\u88ab verify \u5168\u91cf\u54c8\u5e0c\u590d\u6838\uff0cverify \u7528\u7684\u662f\u5f53\u524d\u7248\u672c\u3002"
+}

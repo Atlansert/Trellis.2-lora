@@ -23,6 +23,7 @@ LOG="$OUT/run.log"
 
 export CUDA_VISIBLE_DEVICES="$GPU"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+cd "$ROOT"  # FIX 2026-12-11: use absolute ROOT so relative python path works from any cwd
 mkdir -p "$OUT"
 
 if [[ ! -f "$SS_CKPT" ]]; then

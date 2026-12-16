@@ -12,10 +12,10 @@ __all__ = [
 def read_npz(file) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
     """
     Read a NPZ file containing voxels.
-
+    
     Args:
         file_path: Path or file object from which to read the NPZ file.
-
+        
     Returns:
         torch.Tensor: the coordinates of the voxels.
         Dict[str, torch.Tensor]: the attributes of the voxels.
@@ -29,7 +29,7 @@ def read_npz(file) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
 def write_npz(file, coord: torch.Tensor, attr: Dict[str, torch.Tensor], compress=True):
     """
     Write a NPZ file containing voxels.
-
+    
     Args:
         file_path: Path or file object to which to write the NPZ file.
         coord: the coordinates of the voxels.

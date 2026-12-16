@@ -53,7 +53,8 @@ def from_pretrained(path: str):
 
     with open(config_file, 'r') as f:
         config = json.load(f)
-    return globals()[config['name']].from_pretrained(path)
+    # FIX 2026-12-11: trigger lazy __getattr__ instead of raw globals() lookup.
+    return globals()['__getattr__'](config['name']).from_pretrained(path)
 
 
 # For PyLance：仅为静态检查补出显式导入（正常运行时不走这里）

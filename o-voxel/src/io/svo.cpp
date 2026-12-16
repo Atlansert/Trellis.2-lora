@@ -8,10 +8,10 @@
 /**
  * Encode a list of sparse voxel morton codes into a sparse voxel octree
  * NOTE: The input indices must be sorted in ascending order
- *
+ * 
  * @param codes    [N] uint32 tensor containing the morton codes
  * @param depth    The depth of the sparse voxel octree
- *
+ * 
  * @return         uint8 tensor containing the sparse voxel octree
  */
 torch::Tensor encode_sparse_voxel_octree_cpu(
@@ -20,7 +20,7 @@ torch::Tensor encode_sparse_voxel_octree_cpu(
 ) {
     size_t N_leaf = codes.size(0);
     int* codes_data = codes.data_ptr<int>();
-
+    
     std::vector<uint8_t> svo;
     std::vector<uint8_t> stack(depth-1);
     std::vector<uint32_t> insert_stack(depth);
@@ -114,10 +114,10 @@ void decode_sparse_voxel_octree_cpu_recursive(
 
 /**
  * Decode a sparse voxel octree into a list of sparse voxel morton codes
- *
+ * 
  * @param octree   uint8 tensor containing the sparse voxel octree
  * @param depth    The depth of the sparse voxel octree
- *
+ * 
  * @return         [N] uint32 tensor containing the morton codes
  *                 The codes are sorted in ascending order
  */

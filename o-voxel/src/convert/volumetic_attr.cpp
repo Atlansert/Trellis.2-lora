@@ -61,14 +61,14 @@ struct hash<VoxelCoord> {
 
 /**
  * Compute the Normal Tangent and Bitangent vectors for a triangle.
- *
+ * 
  * @param v0 The first vertex of the triangle.
  * @param v1 The second vertex of the triangle.
  * @param v2 The third vertex of the triangle.
  * @param uv0 The texture coordinates of the first vertex.
  * @param uv1 The texture coordinates of the second vertex.
  * @param uv2 The texture coordinates of the third vertex.
- *
+ * 
  * @return A tuple containing:
  *  - t The tangent vector.
  *  - b The bitangent vector.
@@ -113,13 +113,13 @@ static std::tuple<Eigen::Vector3f, Eigen::Vector3f, Eigen::Vector3f, Eigen::Vect
 
 /**
  * Project a point onto a triangle defined by three vertices.
- *
+ * 
  * @param p The point to project.
  * @param a The first vertex of the triangle.
  * @param b The second vertex of the triangle.
  * @param c The third vertex of the triangle.
  * @param n The normal of the triangle.
- *
+ * 
  * @return The projected point represented as barycentric coordinates (u, v, w) and distance from the plane.
  */
 static Eigen::Vector4f project_onto_triangle(
@@ -180,7 +180,7 @@ static std::vector<std::vector<uint8_t>> build_mipmaps(
     int cur_W = W;
     int next_H = cur_H >> 1;
     int next_W = cur_W >> 1;
-    while (next_H > 0 && next_W > 0) {
+    while (next_H > 0 && next_W > 0) {   
         std::vector<uint8_t> next_map(next_H * next_W * C);
         for (int y = 0; y < next_H; y++) {
             for (int x = 0; x < next_W; x++) {
@@ -303,7 +303,7 @@ voxelize_trimesh_pbr_impl(
     const std::vector<int> baseColorTextureFilter,
     const std::vector<int> baseColorTextureWrap,
     const std::vector<float> metallicFactor,
-    const std::vector<uint8_t*> metallicTexture,
+    const std::vector<uint8_t*> metallicTexture,    
     const std::vector<int> H_mtlTex, const std::vector<int> W_mtlTex,
     const std::vector<int> metallicTextureFilter,
     const std::vector<int> metallicTextureWrap,
@@ -478,7 +478,7 @@ voxelize_trimesh_pbr_impl(
                 }
             };
             scan_line_half(start, mid, t[0], t[1], t[2]);
-            scan_line_half(mid, end, t[2], t[1], t[0]);
+            scan_line_half(mid, end, t[2], t[1], t[0]);   
         };
         scan_line_fill(0);
         scan_line_fill(1);
@@ -849,7 +849,7 @@ textured_mesh_to_volumetric_attr_cpu(
     std::vector<float> emissives_vec = std::get<4>(outputs);
     std::vector<float> alphas_vec = std::get<5>(outputs);
     std::vector<float> normals_vec = std::get<6>(outputs);
-
+    
     // Create output tensors
     auto out_coords = torch::from_blob(coords_vec.data(), {static_cast<int64_t>(coords_vec.size() / 3), 3}, torch::kInt32).clone();
     auto out_baseColors = torch::from_blob(baseColors_vec.data(), {static_cast<int64_t>(baseColors_vec.size() / 3), 3}, torch::kFloat32).clone();
@@ -869,3 +869,4 @@ textured_mesh_to_volumetric_attr_cpu(
         out_normals
     );
 }
+

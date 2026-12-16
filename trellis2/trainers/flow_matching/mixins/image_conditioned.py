@@ -69,6 +69,24 @@ class DinoV2FeatureExtractor:
         return patchtokens
     
 
+class DinoV2HubFeatureExtractor(DinoV2FeatureExtractor):
+    """DINOv2 特征提取器（本地 torch.hub source 加载，规避 git pull 超时）。
+
+    前向/to/cuda/cpu 完全继承 DinoV2FeatureExtractor；仅把权重加载改为从
+    本机 ~/.cache/torch/hub/facebookresearch_dinov2_main 以 source='local'
+    读取，权重文件已预置在 ~/.cache/torch/hub/checkpoints/。
+    """
+    def __init__(self, model_name='dinov2_vitl14_reg', image_size=518,
+                 hub_dir='/home/test/.cache/torch/hub/facebookresearch_dinov2_main'):
+        self.model_name = model_name
+        self.image_size = image_size
+        self.model = torch.hub.load(hub_dir, model_name, source='local', pretrained=True)
+        self.model.eval()
+        self.transform = transforms.Compose([
+            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+        ])
+
+
 class DinoV3FeatureExtractor:
     """
     Feature extractor for DINOv3 models.

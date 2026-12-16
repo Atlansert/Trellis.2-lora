@@ -48,7 +48,7 @@ setup(
                 "src/io/filter_neighbor.cpp",
                 # Rasterization functions
                 "src/rasterize/rasterize.cu",
-
+                
                 # main
                 "src/ext.cpp",
             ],

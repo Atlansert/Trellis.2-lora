@@ -1,0 +1,159 @@
+{
+ "schema": "trellis.pool1302-data-audit.v1",
+ "generated_local": "2026-10-15T17:56:49+0000",
+ "requested_by": "用户指令（m00219 原话）：再筛查一遍，从头到尾检查一遍数据是否存在问题，确认无误后再由我决定是否开始训练",
+ "verdict": "PASS",
+ "verdict_note": "未发现任何会导致训练错误或训练到错误目标的数据问题。包通过：文件层哈希、集合层一致、几何层比例、语义层配对、以及真实模型前向/反向。",
+ "audit_layers": [
+  {
+   "layer": "L0",
+   "what": "源池 data_for_train/ 1302 对象的 canonical_geometry.npz（编码输入）",
+   "how": "逐对象读取 vertices，统计 bbox / 顶点数 / 有限性",
+   "result": "1302/1302 可读，无 NaN/Inf"
+  },
+  {
+   "layer": "L1",
+   "what": "编码目标 diagnostics/pool_targets_v2/（54GB；1302 对象 × encode/decode/ss 三阶段）",
+   "how": "阶段完成标记计数 + 逐文件 sha256 复核 + 独立重算 16 个对象做比特级对照",
+   "result": "1302/1302 × 3 阶段齐全；decode 2604 工件全量哈希 0 不符；独立重算 16/16 完全一致（max_abs_diff 0.0）"
+  },
+  {
+   "layer": "L2",
+   "what": "切分 SPLIT_PROPOSAL_20261015.json v3（train 1146 / holdout 156）",
+   "how": "用 build_split.py 重跑两次比对字节；校验 69 个同名身份组不被拆散；检查跨 split 同名泄漏",
+   "result": "两次运行逐字节相同（sha d5f5e627f282bc47…）；身份组完整；cross_split_object_ids=0"
+  },
+  {
+   "layer": "L3",
+   "what": "包 training_data/pool1302/（3.9GB）",
+   "how": "全量复制后逐文件哈希复核；元数据/视角索引/缓存逐个校验",
+   "result": "0 问题（AUDIT_POOL1302.json problems=[]）"
+  },
+  {
+   "layer": "L4",
+   "what": "数据集实例化 + 真实模型前向/反向",
+   "how": "train.py --tryrun（接线）+ smoke_forward_backward.py 走训练主循环同路径跑 6 步",
+   "result": "SS 与 shape 两侧各 6 步 loss/grad_norm 全部有限"
+  }
+ ],
+ "measured": {
+  "pool_objects": 1302,
+  "train_objects": 1146,
+  "holdout_objects": 156,
+  "train_textured": 847,
+  "train_geometry_only": 299,
+  "holdout_textured": 115,
+  "holdout_geometry_only": 41,
+  "train_reported_by_ss_dataset": {
+   "objects": 1146,
+   "view_pairs": 2292
+  },
+  "holdout_reported_by_ss_dataset": {
+   "objects": 156
+  },
+  "shape_dataset_filters": {
+   "total": 1146,
+   "with_latent": 1146,
+   "aesthetic_ge_4_5": 1146,
+   "num_tokens_le_32768": 1146,
+   "cond_rendered": 1146
+  },
+  "coord_max": 63,
+  "feats_range": [
+   -29.846363067626953,
+   30.79405403137207
+  ],
+  "duplicate_ss_latents": 0,
+  "duplicate_shape_feats": 0,
+  "alpha_coverage_range": [
+   0.0089,
+   0.21724
+  ],
+  "objects_with_identical_frames": 0,
+  "reproj_worst_px": 1.8e-05,
+  "view_selection_failures": 0,
+  "cross_split_object_ids": 0,
+  "geometry_link": {
+   "sample": 40,
+   "L1_support_set_equal": 40,
+   "L2_dualgrid_set_equal": 40,
+   "L3_span_consistent": 40,
+   "max_span_err": 1.979
+  },
+  "cond_target_pairing": {
+   "sample": 30,
+   "ratio_median": 1.0035,
+   "ratio_min": 0.9,
+   "ratio_max": 1.107
+  },
+  "loadcheck_sample_shapes": {
+   "ss/train": {
+    "objects": 1146,
+    "sample_shapes": "[((8, 16, 16, 16), (3, 512, 512))]"
+   },
+   "ss/holdout": {
+    "objects": 156,
+    "sample_shapes": "[((8, 16, 16, 16), (3, 512, 512))]"
+   },
+   "shape/train": {
+    "objects": 1146,
+    "sample_shapes": "[((3,), (32,), (3, 1024, 1024))]"
+   },
+   "shape/holdout": {
+    "objects": 156,
+    "sample_shapes": "[((3,), (32,), (3, 1024, 1024))]"
+   },
+   "ss_kept_views_per_object": {
+    "2": 1146
+   }
+  }
+ },
+ "method_notes": {
+  "why_three_independent_layers": [
+   "哈希复核只证明『复制品 == 源』，不证明『源本身正确』。",
+   "集合相等证明『latent 属于该对象』，但不证明『条件图与目标语义配套』。",
+   "因此补了 L3 的两项：几何比例交叉（L1/L2/L3 三链路）与条件-目标配对（剪影宽高比）。",
+   "最后补 L4：文件全对但张量进模型就崩的情形很常见，只有真跑一次前向才能排除。"
+  ],
+  "a_failed_check_that_was_my_bug": {
+   "symptom": "第一版复核脚本报告 40 个对象 IoU 全为 0.000，看似『latent 与几何不匹配』。",
+   "diagnosis": "点数高度接近（2893/3208、2136/2141、1964/1981）——配错对象不可能这样。",
+   "root_cause": "复核脚本自己实现了『包围盒归一化到 0..63』的体素化，而数据管线是『等比例缩放后居中』（长轴占满 64、其余轴按真实比例），两套格子错位，故 IoU 恒为 0。错的是复核脚本，不是数据。",
+   "fix": "改为不依赖自写体素化的判据（集合相等 + 比例一致），见 audit_geometry_link.py。",
+   "lesson": "在指控数据之前，先证明自己的判据与数据管线同口径。"
+  },
+  "a_failed_verdict_that_was_also_my_bug": {
+   "symptom": "smoke 首跑 6 步全部 finite=false，看似『训练 NaN』。",
+   "root_cause": "日志是嵌套 dict（bin_6: {mse: ...}），判定函数对 dict 取 isinstance(x, float) 恒为 False。",
+   "fix": "改递归取叶节点；修后 6/6 finite=true。",
+   "lesson": "自动判定的假阴性同样会误导决策，判据本身也要被检验。"
+  },
+  "what_the_dataset_reported_that_no_file_audit_could": {
+   "fact": "shape 数据集自报三道过滤（aesthetic>=4.5、num tokens<=32768、cond_rendered 存在）后 1146 全部存活，零损失。",
+   "why_it_matters": "这证明打包时补的 metadata.csv 列（aesthetic_score、cond_rendered）真实有效。若某列缺失或写错，此处会掉数（如 1145/1146）。"
+  },
+  "known_non_issues": {
+   "dir_counts_1147_vs_1146": "shape_latents/ss_latents_canon/ss_view_latents_index 各多 1 个条目，是下划线前缀的辅助文件（_view_offaxis.json / _view_aspect.json）与 INDEX.json 所在目录，非数据对象。",
+   "renders_cond_t_1149_vs_1146": "同样含 _view_offaxis.json 与 _view_aspect.json 两个辅助文件。",
+   "ss_view_latents_canon_absent": "规范帧配方下不需要逐视角 SS 潜变量；数据集 latent_frame='canonical' 时只对 ss_view_latents_index/<id>/ 做 isdir 枚举，INDEX.json 内容不被读取。"
+  }
+ },
+ "script_sha256_prefix": {
+  "diagnostics/pool_package_v1/audit_pool1302.py": "ceaeef03aa1eae01",
+  "diagnostics/pool_package_v1/audit_geometry_link.py": "88e9a30b9605a787",
+  "diagnostics/pool_package_v1/audit_cond_target_pairing.py": "d52e715c67fa60e1",
+  "diagnostics/pool_package_v1/smoke_forward_backward.py": "dedf1edaef86d9b8",
+  "diagnostics/pool_package_v1/build_pool1302.py": "9a009f8da37ddce7",
+  "diagnostics/pool_package_v1/AUDIT_POOL1302.json": "37cd09a2d9495d15",
+  "diagnostics/pool_package_v1/AUDIT_GEOMETRY_LINK.json": "98ce8140db0e209e",
+  "diagnostics/pool_package_v1/AUDIT_COND_TARGET_PAIRING.json": "d8dcc66f6c04edaf",
+  "diagnostics/pool_package_v1/loadcheck.json": "02e812bc4e9c9a77",
+  "diagnostics/pool_package_v1/VIEW_OFFAXIS_CROSSCHECK.json": "5a21d55c3d4c0977",
+  "training_data/pool1302/PACKAGE.json": "a7faac790e611a35"
+ },
+ "gate": {
+  "training_approved_by_data": true,
+  "training_started": false,
+  "note": "数据侧已确认无误；是否开始训练由用户决定（m00219 原话：确认无误后再由我决定是否开始训练）。尚未启动任何训练。"
+ }
+}

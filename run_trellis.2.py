@@ -9,13 +9,21 @@ os.environ['CUDA_VISIBLE_DEVICES'] = '7'
 os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'
 
 import imageio, torch, glob
+import numpy as np
 from PIL import Image
 from trellis2.pipelines import Trellis2ImageTo3DPipeline
 from trellis2.utils import render_utils
 from trellis2.renderers import EnvMap
 import o_voxel
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+# 方案 A（2026-10-27）：depth/up 上限压缩。判据与实测见 diagnostics/ratio_clip_20261027/。
+# SS+shape LoRA 生成的车体截面普遍偏厚（dl/ul 中位数 1.03，池内 GT 0.71），
+# 这里对交付网格做 post-hoc 口径校正；不改权重，manifest 里记录 scale。
+import sys as _sys
+_sys.path.insert(0, os.path.join(SCRIPT_DIR := os.path.dirname(os.path.abspath(__file__)), 'scripts', 'utils'))
+from ratio_clip import DEFAULT_RATIO, clip_depth, clip_glb_vertices
+
+
 # 输入目录：脚本所在目录的上一级 single_side/
 INPUT_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, '..', 'single_side'))
 # 渲染用环境贴图：这里用 0.5 的常量灰环境（非 HDRI 文件）
@@ -43,6 +51,13 @@ for img_path in images:
     print(f'Processing {name}...')
     image = Image.open(img_path)
     mesh = pipeline.run(image, pipeline_type='1024')[0]
+    # 方案 A：先压一次，再在导出后的 GLB 上兜底再压一次（remesh 可能回弹）
+    _v, _clip = clip_depth(mesh.vertices.detach().cpu().numpy(), DEFAULT_RATIO)
+    if _clip['applied']:
+        # FIX 2026-12-11: keep vertices on the original device (cuda).
+        mesh.vertices = torch.from_numpy(_v).to(device=mesh.vertices.device, dtype=mesh.vertices.dtype)
+    print(f"  ratio-clip(mesh): {_clip.get('depth_over_ref_before'):.3f} -> "
+          f"{_clip.get('depth_over_ref_after'):.3f} (target {DEFAULT_RATIO})")
     # 简化网格以适配 nvdiffrast 的索引上限
     mesh.simplify(16777216)
 
@@ -59,6 +74,11 @@ for img_path in images:
         decimation_target=1000000, texture_size=4096,
         remesh=True, remesh_band=1, remesh_project=0, verbose=True,
     )
+    _gv, _clip2 = clip_glb_vertices(np.asarray(glb.vertices, dtype=np.float64), DEFAULT_RATIO)
+    if _clip2['applied']:
+        glb.vertices = _gv
+        print(f"  ratio-clip(glb): {_clip2['depth_over_ref_before']:.3f} -> "
+              f"{_clip2['depth_over_ref_after']:.3f}")
     glb.export(os.path.join(INPUT_DIR, f'{name}.glb'))
     print(f'  Saved {INPUT_DIR}/{name}.glb + .mp4')
 

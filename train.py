@@ -114,6 +114,26 @@ def main(local_rank, cfg):
             if rank == 0:
                 print(f'[LoRA] Applied to {name}: {len(replaced)} layers')
 
+        # 可选：用外部 checkpoint 的 LoRA adapter 初始化（配置 lora.init_lora_from: {model: path}）。
+        # 只加载 adapter 张量，base 权重保持预训练值；配合 --ckpt none 从 step0 全新训练。
+        # 该键缺省时此段完全不生效，旧流程不变。
+        if cfg.lora.get('init_lora_from'):
+            for name, path in cfg.lora['init_lora_from'].items():
+                if name not in model_dict:
+                    raise ValueError(f'init_lora_from target {name} not found in model_dict')
+                state = torch.load(path, map_location='cpu', weights_only=True)
+                adapter = {k: v for k, v in state.items() if 'lora_' in k}
+                if not adapter:
+                    raise ValueError(f'init_lora_from: {path} has no LoRA adapter tensors')
+                sd = model_dict[name].state_dict()
+                missing = [k for k in adapter if k not in sd]
+                badshape = [k for k in adapter if k in sd and tuple(sd[k].shape) != tuple(adapter[k].shape)]
+                if missing or badshape:
+                    raise RuntimeError(f'init_lora_from {name}: missing={missing[:5]}, badshape={badshape[:5]}')
+                model_dict[name].load_state_dict(adapter, strict=False)
+                if rank == 0:
+                    print(f'[LoRA init] {name}: loaded {len(adapter)} adapter tensors from {path}', flush=True)
+
     # Model summary
     if rank == 0:
         for name, backbone in model_dict.items():

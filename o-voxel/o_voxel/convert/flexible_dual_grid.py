@@ -11,7 +11,7 @@ __all__ = [
 
 def _init_hashmap(grid_size, capacity, device):
     VOL = (grid_size[0] * grid_size[1] * grid_size[2]).item()
-
+        
     # If the number of elements in the tensor is less than 2^32, use uint32 as the hashmap type, otherwise use uint64.
     if VOL < 2**32:
         hashmap_keys = torch.full((capacity,), torch.iinfo(torch.uint32).max, dtype=torch.uint32, device=device)
@@ -21,7 +21,7 @@ def _init_hashmap(grid_size, capacity, device):
         raise ValueError(f"The spatial size is too large to fit in a hashmap. Get volumn {VOL} > 2^64.")
 
     hashmap_vals = torch.empty((capacity,), dtype=torch.uint32, device=device)
-
+    
     return hashmap_keys, hashmap_vals
 
 
@@ -39,7 +39,7 @@ def mesh_to_flexible_dual_grid(
 ) -> Union[torch.Tensor, torch.Tensor, torch.Tensor]:
     """
     Voxelize a mesh into a sparse voxel grid.
-
+    
     Args:
         vertices (torch.Tensor): The vertices of the mesh.
         faces (torch.Tensor): The faces of the mesh.
@@ -52,14 +52,14 @@ def mesh_to_flexible_dual_grid(
         boundary_weight (float): The weight of the boundary term in the QEF when solving the dual vertices.
         regularization_weight (float): The weight of the regularization term in the QEF when solving the dual vertices.
         timing (bool): Whether to time the voxelization process.
-
+        
     Returns:
         torch.Tensor: The indices of the voxels that are occupied by the mesh.
             The shape of the tensor is (N, 3), where N is the number of occupied voxels.
         torch.Tensor: The dual vertices of the mesh.
         torch.Tensor: The intersected flag of each voxel.
     """
-
+    
     # Load mesh
     vertices = vertices.float()
     faces = faces.int()
@@ -103,7 +103,7 @@ def mesh_to_flexible_dual_grid(
     if aabb is None:
         min_xyz = vertices.min(dim=0).values
         max_xyz = vertices.max(dim=0).values
-
+        
         if voxel_size is not None:
             padding = torch.ceil((max_xyz - min_xyz) / voxel_size) * voxel_size - (max_xyz - min_xyz)
             min_xyz -= padding * 0.5
@@ -120,11 +120,11 @@ def mesh_to_flexible_dual_grid(
         voxel_size = (aabb[1] - aabb[0]) / grid_size
     if grid_size is None:
         grid_size = ((aabb[1] - aabb[0]) / voxel_size).round().int()
-
+        
     # subdivide mesh
     vertices = vertices - aabb[0].reshape(1, 3)
     grid_range = torch.stack([torch.zeros_like(grid_size), grid_size], dim=0).int()
-
+    
     ret = _C.mesh_to_flexible_dual_grid_cpu(
         vertices,
         faces,
@@ -135,7 +135,7 @@ def mesh_to_flexible_dual_grid(
         regularization_weight,
         timing,
     )
-
+    
     return ret
 
 
@@ -151,7 +151,7 @@ def flexible_dual_grid_to_mesh(
 ):
     """
     Extract mesh from sparse voxel structures using flexible dual grid.
-
+    
     Args:
         coords (torch.Tensor): The coordinates of the voxels.
         dual_vertices (torch.Tensor): The dual vertices.
@@ -163,7 +163,7 @@ def flexible_dual_grid_to_mesh(
         grid_size (int, list, tuple, np.ndarray, torch.Tensor): The size of the grid.
             NOTE: One of voxel_size and grid_size must be provided.
         train (bool): Whether to use training mode.
-
+        
     Returns:
         vertices (torch.Tensor): The vertices of the mesh.
         faces (torch.Tensor): The faces of the mesh.
@@ -279,5 +279,5 @@ def flexible_dual_grid_to_mesh(
         mesh_vertices = torch.cat([mesh_vertices, mid_vertices], dim=0)
         quad_indices = torch.cat([quad_indices, torch.arange(N, N + L, device='cuda').unsqueeze(1)], dim=1)
         mesh_triangles = quad_indices[:, flexible_dual_grid_to_mesh.quad_split_train].reshape(-1, 3)
-
+    
     return mesh_vertices, mesh_triangles

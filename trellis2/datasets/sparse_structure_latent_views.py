@@ -26,7 +26,7 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
                  crop_scale=1.2, crop_scale_jitter=None, skip_snapshot=True,
                  num_views=24, latent_frame='view',
                  canonical_latent_root=None, min_view_aspect=0.0,
-                 max_view_offaxis=None, canonical_manifest=None,
+                 max_view_offaxis=None, view_azimuths=None, canonical_manifest=None,
                  allow_staged_contract=False, **kwargs):
         cfg=json.loads(roots) if isinstance(roots,str) else roots
         self.image_size=image_size; self.num_views=num_views
@@ -54,6 +54,9 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
         self.max_view_offaxis = None if max_view_offaxis is None else float(max_view_offaxis)
         if self.max_view_offaxis is not None and self.max_view_offaxis < 0:
             raise ValueError('max_view_offaxis must be >= 0')
+        # 方位角白名单（度）：只保留文件名 _cam_NNN 命中这些方位角的视图。
+        # 用于「训练时只用 0°/90°」这类受控对照；None 表示不按方位过滤。
+        self.view_azimuths = None if view_azimuths is None else sorted({int(a) % 360 for a in view_azimuths})
         # crop_scale 必须 >= 1：裁剪框相对物体包围盒的放大倍数（1.0 = 刚好贴边，与推理一致）
         if self.crop_scale < 1.0:
             raise ValueError('crop_scale must be >= 1.0 (1.0 = 物体占满画面，与推理一致)')
@@ -141,6 +144,7 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
                                    if table.get(os.path.basename(frames[i]['file_path']), 0)
                                    >= self.min_view_aspect]
                     valid=self._filter_offaxis(obj, frames, valid)
+                    valid=self._filter_azimuth(frames, valid)
                     # 视角过滤不能改变契约认可的视图集合
                     if self._contract_objects is not None:
                         contract_views=self._contract_objects[obj]["input_views"]
@@ -166,6 +170,7 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
                                    if table.get(os.path.basename(frames[i]['file_path']), 0)
                                    >= self.min_view_aspect]
                     valid=self._filter_offaxis(obj, frames, valid)
+                    valid=self._filter_azimuth(frames, valid)
                     if valid:
                         self.instances.append((render_root,obj,od,valid))
         # 最终一致性校验：实际物体集合必须与契约完全相同（多一个少一个都报错）
@@ -177,7 +182,8 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
               f'{sum(len(x[3]) for x in self.instances)} view pairs, '
               f'latent_frame={self.latent_frame}, '
               f'min_view_aspect={self.min_view_aspect}, '
-              f'max_view_offaxis={self.max_view_offaxis}', flush=True)
+              f'max_view_offaxis={self.max_view_offaxis}, '
+              f'view_azimuths={self.view_azimuths}', flush=True)
     def _filter_offaxis(self, obj, frames, valid):
         """按目标长轴偏角（度）过滤视角；该物体没有偏角缓存表时不保留任何视角。"""
         if self.max_view_offaxis is None:
@@ -191,6 +197,17 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
             if ang is not None and float(ang) <= self.max_view_offaxis:
                 kept.append(i)
         return kept
+    def _filter_azimuth(self, frames, valid):
+        """按方位角白名单过滤视角（从文件名 *\_cam\_NNN.png 解析，NNN 即方位角）。"""
+        if self.view_azimuths is None:
+            return valid
+        import re as _re
+        keep=set(self.view_azimuths); out=[]
+        for i in valid:
+            m=_re.search(r'_cam_(\d{3})\.png$', os.path.basename(frames[i]['file_path']))
+            if m is not None and int(m.group(1)) % 360 in keep:
+                out.append(i)
+        return out
     @staticmethod
     def _foreground_aspect(path):
         """用 64x64 缩略图的 alpha 前景估计宽高比（长轴/短轴），用于筛掉端视/大斜视图。"""

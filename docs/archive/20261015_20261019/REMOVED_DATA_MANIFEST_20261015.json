@@ -1,0 +1,152 @@
+{
+  "schema": "trellis.pool-dedup-removal.v1",
+  "pool": "/data/lzx/TRELLIS.2/data_for_train",
+  "backup": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015",
+  "removed_count": 16,
+  "remaining_objects": 1302,
+  "reversible": true,
+  "originals_deleted": false,
+  "moved": [
+    {
+      "removed_object": "CR450AF_07_P",
+      "kept_representative": "CR450AF_05_P",
+      "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/CR450AF_07_P",
+      "geometry_ptsig": "9d72c4f94c821666f4a9692203738de63bc385e298ca084eb02b3f4c5e467910",
+      "vertices": 859468,
+      "faces": 1499480,
+      "surface_area": 0.5048906207084656,
+      "evidence": [
+        "order-invariant geometry fingerprint identical",
+        "vertex/face count identical",
+        "24/24 camera matrices identical",
+        "decoded PNG pixels identical (max abs diff 0) on sampled views",
+        "mesh SHA identical"
+      ]
+    },
+    {
+      "removed_object": "CRH2A_01_20251126",
+      "kept_representative": "CRH2A_01",
+      "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/CRH2A_01_20251126",
+      "geometry_ptsig": "ea5e4b31c1827b77e999c7caf2d5030daf84d5410ba51baa205cef5ca07d9225",
+      "vertices": 175864,
+      "faces": 236895,
+      "surface_area": 0.6075278520584106,
+      "evidence": [
+        "order-invariant geometry fingerprint identical",
+        "vertex/face count identical",
+        "24/24 camera matrices identical",
+        "decoded PNG pixels identical (max abs diff 0) on sampled views",
+        "mesh SHA identical"
+      ]
+    },
+    {
+      "removed_object": "DJF1_10_P",
+      "kept_representative": "CRH380BL_10_P",
+      "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/DJF1_10_P",
+      "geometry_ptsig": "d1ff8f99ee1cebe2709c9a6598dd571ab944892105b6a8d1fbdcc79d74ec13db",
+      "vertices": 871082,
+      "faces": 1487626,
+      "surface_area": 0.5078988671302795,
+      "evidence": [
+        "order-invariant geometry fingerprint identical",
+        "vertex/face count identical",
+        "24/24 camera matrices identical",
+        "decoded PNG pixels identical (max abs diff 0) on sampled views",
+        "mesh SHA identical"
+      ]
+    },
+    {
+      "removed_object": "DJF1_09_P",
+      "kept_representative": "CRH380BL_9_P",
+      "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/DJF1_09_P",
+      "geometry_ptsig": "5b25de485e53b63b5241a2789477535f675f7d3436ad8aa74c2b1fc9548e2248",
+      "vertices": 855622,
+      "faces": 1498176,
+      "surface_area": 0.4873957633972168,
+      "evidence": [
+        "order-invariant geometry fingerprint identical",
+        "vertex/face count identical",
+        "24/24 camera matrices identical",
+        "decoded PNG pixels identical (max abs diff 0) on sampled views",
+        "mesh SHA identical"
+      ]
+    }
+  ],
+  "method": "reversible move, no deletion",
+  "training_approved": false,
+  "batches": [
+    {
+      "batch": 2,
+      "requested_by": "user",
+      "date": "2026-10-15",
+      "removed_count": 12,
+      "moved": [
+        {
+          "removed_object": "CJ6-0714 广铁广州动车段",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/CJ6-0714 广铁广州动车段",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "CR200型动车组 FXD3-J0215 京局",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/CR200型动车组 FXD3-J0215 京局",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "CR300AF-2023 昆局昆明车辆段",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/CR300AF-2023 昆局昆明车辆段",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "CR300AF-2035 济局青岛动车段",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/CR300AF-2035 济局青岛动车段",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "CR400BF-B-5152 上局上海动车段",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/CR400BF-B-5152 上局上海动车段",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "CRH6A_03",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/CRH6A_03",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "Concept027_正侧视图视角_5_P",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/Concept027_正侧视图视角_5_P",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "Concept099_CR300BF-3002 西局西安动车段_P",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/Concept099_CR300BF-3002 西局西安动车段_P",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "Concept432_CR300AF-2023 昆局昆明车辆段_P",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/Concept432_CR300AF-2023 昆局昆明车辆段_P",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "Concept434_CR300AF-2027 广铁广州动车段_P",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/Concept434_CR300AF-2027 广铁广州动车段_P",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "afee7ada-CRH380D_07-Side_Front_cgt-20260812015700-bn87b_20260812_020632",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/afee7ada-CRH380D_07-Side_Front_cgt-20260812015700-bn87b_20260812_020632",
+          "reason": "proportion_outlier_secondary_over_length"
+        },
+        {
+          "removed_object": "CRH2A_01",
+          "moved_to": "/data/lzx/TRELLIS.2/data_for_train_dedup_removed_20261015/CRH2A_01",
+          "reason": "multi_node_and_untextured_plain_white_render"
+        }
+      ],
+      "proportion_outliers_removed": 11,
+      "extra_removed": [
+        "CRH2A_01"
+      ],
+      "note": "user shortlist count in the report heading said 13 but the actual proportion outlier list was 11; executed against the explicit name list"
+    }
+  ]
+}

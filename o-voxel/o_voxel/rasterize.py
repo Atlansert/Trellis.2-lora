@@ -48,7 +48,7 @@ class VoxelRenderer:
             "ssaa": 1,
         })
         self.rendering_options.update(rendering_options)
-
+    
     def render(
             self,
             position: torch.Tensor,
@@ -77,7 +77,7 @@ class VoxelRenderer:
         near = self.rendering_options["near"]
         far = self.rendering_options["far"]
         ssaa = self.rendering_options["ssaa"]
-
+        
         view = extrinsics
         perspective = intrinsics_to_projection(intrinsics, near, far)
         camera = torch.inverse(view)[:3, 3]
@@ -101,10 +101,11 @@ class VoxelRenderer:
             color = F.interpolate(color[None], size=(resolution, resolution), mode='bilinear', align_corners=False, antialias=True).squeeze()
             depth = F.interpolate(depth[None, None], size=(resolution, resolution), mode='bilinear', align_corners=False, antialias=True).squeeze()
             alpha = F.interpolate(alpha[None, None], size=(resolution, resolution), mode='bilinear', align_corners=False, antialias=True).squeeze()
-
+            
         ret = edict({
             'attr': color,
             'depth': depth,
             'alpha': alpha,
         })
         return ret
+    

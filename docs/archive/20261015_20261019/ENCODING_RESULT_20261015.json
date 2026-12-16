@@ -1,0 +1,231 @@
+{
+ "schema": "trellis.pool-targets-decode-result.v1",
+ "created": "2026-10-15T14:39:03+0000",
+ "objects": 1302,
+ "encode_commits": 1302,
+ "decode_commits": 1302,
+ "ss_commits": 1302,
+ "support_iou": {
+  "n": 1302,
+  "min": 1.0,
+  "p05": 1.0,
+  "median": 1.0,
+  "p95": 1.0,
+  "p99": 1.0,
+  "max": 1.0,
+  "mean": 1.0
+ },
+ "encode_elapsed": {
+  "n": 1302,
+  "min": 1.5529851659666747,
+  "p05": 2.13258016994223,
+  "median": 3.121673783985898,
+  "p95": 4.595490530948155,
+  "p99": 6.341359796002507,
+  "max": 8.372079154010862,
+  "mean": 3.1906515585979984
+ },
+ "decode_elapsed": {
+  "n": 1302,
+  "min": 7.439267628011294,
+  "p05": 9.113283611019142,
+  "median": 13.320974676462356,
+  "p95": 18.324185581994243,
+  "p99": 23.945060495985672,
+  "max": 32.49334116606042,
+  "mean": 13.304765519511152
+ },
+ "surface": {
+  "source_to_decode": {
+   "mean_of_mean": 5.131966761711757e-05,
+   "max_mean": 0.00011379439186511829,
+   "max_p95": 0.00046605608094897713,
+   "max_max": 0.004803815374974949
+  },
+  "decode_to_source": {
+   "mean_of_mean": 3.3613697621637424e-05,
+   "max_mean": 9.633357719616597e-05,
+   "max_p95": 0.00043902695189239994,
+   "max_max": 0.0032792068866195866
+  },
+  "symmetric": {
+   "mean_of_mean": 4.246668261937753e-05,
+   "max_mean": 0.00010506398453064213,
+   "max_p95": null,
+   "max_max": null
+  }
+ },
+ "decode_hash_mismatches": 0,
+ "decode_files_hashed": 2604,
+ "decode_hash_minutes": 0.7,
+ "length_axis_offangle": {
+  "n": 1302,
+  "source": {
+   "n": 1302,
+   "min": 0.0006573569187414175,
+   "p05": 0.3107642543303958,
+   "median": 1.057937228753371,
+   "p95": 2.1909791356841843,
+   "p99": 4.430606973371726,
+   "max": 10.783969796403035,
+   "mean": 1.1877823213854608
+  },
+  "decoded": {
+   "n": 1302,
+   "min": 0.0005111509379240835,
+   "p05": 0.3217983276056357,
+   "median": 1.0568994641804723,
+   "p95": 2.1918075205853538,
+   "p99": 4.428689521894698,
+   "max": 10.784450675057483,
+   "mean": 1.186560028583886
+  },
+  "counts_source": {
+   ">0.5": 1167,
+   ">1": 715,
+   ">2": 105,
+   ">5": 9,
+   ">10": 1,
+   ">20": 0,
+   ">45": 0
+  },
+  "decoded_minus_source_max": 0.2255901746586958,
+  "decoded_minus_source_median": 0.002508150327935943,
+  "top10": [
+   {
+    "object": "CR300AF-1001 广铁广州动车段",
+    "source": 10.783969796403035,
+    "decoded": 10.784450675057483
+   },
+   {
+    "object": "Concept423_CR300AF-1001 广铁广州动车段_P",
+    "source": 9.702113360223608,
+    "decoded": 9.706117368806822
+   },
+   {
+    "object": "Concept081_CR300AF-1001 广铁广州动车段_P",
+    "source": 7.630880349270273,
+    "decoded": 7.630343959864374
+   },
+   {
+    "object": "Concept425_CR300AF-2001 济局青岛动车段_P",
+    "source": 7.215441185186976,
+    "decoded": 7.212983927392899
+   },
+   {
+    "object": "CR300AF-2001 济局青岛动车段",
+    "source": 6.98322346237824,
+    "decoded": 6.976298603581299
+   },
+   {
+    "object": "Concept092_CR300AF-2027 广铁广州动车段_P",
+    "source": 5.701558719904952,
+    "decoded": 5.701207025494284
+   },
+   {
+    "object": "Concept083_CR300AF-2001 济局青岛动车段_P",
+    "source": 5.324411679988197,
+    "decoded": 5.320529079602296
+   },
+   {
+    "object": "Concept466_CR400AF-2034 京局北京动车段_P",
+    "source": 5.295688857045359,
+    "decoded": 5.294946022620317
+   },
+   {
+    "object": "CR400AF-2144 京局北京动车段",
+    "source": 5.195101483761506,
+    "decoded": 5.192105029748345
+   },
+   {
+    "object": "Concept476_CR400AF-2136 济局青岛动车段_P",
+    "source": 4.948657919970431,
+    "decoded": 4.941727774919098
+   }
+  ]
+ },
+ "worst_tail": [
+  {
+   "object": "Concept_002_manual",
+   "sym_mean_surface": 0.00010506398453064213
+  },
+  {
+   "object": "CRH1E_manual",
+   "sym_mean_surface": 8.653965597099673e-05
+  },
+  {
+   "object": "CR200J_D_01_P",
+   "sym_mean_surface": 8.036045904068404e-05
+  },
+  {
+   "object": "DDJ2_10_P",
+   "sym_mean_surface": 7.182479867673206e-05
+  },
+  {
+   "object": "CRH0307-0001-04_P",
+   "sym_mean_surface": 7.123575148712714e-05
+  },
+  {
+   "object": "Concept070_CR200型动车组 FXD3-J0312 兰局_P",
+   "sym_mean_surface": 7.054920334417469e-05
+  },
+  {
+   "object": "NDJ3-07_P",
+   "sym_mean_surface": 7.052839373389514e-05
+  },
+  {
+   "object": "NDJ3-10_P",
+   "sym_mean_surface": 6.750721555966056e-05
+  },
+  {
+   "object": "NDJ3-03_P",
+   "sym_mean_surface": 6.725142312196696e-05
+  },
+  {
+   "object": "CR200J1-06_P",
+   "sym_mean_surface": 6.69448061053913e-05
+  },
+  {
+   "object": "DDJ1_10_P",
+   "sym_mean_surface": 6.477866466025713e-05
+  },
+  {
+   "object": "CR200J_D_02_P",
+   "sym_mean_surface": 6.443555419291205e-05
+  }
+ ],
+ "finalize": {
+  "executed": true,
+  "returncode": 0,
+  "stdout": "{\n  \"stage\": \"finalize\",\n  \"objects\": 1302,\n  \"start\": 0,\n  \"device\": \"cpu\",\n  \"output\": \"/data/lzx/TRELLIS.2/diagnostics/pool_targets_v2\"\n}\nPOOL_TARGET_ENCODING_COMPLETE_NOT_TRAINING_APPROVAL 1302",
+  "stderr": ""
+ },
+ "manifest": {
+  "present": true,
+  "assets": 1302,
+  "validation_sha256": "ca5c4a179914b7afa8cfc7e1835d663e7c3136bc092f3e6a89d5c02a3b9c243d",
+  "training_approved": false,
+  "pbr_encoded": false,
+  "encode_script_sha256": "e44888a65cc29e1f32d5061e96c058fd07cf17210118c75a4d16ad1e0302eaea"
+ },
+ "COMPLETE": {
+  "manifest_sha256": "f2f0620c20132b877df97c9fbb26da8c003fb4c5eb9676f5e0d9b84c89dadf73",
+  "assets": 1302,
+  "training_approved": false
+ },
+ "training_approved": false,
+ "corrections": [
+  {
+   "when": "2026-10-15T15:50:37+0000",
+   "by": "编码运行方（本轮）",
+   "field": "surface.symmetric.max_p95 / surface.symmetric.max_max",
+   "from": {
+    "max_p95": 0.0,
+    "max_max": 0.0
+   },
+   "to": null,
+   "reason": "symmetric 聚合只采集对称平均表面距离的均值；p95/max 未采集，原写 0.0 会被误读为“完美”",
+   "note": "仅字段表示法更正，测量值本身未改动；两个方向的 p95/max 仍完整保留在 source_to_decode / decode_to_source"
+  }
+ ]
+}

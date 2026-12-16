@@ -1,0 +1,32 @@
+{
+  "schema": "trellis.cleanup-20261015.v1",
+  "deleted": [
+    {
+      "target": "data_for_train_dedup_removed_20261015",
+      "status": "deleted",
+      "bytes_removed": 969900803,
+      "seconds": 0.1,
+      "reason": "confirmed problematic + duplicate objects, already removed from training pool"
+    },
+    {
+      "target": "new_data",
+      "status": "deleted",
+      "bytes_removed": 134999086339,
+      "seconds": 3.9,
+      "reason": "delivery packages; ingestion record states all 137 valid units are already in data_for_train"
+    },
+    {
+      "target": "data_for_train_backup_20261015",
+      "status": "deleted",
+      "bytes_removed": 58551739471,
+      "seconds": 3.8,
+      "reason": "pre-update pool with old transforms schema, superseded by re-rendered pool"
+    }
+  ],
+  "kept": [
+    "new_data_recover_unpromoted (only originals of 2 unpromoted assets; irreversible if deleted)",
+    "new_data_staged (20MB ingestion logs/manifest referenced by that README)",
+    "data_for_train (1302 objects, authoritative pool)"
+  ],
+  "source_pool_objects": 1302
+}

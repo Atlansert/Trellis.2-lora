@@ -203,7 +203,7 @@ __forceinline__ __device__ int4 get_bbox(
 	GET_BBOX_OTHER(+, -, +);
 	GET_BBOX_OTHER(-, +, +);
 	GET_BBOX_OTHER(+, +, +);
-
+	
 	bbox.x = max(0, bbox.x);
 	bbox.y = max(0, bbox.y);
 	bbox.z = min(width, bbox.z);

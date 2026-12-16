@@ -1,0 +1,370 @@
+{
+  "schema": "trellis.pool1302-infer-001-three-arms-report.v1",
+  "created_utc": "2026-10-16T08:03:25Z",
+  "training_approved": false,
+  "acceptance_claim": "none; single-object comparison, needs human visual review",
+  "input": {
+    "path": "data_test/001.png",
+    "sha256": "6f3b1e9df8056e44c8061c3592c345629e9a85aec7eae5aa83afae3fd477245d"
+  },
+  "gt": {
+    "path": "data_for_train/001_cgt-20260814233109-4f95c_20260814_233539/canonical_geometry.npz",
+    "sha256": "7b23ec666eb3cbfa885b44c12376e1c8456db4fd88b9d93739369b75bdf0ff31",
+    "axis": {
+      "spans_depth_length_up": [
+        0.13969460129737854,
+        0.9999899864196777,
+        0.19537200033664703
+      ],
+      "longest_index": 1,
+      "pca_major_axis": [
+        -0.0014241661786672302,
+        0.9999684030005805,
+        0.007820789676426921
+      ],
+      "offangle_to_length_axis_deg": 0.4554720113967165,
+      "eigen_ratio": 24.6961572896787,
+      "extents_normalized": [
+        0.1396960001544968,
+        1.0,
+        0.19537395672945562
+      ]
+    },
+    "vertices": 274263,
+    "faces": 499828
+  },
+  "samplers": {
+    "ss_steps": 12,
+    "shape_steps": 12,
+    "tex_steps": 12
+  },
+  "seed": 42,
+  "arms": {
+    "ss20_shape20": {
+      "label": "20k + 20k",
+      "ss_step": "0020000",
+      "shape_step": "0020000",
+      "ss_lora_sha256": "6805ba80be18293fa85d1e61e51086ab0f6f5202851d56564c28a22e0af88289",
+      "shape_lora_sha256": "b5bff039574623ee1df587d7b412e7c35c2ab30bb14254746781e1f79a0a5831",
+      "chamfer_vs_gt": {
+        "pred_to_gt_mean": 0.026242327552046505,
+        "gt_to_pred_mean": 0.03468121382655563,
+        "symmetric_mean": 0.030461770689301067,
+        "symmetric_rms": 0.03648224131029677,
+        "pred_to_gt_p95": 0.04677854031178551,
+        "symmetric_max": 0.10842870457667216,
+        "samples_each": 20000,
+        "seed": 4242,
+        "method": "bidirectional nearest sampled surface point; NO ICP/rotation/scaling",
+        "axis": {
+          "spans_depth_length_up": [
+            0.2428281605243683,
+            1.0000399351119995,
+            0.1870006024837494
+          ],
+          "longest_index": 1,
+          "pca_major_axis": [
+            0.00015128798414225362,
+            0.9997308721286237,
+            -0.023198284955728742
+          ],
+          "offangle_to_length_axis_deg": 1.3293113381028256,
+          "eigen_ratio": 11.62778488689872,
+          "extents_normalized": [
+            0.2428184635418312,
+            1.0,
+            0.18699313489196434
+          ]
+        }
+      },
+      "mesh_axis": {
+        "spans_depth_length_up": [
+          0.2428281605243683,
+          1.0000399351119995,
+          0.1870006024837494
+        ],
+        "longest_index": 1,
+        "pca_major_axis": [
+          0.00015128798414225362,
+          0.9997308721286237,
+          -0.023198284955728742
+        ],
+        "offangle_to_length_axis_deg": 1.3293113381028256,
+        "eigen_ratio": 11.62778488689872,
+        "extents_normalized": [
+          0.2428184635418312,
+          1.0,
+          0.18699313489196434
+        ]
+      },
+      "ss_axis": {
+        "spans_depth_length_up": [
+          3.0,
+          11.0,
+          2.0
+        ],
+        "longest_index": 1,
+        "pca_major_axis": [
+          -0.028054666367757473,
+          0.9994804486463743,
+          0.015867213638064884
+        ],
+        "offangle_to_length_axis_deg": 1.847016076414074,
+        "eigen_ratio": 8.115592786437904,
+        "extents_normalized": [
+          0.2727272727272727,
+          1.0,
+          0.18181818181818182
+        ]
+      },
+      "glb": {
+        "path": "/data/lzx/TRELLIS.2/results_infer/001_three_arms_v1/ss20_shape20/001.glb",
+        "bytes": 74735652,
+        "sha256": "dbd1aacffa29bc295b104a04022cc27e239ff1bdc5c742f9190fb9098d85d088",
+        "raw_normalized": [
+          0.24421,
+          1.0,
+          0.18853
+        ]
+      },
+      "vertices": 1134625,
+      "faces": 2301032
+    },
+    "ss30_shape20": {
+      "label": "30k + 20k",
+      "ss_step": "0030000",
+      "shape_step": "0020000",
+      "ss_lora_sha256": "52853cd5dafbf70d3cedf994312237c8323cf6ce4887e17ca99ebdf0283d160b",
+      "shape_lora_sha256": "b5bff039574623ee1df587d7b412e7c35c2ab30bb14254746781e1f79a0a5831",
+      "chamfer_vs_gt": {
+        "pred_to_gt_mean": 0.02317784350048299,
+        "gt_to_pred_mean": 0.030017847967876685,
+        "symmetric_mean": 0.026597845734179837,
+        "symmetric_rms": 0.03306877777457633,
+        "pred_to_gt_p95": 0.05110991971932392,
+        "symmetric_max": 0.10346340575654302,
+        "samples_each": 20000,
+        "seed": 4242,
+        "method": "bidirectional nearest sampled surface point; NO ICP/rotation/scaling",
+        "axis": {
+          "spans_depth_length_up": [
+            0.25081366300582886,
+            0.9999976754188538,
+            0.19786450266838074
+          ],
+          "longest_index": 1,
+          "pca_major_axis": [
+            0.0002653388746627905,
+            -0.9999605537258877,
+            -0.008878095938770146
+          ],
+          "offangle_to_length_axis_deg": 0.5089112506027822,
+          "eigen_ratio": 11.416915763648069,
+          "extents_normalized": [
+            0.2508142460438964,
+            1.0,
+            0.19786496262154235
+          ]
+        }
+      },
+      "mesh_axis": {
+        "spans_depth_length_up": [
+          0.25081366300582886,
+          0.9999976754188538,
+          0.19786450266838074
+        ],
+        "longest_index": 1,
+        "pca_major_axis": [
+          0.0002653388746627905,
+          -0.9999605537258877,
+          -0.008878095938770146
+        ],
+        "offangle_to_length_axis_deg": 0.5089112506027822,
+        "eigen_ratio": 11.416915763648069,
+        "extents_normalized": [
+          0.2508142460438964,
+          1.0,
+          0.19786496262154235
+        ]
+      },
+      "ss_axis": {
+        "spans_depth_length_up": [
+          4.0,
+          11.0,
+          2.0
+        ],
+        "longest_index": 1,
+        "pca_major_axis": [
+          -0.009772883981008803,
+          -0.9998427313728258,
+          -0.01479875871892553
+        ],
+        "offangle_to_length_axis_deg": 1.016165322197234,
+        "eigen_ratio": 7.461009004959783,
+        "extents_normalized": [
+          0.36363636363636365,
+          1.0,
+          0.18181818181818182
+        ]
+      },
+      "glb": {
+        "path": "/data/lzx/TRELLIS.2/results_infer/001_three_arms_v1/ss30_shape20/001.glb",
+        "bytes": 74150368,
+        "sha256": "33ece9b997d5eeac105d309b383f6ef6eb740e0f3db4997a94f1b2ac1f8b2e5c",
+        "raw_normalized": [
+          0.25229,
+          1.0,
+          0.19939
+        ]
+      },
+      "vertices": 1215180,
+      "faces": 2447396
+    },
+    "ss30_shape30": {
+      "label": "30k + 30k",
+      "ss_step": "0030000",
+      "shape_step": "0030000",
+      "ss_lora_sha256": "52853cd5dafbf70d3cedf994312237c8323cf6ce4887e17ca99ebdf0283d160b",
+      "shape_lora_sha256": "bec7e62a1ac79d75bd2da45f4c510e287e4c41333f19b8ae908fbead286850ed",
+      "chamfer_vs_gt": {
+        "pred_to_gt_mean": 0.02328645002121752,
+        "gt_to_pred_mean": 0.030036132746465546,
+        "symmetric_mean": 0.02666129138384153,
+        "symmetric_rms": 0.033103978600862255,
+        "pred_to_gt_p95": 0.05121729807855751,
+        "symmetric_max": 0.10176284228951157,
+        "samples_each": 20000,
+        "seed": 4242,
+        "method": "bidirectional nearest sampled surface point; NO ICP/rotation/scaling",
+        "axis": {
+          "spans_depth_length_up": [
+            0.2509518563747406,
+            1.0000047087669373,
+            0.19774702191352844
+          ],
+          "longest_index": 1,
+          "pca_major_axis": [
+            0.000413630895585021,
+            -0.9999689373421613,
+            -0.007871039338659463
+          ],
+          "offangle_to_length_axis_deg": 0.45160429211709935,
+          "eigen_ratio": 11.458412364288739,
+          "extents_normalized": [
+            0.2509506747065007,
+            1.0,
+            0.19774609077327424
+          ]
+        }
+      },
+      "mesh_axis": {
+        "spans_depth_length_up": [
+          0.2509518563747406,
+          1.0000047087669373,
+          0.19774702191352844
+        ],
+        "longest_index": 1,
+        "pca_major_axis": [
+          0.000413630895585021,
+          -0.9999689373421613,
+          -0.007871039338659463
+        ],
+        "offangle_to_length_axis_deg": 0.45160429211709935,
+        "eigen_ratio": 11.458412364288739,
+        "extents_normalized": [
+          0.2509506747065007,
+          1.0,
+          0.19774609077327424
+        ]
+      },
+      "ss_axis": {
+        "spans_depth_length_up": [
+          4.0,
+          11.0,
+          2.0
+        ],
+        "longest_index": 1,
+        "pca_major_axis": [
+          -0.009772883981008803,
+          -0.9998427313728258,
+          -0.01479875871892553
+        ],
+        "offangle_to_length_axis_deg": 1.016165322197234,
+        "eigen_ratio": 7.461009004959783,
+        "extents_normalized": [
+          0.36363636363636365,
+          1.0,
+          0.18181818181818182
+        ]
+      },
+      "glb": {
+        "path": "/data/lzx/TRELLIS.2/results_infer/001_three_arms_v1/ss30_shape30/001.glb",
+        "bytes": 69679880,
+        "sha256": "e359a726be607877bc351753b1a65f29a16b72d645871cf17a030b164f2b3f21",
+        "raw_normalized": [
+          0.2524,
+          1.0,
+          0.19924
+        ]
+      },
+      "vertices": 1214183,
+      "faces": 2440348
+    }
+  },
+  "findings": {
+    "ss_30k_is_the_win": {
+      "value": true,
+      "evidence": "chamfer symmetric_mean: 20k+20k=0.03046 -> 30k+20k=0.02660 (-12.68%). SS 级 offangle 1.85deg -> 1.02deg; mesh 级 1.33deg -> 0.51deg。换 SS 权重带来的改进在 shape 权重不变时就已全部到位。"
+    },
+    "shape_30k_adds_nothing": {
+      "value": true,
+      "evidence": "30k+20k=0.02660 vs 30k+30k=0.02666 (+0.24%，方向为劣化)。mesh offangle 0.51 -> 0.45deg（噪声级）。shape 30k 相对 20k 无实质收益。"
+    },
+    "yaw_180_flip_detected": {
+      "value": true,
+      "metric": "沿长度轴的 depth-RMS 剖面不对称性（车头=窄端）",
+      "gt_narrow_end": "low (index1 负方向)",
+      "ss20_shape20_narrow_end": "high -> FLIPPED 180deg vs GT",
+      "ss30_shape20_narrow_end": "low -> SAME as GT",
+      "ss30_shape30_narrow_end": "low -> SAME as GT",
+      "note": "轴系指标 (longest_index / offangle) 用 abs(axis[1])，对 180deg 翻转不敏感，三臂都报 \"朝向正确\"。但剖面不对称性显示 20k+20k 的车头朝反方向。这说明 30k 的 SS 权重在\"前后朝向\"这个自由度上也有改善。",
+      "independent_confirmation": {
+        "method": "绕 up(index2) 轴将预测几何旋转 180 度后重算对 GT 的对称 Chamfer；若翻转后更优，则原样朝向是反的。与上面\"窄端剖面\"方法完全独立。",
+        "as_is_chamfer": {
+          "ss20_shape20": 0.0303,
+          "ss30_shape20": 0.02633,
+          "ss30_shape30": 0.02642
+        },
+        "flipped_chamfer": {
+          "ss20_shape20": 0.02824,
+          "ss30_shape20": 0.02837,
+          "ss30_shape30": 0.02842
+        },
+        "verdict": {
+          "ss20_shape20": "FLIPPED",
+          "ss30_shape20": "as-is correct",
+          "ss30_shape30": "as-is correct"
+        },
+        "agreement": "两种独立方法结论一致；且翻转后 Chamfer 变差(=朝向本就正确)的幅度说明该判据有区分力"
+      }
+    },
+    "known_shape_deviation_persists": {
+      "value": true,
+      "metric": "绕长度轴的 width/height RMS 比",
+      "gt_ratio": 0.787,
+      "ss20_shape20": 1.648,
+      "ss30_shape20": 1.562,
+      "ss30_shape30": 1.57,
+      "interpretation": "三臂都比 GT \"扁宽\"约 2 倍，30k 只把它从 2.09x 降到 1.98x。该偏差在 SS 级已出现、shape 级继承，是本对象上未解决的真实重建偏差。"
+    }
+  },
+  "provenance": {
+    "script": "diagnostics/infer_001_three_arms_v1/infer_001_three_arms.py",
+    "script_sha256": "c4ea0f4f8ff1ba894c2bf977fec7fc1e458a456699efbf0986e1d5443eb62997",
+    "metrics_json": "results_infer/001_three_arms_v1/metrics.json",
+    "metrics_sha256": "27a2314b019e8dde5fd7477f7ba268fa34904763ee737403f0f8bba9b6044e1a",
+    "run_log": "diagnostics/infer_001_three_arms_v1/logs/run.log",
+    "run_log_sha256": "4a91284eabdc1daadd7252280a402b951d145e02ed45ee0a92dbfaf1b305c8e7"
+  },
+  "reported_utc": "2026-10-16T08:04:18Z"
+}

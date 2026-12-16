@@ -412,3 +412,19 @@ GPU 只用 6/7；GPU 0–3 是他人 vLLM，4/5 常驻 ComfyUI。
 `diagnostics/ss_support_oracle_20261020/{ss_support_oracle.py,aggregate.py,REPORT.md}`、
 `diagnostics/tex_data_v1/{accept_tex_lora_30k.py,sweep_texflow_001.py}`、
 `scripts/utils/evaluate_fixed_frame.py`
+## 附：推理侧比例夹紧（2026-10-27）
+
+SS 输出的截面比例系统性偏厚（池内 GT `dl` 中位数 0.156 = 10/64，最小步长 1/64；模型常吐 0.20–0.29），
+且该偏差对「训练步数、视角均匀化、条件域（render/photo）」都不敏感——见 `CURRENT_STATE.md` 的 2026-10-27 条目。
+因此在推理侧加一层池内先验硬夹紧，作为不改网络结构的最小修复：
+
+```
+CliConfig: --ratio_clip {auto,off}  --ratio_clip_dl MIN,MAX  --ratio_clip_ul MIN,MAX
+           --ratio_clip_margin M (只在超出阈值 M 倍时才夹，避免无谓改动)
+相关代码: run_trellis.2.py:50 _ratio_clip/maybe_clip_ratio, :93 SS 之后, :166 进 decoder 前, :317 glb.export 前兑底
+统计来源: diagnostics/pool_ss_support_stats_20261017.json
+复现脚本: diagnostics/ratio_clip_20261027/{verify_clip.py,export_clipped_glb.py}
+```
+
+夹紧是逐轴独立的（只改越界轴），因为池内 1302 个物体从未出现 dl/ul 同时越界。
+对非 SS 图（如 `data_test` 的照片）实测 `hit=False`、数值零改动。

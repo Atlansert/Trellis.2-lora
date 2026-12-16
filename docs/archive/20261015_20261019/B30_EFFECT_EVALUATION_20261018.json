@@ -1,0 +1,320 @@
+{
+  "schema": "trellis.B30-preliminary-eval.v1",
+  "ss_results": [
+    {
+      "stem": "001",
+      "arm": "control",
+      "default_mean": [
+        0.2604166666666667,
+        1.0,
+        0.21875
+      ],
+      "default_std": [
+        0.01473139127471974,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.15625,
+        1.0,
+        0.21875
+      ],
+      "sensitivity": 1.0557538392776418,
+      "length_axis_passes": 9
+    },
+    {
+      "stem": "001",
+      "arm": "A",
+      "default_mean": [
+        0.22916666666666666,
+        1.0,
+        0.20833333333333334
+      ],
+      "default_std": [
+        0.01473139127471974,
+        0.0,
+        0.01473139127471974
+      ],
+      "target": [
+        0.15625,
+        1.0,
+        0.21875
+      ],
+      "sensitivity": 0.12678437506521656,
+      "length_axis_passes": 9
+    },
+    {
+      "stem": "001",
+      "arm": "B30",
+      "default_mean": [
+        0.21875,
+        1.0,
+        0.1875
+      ],
+      "default_std": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.15625,
+        1.0,
+        0.21875
+      ],
+      "sensitivity": 0.8953168214482009,
+      "length_axis_passes": 9
+    },
+    {
+      "stem": "005",
+      "arm": "control",
+      "default_mean": [
+        0.1875,
+        1.0,
+        0.1875
+      ],
+      "default_std": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.15625,
+        1.0,
+        0.1875
+      ],
+      "sensitivity": -0.20450762059781058,
+      "length_axis_passes": 9
+    },
+    {
+      "stem": "005",
+      "arm": "A",
+      "default_mean": [
+        0.1875,
+        1.0,
+        0.1875
+      ],
+      "default_std": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.15625,
+        1.0,
+        0.1875
+      ],
+      "sensitivity": 0.19008027522935683,
+      "length_axis_passes": 9
+    },
+    {
+      "stem": "005",
+      "arm": "B30",
+      "default_mean": [
+        0.1875,
+        1.0,
+        0.1875
+      ],
+      "default_std": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.15625,
+        1.0,
+        0.1875
+      ],
+      "sensitivity": -0.16771788990825737,
+      "length_axis_passes": 9
+    },
+    {
+      "stem": "006",
+      "arm": "control",
+      "default_mean": [
+        0.15625,
+        1.0,
+        0.1875
+      ],
+      "default_std": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.125,
+        1.0,
+        0.1875
+      ],
+      "sensitivity": 2.470733559353887e-16,
+      "length_axis_passes": 9
+    },
+    {
+      "stem": "006",
+      "arm": "A",
+      "default_mean": [
+        0.15625,
+        1.0,
+        0.1875
+      ],
+      "default_std": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.125,
+        1.0,
+        0.1875
+      ],
+      "sensitivity": 2.470733559353887e-16,
+      "length_axis_passes": 9
+    },
+    {
+      "stem": "006",
+      "arm": "B30",
+      "default_mean": [
+        0.15625,
+        1.0,
+        0.1875
+      ],
+      "default_std": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target": [
+        0.125,
+        1.0,
+        0.1875
+      ],
+      "sensitivity": 2.470733559353887e-16,
+      "length_axis_passes": 9
+    }
+  ],
+  "mesh_results": [
+    {
+      "arm": "control",
+      "stem": "001",
+      "seed": 42,
+      "shape_seed": 1042,
+      "ratio": [
+        0.2521730363368988,
+        1.0,
+        0.19819149374961853
+      ],
+      "gt": [
+        0.1396960001544968,
+        1.0,
+        0.19537395672945562
+      ],
+      "chamfer": 0.02678538326901027,
+      "vertices": 1207371,
+      "faces": 2414516
+    },
+    {
+      "arm": "control",
+      "stem": "005",
+      "seed": 42,
+      "shape_seed": 1042,
+      "ratio": [
+        0.17785871028900146,
+        1.0,
+        0.17710551619529724
+      ],
+      "gt": [
+        0.14023800551801485,
+        1.0,
+        0.17559206482570713
+      ],
+      "chamfer": 0.015277972938642616,
+      "vertices": 840425,
+      "faces": 1682112
+    },
+    {
+      "arm": "control",
+      "stem": "006",
+      "seed": 42,
+      "shape_seed": 1042,
+      "ratio": [
+        0.1407840996980667,
+        1.0,
+        0.17395956814289093
+      ],
+      "gt": [
+        0.12383800326493671,
+        1.0,
+        0.16817599556250898
+      ],
+      "chamfer": 0.013828786045534194,
+      "vertices": 734646,
+      "faces": 1473656
+    },
+    {
+      "arm": "B30",
+      "stem": "001",
+      "seed": 42,
+      "shape_seed": 1042,
+      "ratio": [
+        0.21203485131263733,
+        1.0,
+        0.1810719072818756
+      ],
+      "gt": [
+        0.1396960001544968,
+        1.0,
+        0.19537395672945562
+      ],
+      "chamfer": 0.021859020427408688,
+      "vertices": 1063914,
+      "faces": 2124920
+    },
+    {
+      "arm": "B30",
+      "stem": "005",
+      "seed": 42,
+      "shape_seed": 1042,
+      "ratio": [
+        0.1729794442653656,
+        1.0,
+        0.17607063055038452
+      ],
+      "gt": [
+        0.14023800551801485,
+        1.0,
+        0.17559206482570713
+      ],
+      "chamfer": 0.015810646773942883,
+      "vertices": 828485,
+      "faces": 1660812
+    },
+    {
+      "arm": "B30",
+      "stem": "006",
+      "seed": 42,
+      "shape_seed": 1042,
+      "ratio": [
+        0.14566849172115326,
+        1.0,
+        0.17132051289081573
+      ],
+      "gt": [
+        0.12383800326493671,
+        1.0,
+        0.16817599556250898
+      ],
+      "chamfer": 0.014135281671545527,
+      "vertices": 752480,
+      "faces": 1516864
+    }
+  ],
+  "ss_definition": "span=max-min+1; ratio to length; seeds42,43,44; crop1,1.2,1.4;12steps",
+  "mesh_definition": "raw shape decoder output, not remeshed GLB; SS seed42; shape seed1042; shape30k identical for both arms;12steps; Chamfer20000 surface points seed4242; each mesh bbox centered and uniformly normalized by longest span; no rotation/ICP",
+  "weight_sha256": "b33222787604793bd9068842b557f1ff789ced7cc9637782773f5e8115cefa7e",
+  "limitations": [
+    "three test inputs only; not holdout acceptance",
+    "mesh single seed",
+    "180 degree heading not evaluated",
+    "smoothness not evaluated in this experiment",
+    "A10 mesh not rerun in this experiment"
+  ]
+}

@@ -4,6 +4,8 @@ Chinese railway vehicle LoRA training and inference extensions for [Microsoft TR
 
 This is a **code-only repository**: source, configurations, regression tests, native dependency source, model metadata and upstream demo resources are included; datasets, model weights and experiment outputs are not. Read [project status and evaluation rules](docs/PROJECT_STATUS.md) before using historical experiment configurations. Current work freezes the original SS33k and focuses on shape detail. Test photographs have no paired 3D ground truth.
 
+For the current handover and consolidated historical reports, read [`docs/archive/PROJECT_HANDOVER_CONSOLIDATED_20261019.md`](docs/archive/PROJECT_HANDOVER_CONSOLIDATED_20261019.md) and [`docs/archive/INDEX.md`](docs/archive/INDEX.md).
+
 The original upstream overview follows. Pretrained weights must be obtained separately; see the external prerequisites in the project status document.
 
 ---

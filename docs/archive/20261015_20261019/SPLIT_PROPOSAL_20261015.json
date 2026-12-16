@@ -1,0 +1,2822 @@
+{
+ "schema": "trellis.pool-split-proposal.v1",
+ "version": 3,
+ "seed": 42,
+ "ratio_target": 0.12,
+ "pool": "/data/lzx/TRELLIS.2/data_for_train",
+ "pool_objects": 1302,
+ "texture_capable": 962,
+ "geometry_only": 340,
+ "identity_groups": 69,
+ "objects_in_identity_groups": 168,
+ "rule": "identity key: 去 '^Concept\\d+_' 前缀与 '_P' 后缀；unit 顺序 = sha256(seed|key) 升序；先锁定成员数最小的多节点 unit；再按序贪心纳入，受 cap_total/cap_tex/cap_geo 三重上限约束；其余进训练集",
+ "self_checks": {
+  "train_plus_holdout_equals_pool": true,
+  "holdout_unique_and_subset": true,
+  "no_identity_group_split": true,
+  "holdout_ratio": 0.1198,
+  "holdout_has_textured": true,
+  "holdout_has_geometry_only": true,
+  "holdout_has_multi_node": true,
+  "caps": {
+   "cap_total": 156,
+   "cap_tex": 115,
+   "cap_geo": 41
+  },
+  "achieved": {
+   "total": 156,
+   "tex": 115,
+   "geo": 41
+  }
+ },
+ "train": {
+  "objects_count": 1146,
+  "textured": 847,
+  "geometry_only": 299,
+  "objects": [
+   "001_cgt-20260814233109-4f95c_20260814_233539",
+   "002_cgt-20260814233542-7f5td_20260814_233943",
+   "003_cgt-20260814233946-rtjv7_20260815_000249",
+   "004_cgt-20260815000253-bp8rf_20260815_000824",
+   "0054d2c4-CRH2C_front_side.008",
+   "005_cgt-20260815000826-7mhjz_20260815_001158",
+   "006_cgt-20260815001200-sd2qp_20260815_001600",
+   "007_cgt-20260815001603-5hdtc_20260815_002033",
+   "008_cgt-20260815002035-nn556_20260815_002435",
+   "00bc3fc2-CRH2H_front_side.008",
+   "00c8f5c3-CRH2H_front_side.022",
+   "010_cgt-20260815002912-pg2zx_20260815_003342",
+   "011_cgt-20260815003345-6dg6p_20260815_003845",
+   "012_cgt-20260815003848-mb8vp_20260815_004247",
+   "013_cgt-20260815004250-rbb67_20260815_004850",
+   "014_cgt-20260815004853-wc842_20260815_005253",
+   "015_cgt-20260815005257-kvdrp_20260815_005626",
+   "017_cgt-20260815010033-msr7g_20260815_012637",
+   "018_cgt-20260815012640-46hml_20260815_013210",
+   "019_cgt-20260815013213-zgwpd_20260815_013743",
+   "020_cgt-20260815013746-4jdss_20260815_020050",
+   "021_cgt-20260815020053-j4sfp_20260815_020553",
+   "022_cgt-20260815020556-k8d55_20260815_021055",
+   "023_cgt-20260815021058-pf9z2_20260815_021659",
+   "024_cgt-20260815021702-ks8rj_20260815_022131",
+   "025_cgt-20260815022135-n96nw_20260815_022705",
+   "026_cgt-20260815022708-s49pt_20260815_023338",
+   "02821afb-CR200J2-JT001_03_FrontSide",
+   "028_cgt-20260815030347-q45hd_20260815_030947",
+   "029_cgt-20260815030950-rgd7s_20260815_031420",
+   "029db62b-CR200J_D_12_FrontSide",
+   "02c03b89-CRH380D_05-Side_Front",
+   "02cfe556-CRH380DStandard-Side_Front",
+   "02dba538-CRH2G_front_side.008",
+   "02ece582-CR400BF-J-0003-05-FrontSide",
+   "030_cgt-20260815031423-q5l6b_20260815_032122",
+   "031_cgt-20260815032126-ptxdj_20260815_032726",
+   "032_cgt-20260815032729-zcz54_20260815_033329",
+   "033_cgt-20260815033333-wrjft_20260815_034303",
+   "034_cgt-20260815034306-cbpb7_20260815_034736",
+   "035_cgt-20260815034739-kmh5h_20260815_035238",
+   "0369ffff-CRH2E_front_side.010",
+   "036_cgt-20260815035242-wnm6v_20260815_041214",
+   "0376a5f4-DDJ2_08_Front_Side",
+   "037_cgt-20260815041218-mds42_20260815_041648",
+   "038_cgt-20260815041651-zm4h2_20260815_042150",
+   "039_cgt-20260815042154-frj2h_20260815_042953",
+   "039af865-CRH2H_front_side.006",
+   "040_cgt-20260815042957-7ksbn_20260815_043326",
+   "041_cgt-20260815043329-vq2vt_20260815_043728",
+   "042_cgt-20260815043733-qct8t_20260815_044232",
+   "043_cgt-20260815044237-q5tpc_20260815_044706",
+   "044_cgt-20260815044710-8lgkf_20260815_045109",
+   "045_cgt-20260815045112-mgqjr_20260815_045511",
+   "046_cgt-20260815045515-9p8kw_20260815_045945",
+   "047_cgt-20260815045948-crrmk_20260815_050347",
+   "048_cgt-20260815050351-lghvz_20260815_050820",
+   "049_cgt-20260815050825-jsqvk_20260815_051224",
+   "04c94c73-CRH380B0_08-Side_Front",
+   "050_cgt-20260815051228-tnqqk_20260815_051658",
+   "051_cgt-20260815051701-d99r9_20260815_052101",
+   "052_cgt-20260815052104-wlt6k_20260815_052604",
+   "053_cgt-20260815052607-8swlt_20260815_054438",
+   "054_cgt-20260815054442-fkdfb_20260815_054912",
+   "056_cgt-20260815055449-rlvps_20260815_060218",
+   "057_cgt-20260815060222-dr67r_20260815_061122",
+   "058_cgt-20260815061125-7wv4f_20260815_062055",
+   "059_cgt-20260815062059-b7cfz_20260815_062629",
+   "05d970e7-CRH2E-Side_Front",
+   "060_cgt-20260815062632-bw7cw_20260815_063132",
+   "063_cgt-20260815064143-gsc7g_20260815_064814",
+   "064_cgt-20260815064819-vnmws_20260815_065248",
+   "065_cgt-20260815065252-5b4zl_20260815_065622",
+   "066_cgt-20260815065627-clk7x_20260815_070027",
+   "067_cgt-20260815070031-24x76_20260815_072104",
+   "067a7695-CR400BF_10-Side_Front",
+   "068_cgt-20260815072107-s2lp9_20260815_072537",
+   "06e4b8f5-CRH380D-Side_Front",
+   "06f4189a-CR200J-B_07_FrontSide",
+   "070_cgt-20260815073015-nvbl4_20260815_073415",
+   "071_cgt-20260815073419-4phrj_20260815_073819",
+   "072_cgt-20260815073822-p5cnz_20260815_074221",
+   "073_cgt-20260815074225-2r2vk_20260815_074725",
+   "074_cgt-20260815074729-q8vp7_20260815_075129",
+   "076_cgt-20260815080107-9zpg7_20260815_080436",
+   "079_cgt-20260815081314-4jfrt_20260815_081914",
+   "081_cgt-20260815082521-f2mrq_20260815_082950",
+   "081d1d1c-CRH380AJ_front_side.017",
+   "083_cgt-20260815083357-qqzqr_20260815_084027",
+   "083e0f3e-C300BF-K-0001-03-FrontSide",
+   "084_cgt-20260815084030-wgztf_20260815_084359",
+   "085_cgt-20260815084403-vc4m4_20260815_090405",
+   "086_cgt-20260815090409-qlkqv_20260815_090808",
+   "087255a6-CR300BF-0006-Side_Front",
+   "088_cgt-20260815091214-nhkhn_20260815_091814",
+   "089_cgt-20260815091817-z79jm_20260815_092317",
+   "090_cgt-20260815092320-l2szz_20260815_092719",
+   "091_cgt-20260815092723-tz8ds_20260815_094725",
+   "092_cgt-20260815094729-bnf5k_20260815_095359",
+   "093_cgt-20260815095402-zrsbx_20260815_095901",
+   "094_cgt-20260815095905-bvrpk_20260815_100404",
+   "095_cgt-20260815100408-df2cz_20260815_100737",
+   "0967e380-CR400BF_17_FrontSide",
+   "096_cgt-20260815100740-d4g78_20260815_101340",
+   "097_cgt-20260815101344-qhqmd_20260815_102314",
+   "098_cgt-20260815102319-9zhwn_20260815_102949",
+   "099_cgt-20260815102954-lbtqs_20260815_103553",
+   "0c2bbbba-NYJ2-Side_Front",
+   "0c8be8ba-CRH1E_NEW_5-Side_Front",
+   "0c8db252-CR450AF_19_FrontSide",
+   "0d353b56-CRH2C_front_side.006",
+   "0f11ad10-CRH2J_front_side.002",
+   "0fd064a8-C400BF-K-0001-01-FrontSide.010",
+   "100_cgt-20260815103557-lvhl4_20260815_103955",
+   "101_cgt-20260815103959-vqtcv_20260815_104528",
+   "102_cgt-20260815104534-bdstr_20260815_105033",
+   "103_cgt-20260815105038-xpmrl_20260815_105607",
+   "10491f10-CRH380G_06-Side_Front",
+   "104_cgt-20260815105611-9pqv6_20260815_111512",
+   "105_cgt-20260815111518-hnngd_20260815_112049",
+   "106_cgt-20260815112053-jlfkn_20260815_112452",
+   "109_cgt-20260815113603-t2d42_20260815_114204",
+   "109c09fc-CRH6A_02_FrontSide",
+   "110_cgt-20260815114208-k8gk8_20260815_114607",
+   "112_cgt-20260815115114-8wmp9_20260815_115513",
+   "113_cgt-20260815115516-n5brz_20260815_121418",
+   "114_cgt-20260815121421-msjtz_20260815_122521",
+   "115_cgt-20260815122525-xbf5z_20260815_122955",
+   "117_cgt-20260815123703-d76qg_20260815_124232",
+   "1187d110-CRH380AJ_front_side.019",
+   "118_cgt-20260815124236-5ks6g_20260815_124705",
+   "119_cgt-20260815124709-95t8v_20260815_125109",
+   "11b0b9ca-CR400BF_2-Side_Front",
+   "11cce4e6-CRH380BL_02-Side_Front",
+   "120_cgt-20260815125115-4jwmc_20260815_125514",
+   "121_cgt-20260818225539-s8hnm_20260818_230009",
+   "122_cgt-20260818230011-4j82q_20260818_230411",
+   "123_cgt-20260818230413-77n45_20260818_230814",
+   "124_cgt-20260818230818-w2sjn_20260818_231218",
+   "125_cgt-20260818231221-zp6hp_20260818_231751",
+   "126_cgt-20260818231754-5c997_20260818_232126",
+   "127988aa-CRH6A_07_FrontSide",
+   "127_cgt-20260818232128-66lwr_20260818_232658",
+   "128_cgt-20260818232701-94rx5_20260818_233301",
+   "129959bf-CRH1A__8-Side_Front",
+   "129_cgt-20260818233304-kqsvj_20260818_233804",
+   "130_cgt-20260818233807-7m6v7_20260818_234208",
+   "131_cgt-20260818234210-sghjp_20260818_234641",
+   "132_cgt-20260818234643-x5nnx_20260818_235144",
+   "133_cgt-20260818235146-gfxxh_20260818_235747",
+   "135_cgt-20260819002756-pplbw_20260819_003458",
+   "137_cgt-20260819004205-mlzkv_20260819_004706",
+   "1389f008-CR200J-C-Side_Front",
+   "138_cgt-20260819004708-2x45p_20260819_005039",
+   "139_cgt-20260819005042-8pv2m_20260819_005443",
+   "13a42ae6-CRH2_5-Side_Front",
+   "140_cgt-20260819005445-bzjk9_20260819_011519",
+   "141_cgt-20260819011521-bw6sz_20260819_011952",
+   "142_cgt-20260819011954-2tjnj_20260819_012425",
+   "143_cgt-20260819012428-cdd78_20260819_012828",
+   "144_cgt-20260819012831-5d9dg_20260819_014734",
+   "145_cgt-20260819014738-pmxpz_20260819_015509",
+   "146_cgt-20260819015512-zjjj8_20260819_020443",
+   "148_cgt-20260819021254-jwc8l_20260819_021754",
+   "149_cgt-20260819021757-gp46q_20260819_022227",
+   "14ed160b-CRH380A_9-Side_Front",
+   "150_cgt-20260819022230-swxt7_20260819_022730",
+   "151_cgt-20260819022734-zf8gw_20260819_023404",
+   "153_cgt-20260819024144-db7pd_20260819_024514",
+   "154_cgt-20260819024516-vtnqt_20260819_024916",
+   "155_cgt-20260819024919-xbn59_20260819_025319",
+   "156_cgt-20260819025321-wccmn_20260819_025651",
+   "157_cgt-20260819025653-rxdmn_20260819_030053",
+   "157d19b8-CRH2G_front_side.003",
+   "1580f239-CRH3C-02-FrontSide",
+   "158_cgt-20260819030056-bzrz7_20260819_030456",
+   "159_cgt-20260819030459-zfb4p_20260819_030828",
+   "160352b8-CJ3_-_05_-_FrontSide",
+   "160_cgt-20260819030831-ptl5c_20260819_031501",
+   "161_cgt-20260819031504-jzsm5_20260819_032034",
+   "162_cgt-20260819032036-j572d_20260819_032506",
+   "163_cgt-20260819032509-tljv6_20260819_032939",
+   "165_cgt-20260819033344-xpg2m_20260819_033714",
+   "166_cgt-20260819033720-flbc6_20260819_034250",
+   "167_cgt-20260819034253-5l6dl_20260819_034623",
+   "168_cgt-20260819034625-q8mws_20260819_035055",
+   "169_cgt-20260819035058-lk2xk_20260819_035458",
+   "170_cgt-20260819035500-wdnqx_20260819_040030",
+   "171_cgt-20260819040033-q8hwq_20260819_040503",
+   "172_cgt-20260819040506-ngd95_20260819_040905",
+   "175_cgt-20260819041814-w5mrt_20260819_042213",
+   "176_cgt-20260819042216-8d946_20260819_042616",
+   "177_cgt-20260819042619-svdll_20260819_043149",
+   "178_cgt-20260819043153-7d4nd_20260819_043623",
+   "17931353-DJF2-2-Side_Front_cgt-20260811210542-w68kr_20260811_212547",
+   "179_cgt-20260819043626-pch2d_20260819_043955",
+   "17b091c6-CJ6_-_05_-_FrontSide",
+   "17b1d1a5-CRH380CL_09-Side_Front",
+   "180_cgt-20260819043959-pt77g_20260819_044358",
+   "181_cgt-20260819044402-f279z_20260819_044802",
+   "182_cgt-20260819044804-tts74_20260819_045204",
+   "183_cgt-20260819045207-nvwdq_20260819_045607",
+   "184_cgt-20260819045609-s9ldj_20260819_050009",
+   "185_cgt-20260819050012-492z2_20260819_050512",
+   "186_cgt-20260819050515-9bjcp_20260819_051145",
+   "188_cgt-20260819051521-dvzs7_20260819_052021",
+   "189_cgt-20260819052025-4gbz9_20260819_052525",
+   "18f65b9b-CR400BF_4-Side_Front",
+   "190_cgt-20260819052527-jpwch_20260819_053027",
+   "192_cgt-20260819053403-wmpcs_20260819_053803",
+   "193_cgt-20260819053806-c4pgg_20260819_054336",
+   "1941c2e0-CRH6F-0409-Side_Front",
+   "194_cgt-20260819054339-jwn89_20260819_054839",
+   "195_cgt-20260819054843-v8sn6_20260819_055343",
+   "196_cgt-20260819055346-7bsl7_20260819_055746",
+   "197_cgt-20260819055749-mcktz_20260819_060319",
+   "199_cgt-20260819060725-pr62g_20260819_061155",
+   "19cdfe20-CR400BF_05_FrontSide",
+   "1a99a5ca-CJ3_-_06_-_FrontSide",
+   "1ad5948f-CR400BF-J-0003-10-FrontSide",
+   "1b949150-KCIC400AF-2205-Side_Front",
+   "1bd6d567-CRH2H_front_side.013",
+   "1c61d17c-CRH380G_08-Side_Front",
+   "1c965cac-CRH380B0_07-Side_Front",
+   "1d02b324-CRH1A-Side_Front",
+   "1da9115b-CRH3C-03-FrontSide",
+   "1db1ab29-CRH1E_NEW_3-Side_Front",
+   "1e9f3150-CRH380A_8-Side_Front",
+   "1ed5afe2-NZJ_06_FrontSide",
+   "1edd5738-KDZ1_03_FrontSide",
+   "200_cgt-20260819061158-6p5gh_20260819_061558",
+   "201_cgt-20260819061601-xz8b9_20260819_061931",
+   "202575eb-NZJ_09_FrontSide",
+   "202_cgt-20260819061934-km25x_20260819_062334",
+   "203_cgt-20260819062338-jh8wm_20260819_063008",
+   "20420eee-CR200J1-08-FrontSide",
+   "204_cgt-20260819063011-mgtkl_20260819_063611",
+   "205_cgt-20260819063614-5nsdj_20260819_065517",
+   "206_cgt-20260819065520-7cqx6_20260819_065850",
+   "207_cgt-20260819065853-l5qqc_20260819_070424",
+   "209_cgt-20260819070830-p47wd_20260819_071230",
+   "20e2e056-CRH380CL_08-Side_Front",
+   "2109f974-CRH2A-2010-Side_Front",
+   "210_cgt-20260819071233-kpfkt_20260819_073406",
+   "211_cgt-20260819073409-7f9tj_20260819_074009",
+   "212_cgt-20260819074012-mqvq2_20260819_074412",
+   "213_cgt-20260819074415-hwql4_20260819_075115",
+   "214_cgt-20260819075118-hx7ch_20260819_075648",
+   "215_cgt-20260819075651-cpvph_20260819_080251",
+   "216_cgt-20260819080254-wq8r5_20260819_081024",
+   "217_cgt-20260819081027-2w4sm_20260819_081427",
+   "218_cgt-20260819081430-2xmc2_20260819_081829",
+   "219_cgt-20260819081833-8n68d_20260819_082233",
+   "21fac36c-CRH2C_front_side.013",
+   "220_cgt-20260819082236-b6pld_20260819_082635",
+   "221_cgt-20260819082639-7nvmj_20260819_083210",
+   "222_cgt-20260819083214-jrvcv_20260819_083614",
+   "223_cgt-20260819083618-9pcd8_20260819_084048",
+   "225_cgt-20260819084426-fv8cs_20260819_084856",
+   "2277ccd5-CRH0307-0001-05-FrontSide",
+   "227_cgt-20260819085536-8xzrg_20260819_085935",
+   "229_cgt-20260819090313-lht5b_20260819_090813",
+   "22d671f2-CR200J_D_07_FrontSide",
+   "22e95e83-CR200J-D-Side_Front",
+   "230_cgt-20260819090817-njrk7_20260819_091246",
+   "231_cgt-20260819091250-sdfk2_20260819_091749",
+   "232_cgt-20260819091753-lxc98_20260819_092222",
+   "233_cgt-20260819092226-g7mdt_20260819_092656",
+   "234_cgt-20260819092701-2rxlx_20260819_093301",
+   "235_cgt-20260819093305-ph4qh_20260819_093705",
+   "23695f3a-CRH2H_front_side.020",
+   "236_cgt-20260819093708-wrz6q_20260819_094208",
+   "237_cgt-20260819094212-z4s75_20260819_094843",
+   "238_cgt-20260819094846-c42mt_20260819_095416",
+   "238f50a5-CRH6F-A-0443-Side_Front",
+   "239_cgt-20260819095419-4bw9t_20260819_095919",
+   "23c7be06-CRH2G_front_side.011",
+   "23e21e6e-CRH380B_10-Side_Front",
+   "23e8f790-CRH380AM_front_side.001",
+   "23ed37b4-CRH3A_01-Side_Front",
+   "240_cgt-20260819095922-6wt25_20260819_100653",
+   "24d9afd7-CRH380AL-Side_Front",
+   "2516c5c5-CR300AF-0003_-_03_-_FrontSide",
+   "257b08c8-CRH1E_NEW_10-Side_Front",
+   "25d5db2f-KDZ1A_02_FrontSide",
+   "25fabd6f-CRH380AJ_front_side.024",
+   "26391ae2-CR300AF-0003_-_02_-_FrontSide",
+   "264e1458-CRH380CL_010-Side_Front",
+   "2750304f-CRH380G_03-Side_Front",
+   "27b776c7-CRH2J_front_side.007",
+   "28288e01-CRH1A_10-Side_Front",
+   "29994343-CRH380B_08-Side_Front_cgt-20260811212550-fn4jf_20260811_212953",
+   "2a78e20c-CRH380CL_03-Side_Front",
+   "2a7d0c84-CRH2H_front_side.014",
+   "2b592a3f-CRH1A_4-Side_Front",
+   "2bd6ad29-KDZ1A_09_FrontSide",
+   "2c3b1ff7-CRH380AL_front_side.007",
+   "2c94823c-CRH3A_05-Side_Front",
+   "2d07912a-CRH400AF-A-08-FrontSide",
+   "2dd7c584-CRH380D_10-Side_Front",
+   "2e26880d-CJ1_-_11_-FrontSide",
+   "32852497-CRH380BL_08-Side_Front_cgt-20260811212955-mbcmp_20260811_213928",
+   "37778099-CRH380AJ_front_side_012_cgt-20260811213931-6r2hr_20260811_214534",
+   "44797053-CRH380BJ_02-Side_Front_cgt-20260811214538-5qcrj_20260811_215111",
+   "70971009-CRH6F-A-0452-Side_Front_cgt-20260811220557-p7slv_20260811_221130",
+   "75985417-CRH3A_07-Side_Front_cgt-20260811221838-cvbfs_20260811_222241",
+   "86727166-CR450AF_04_FrontSide_cgt-20260811223124-fgfz9_20260811_223555",
+   "9075002a-CRH2_10-Side_Front_cgt-20260811223558-rr4mn_20260811_224000",
+   "C300BF-K-0001-02_P",
+   "C300BF-K-0001-03_P",
+   "C300BF-K-0001-04_P",
+   "C300BF-K-0001-05_P",
+   "C300BF-K-0001-06_P",
+   "C300BF-K-0001-07_P",
+   "C300BF-K-0001-08_P",
+   "C300BF-K-0001-09_P",
+   "C300BF-K-0001-10_P",
+   "C400BF-K-0001-03_P",
+   "C400BF-K-0001-04_P",
+   "C400BF-K-0001-05_P",
+   "C400BF-K-0001-09_P",
+   "C400BF-K-0001-10_P",
+   "C400BF_K_0001_P",
+   "CJ1 - 01_P",
+   "CJ1 - 02_P",
+   "CJ1 - 03_P",
+   "CJ1 - 04_P",
+   "CJ1 - 05_P",
+   "CJ1 - 06_P",
+   "CJ1 - 07_P",
+   "CJ1 - 08_P",
+   "CJ1 - 09_P",
+   "CJ1 - 10_P",
+   "CJ1 - 11_P",
+   "CJ1 - 12_P",
+   "CJ1_P",
+   "CJ2 - 01_P",
+   "CJ2 - 02_P",
+   "CJ2 - 03_P",
+   "CJ2 - 05_P",
+   "CJ2 - 06_P",
+   "CJ2 - 07_P",
+   "CJ2 - 08_P",
+   "CJ2 - 09_P",
+   "CJ2 - 10_P",
+   "CJ2_P",
+   "CJ3 - 01_P",
+   "CJ3 - 02_P",
+   "CJ3 - 03_P",
+   "CJ3 - 04_P",
+   "CJ3 - 05_P",
+   "CJ3 - 06_P",
+   "CJ3 - 07_P",
+   "CJ3 - 08_P",
+   "CJ3 - 09_P",
+   "CJ3_P",
+   "CJ5 - 0505 - 01_P",
+   "CJ5 - 0505 - 02_P",
+   "CJ5 - 0505 - 05_P",
+   "CJ5 - 0505 - 06_P",
+   "CJ5 - 0505 - 07_P",
+   "CJ5 - 0505 - 08_P",
+   "CJ5 - 0505 - 09_P",
+   "CJ5 - 0505 - 10_P",
+   "CJ5-0505_P",
+   "CJ5-0506_P",
+   "CJ5E-A-0509 无配属",
+   "CJ6 - 01_P",
+   "CJ6 - 02_P",
+   "CJ6 - 03_P",
+   "CJ6 - 04_P",
+   "CJ6 - 05_P",
+   "CJ6 - 06_P",
+   "CJ6 - 07_P",
+   "CJ6 - 08_P",
+   "CJ6 - 10_P",
+   "CJ6-0703 广铁广州动车段",
+   "CJ6-0706 广铁长沙车辆段",
+   "CR200J-B_01_P",
+   "CR200J-B_03_P",
+   "CR200J-B_04_P",
+   "CR200J-B_05_P1",
+   "CR200J-B_06_P",
+   "CR200J-B_07_P",
+   "CR200J-B_08_P",
+   "CR200J-B_09_P",
+   "CR200J-B_10_P",
+   "CR200J-B_11_P",
+   "CR200J-B_12_P",
+   "CR200J-B_13_P",
+   "CR200J-B_14_P",
+   "CR200J-B_15_P",
+   "CR200J-B_16_P",
+   "CR200J-B_17_P",
+   "CR200J-B_18_P",
+   "CR200J-B_19_P",
+   "CR200J-B_20_P",
+   "CR200J-B_23_P",
+   "CR200J-B_25_P",
+   "CR200J-B_26_P",
+   "CR200J-B_27_P",
+   "CR200J-B_28_P",
+   "CR200J-B_29_P",
+   "CR200J-B_30_P",
+   "CR200J-B_31_P",
+   "CR200J-B_32_P",
+   "CR200J-B_33_P",
+   "CR200J-B_34_P",
+   "CR200J-B_35_P",
+   "CR200J-B_37_P",
+   "CR200J-B_38_P",
+   "CR200J-B_39_P",
+   "CR200J-B_41_P",
+   "CR200J-B_42_P",
+   "CR200J-B_43_P",
+   "CR200J-B_44_P",
+   "CR200J-B_45_P",
+   "CR200J-B_46_P",
+   "CR200J-B_47_P",
+   "CR200J-B_48_P",
+   "CR200J0-B_P",
+   "CR200J0-C_P",
+   "CR200J0-D_P",
+   "CR200J1-01_P",
+   "CR200J1-02_P",
+   "CR200J1-03_P",
+   "CR200J1-04_P",
+   "CR200J1-05_P",
+   "CR200J1-06_P",
+   "CR200J1-07_P",
+   "CR200J1-08_P",
+   "CR200J1-09_P",
+   "CR200J1-10_P",
+   "CR200J2-JT001_01_P",
+   "CR200J2-JT001_02_P",
+   "CR200J2-JT001_03_P",
+   "CR200J2-JT001_04_P",
+   "CR200J2-JT001_05_P",
+   "CR200J2-JT001_07_P",
+   "CR200J2-JT001_08_P",
+   "CR200J2-JT001_09_P",
+   "CR200J2-JT001_10_P",
+   "CR200J_D_01_P",
+   "CR200J_D_02_P",
+   "CR200J_D_03_P",
+   "CR200J_D_05_P",
+   "CR200J_D_06_P",
+   "CR200J_D_07_P",
+   "CR200J_D_11_P",
+   "CR200J_D_12_P",
+   "CR200J_D_13_P",
+   "CR200型动车组 FXD1-J0069 上局",
+   "CR200型动车组 FXD1-J0220 京局",
+   "CR200型动车组 FXD1-J0257 昆局",
+   "CR200型动车组 FXD1-J0266 郑局",
+   "CR200型动车组 FXD1-J0272 广铁",
+   "CR200型动车组 FXD1-J0284 武局",
+   "CR200型动车组 FXD1-J0290 武局",
+   "CR200型动车组 FXD1-J0291 武局",
+   "CR200型动车组 FXD1-J0302 西局",
+   "CR200型动车组 FXD1-J8208 西局西段",
+   "CR200型动车组 FXD3-J0230 成局",
+   "CR200型动车组 FXD3-J0243 成局成段",
+   "CR200型动车组 FXD3-J0260 西局",
+   "CR200型动车组 FXD3-J0274 乌局",
+   "CR200型动车组 FXD3-J0286 成局",
+   "CR200型动车组 FXD3-J0288 济局",
+   "CR200型动车组 FXD3-J0297 成局",
+   "CR200型动车组 FXD3-J0298 成局",
+   "CR200型动车组 FXD3-J0312 兰局",
+   "CR200型动车组 FXD3-J0314 兰局",
+   "CR200型动车组 FXD3-J0315 成局",
+   "CR200型动车组 FXD3-J0324 京局",
+   "CR200型动车组 FXD3-J0334 成局",
+   "CR200型动车组 FXD3-J0335 成局",
+   "CR200型动车组 FXN3-A-J0001 无配属",
+   "CR300AF-0003 -01_P",
+   "CR300AF-0003 -02_P",
+   "CR300AF-0003 -03_P",
+   "CR300AF-0003 -04_P",
+   "CR300AF-0003 -05_P",
+   "CR300AF-0003 -06_P",
+   "CR300AF-0003 -07_P",
+   "CR300AF-0003 -08_P",
+   "CR300AF-0003 -09_P",
+   "CR300AF-0004 宁局南宁车辆段",
+   "CR300AF-1004 广铁广州动车段",
+   "CR300AF-2001 济局青岛动车段",
+   "CR300AF-2004 济局青岛动车段",
+   "CR300AF-2005 济局青岛动车段",
+   "CR300AF-2017 成局贵阳车辆段",
+   "CR300AF-2018 成局贵阳车辆段",
+   "CR300AF-2021 昆局昆明车辆段",
+   "CR300AF-2024 昆局昆明车辆段",
+   "CR300AF-2036 济局青岛动车段",
+   "CR300BF-3001 西局西安动车段",
+   "CR300BF-5015 上局南京动车段",
+   "CR300BF-5039 郑局郑州动车段",
+   "CR400AF-1011 广铁广州动车段",
+   "CR400AF-1012 广铁广州动车段",
+   "CR400AF-1015 广铁广州动车段",
+   "CR400AF-1023 广铁广州动车段",
+   "CR400AF-2008 京局北京动车段",
+   "CR400AF-2024 广铁长沙车辆段",
+   "CR400AF-2031 成局重庆车辆段",
+   "CR400AF-2038 广铁长沙车辆段",
+   "CR400AF-2091 济局青岛动车段",
+   "CR400AF-2124 武局武汉动车段",
+   "CR400AF-2130 广铁长沙车辆段",
+   "CR400AF-A-1028 广铁广州动车段",
+   "CR400BF-A-3104 上局上海动车段",
+   "CR400BF-GZ-5262 哈局哈尔滨动车段",
+   "CR400BF-J-0003-01_P",
+   "CR400BF-J-0003-02_P",
+   "CR400BF-J-0003-03_P",
+   "CR400BF-J-0003-04_P",
+   "CR400BF-J-0003-05_P",
+   "CR400BF-J-0003-06_P",
+   "CR400BF-J-0003-07_P",
+   "CR400BF-J-0003-08_P",
+   "CR400BF-J-0003-10_P",
+   "CR400BF-J-0511 铁路总公司",
+   "CR400BF_02_P",
+   "CR400BF_03_P",
+   "CR400BF_04_P",
+   "CR400BF_06_P",
+   "CR400BF_07_P",
+   "CR400BF_08_P",
+   "CR400BF_09_P",
+   "CR400BF_10_P",
+   "CR400BF_11_P",
+   "CR400BF_12_P",
+   "CR400BF_13_P",
+   "CR400BF_14_P",
+   "CR400BF_17_P",
+   "CR400BF_18_P",
+   "CR400BF_20_P",
+   "CR400BF_21_P",
+   "CR400BF_22_P",
+   "CR400BF_23_P",
+   "CR400BF_24_P",
+   "CR400BF_26_P",
+   "CR400BF_27_P",
+   "CR400BF_28_P",
+   "CR400BF_29_P",
+   "CR400BF_30_P",
+   "CR400BF_31_P",
+   "CR400BF_32_P",
+   "CR400BF_33_P",
+   "CR400BF_34_P",
+   "CR400BF_35_P",
+   "CR450AF_01_P",
+   "CR450AF_02_P",
+   "CR450AF_03_P",
+   "CR450AF_04_P",
+   "CR450AF_05_P",
+   "CR450AF_06_P",
+   "CR450AF_10_P",
+   "CR450AF_11_P",
+   "CR450AF_12_P",
+   "CR450AF_13_P",
+   "CR450AF_14_P",
+   "CR450AF_15_P",
+   "CR450AF_16_P",
+   "CR450AF_17_P",
+   "CR450AF_18_P",
+   "CR450AF_19_P",
+   "CR450AF_20_P",
+   "CR450AF_21_P",
+   "CR450AF_22_P",
+   "CR450AF_26_P",
+   "CR450AF_27_P",
+   "CR450AF_28_P",
+   "CR450AF_29_P",
+   "CR450AF_30_P",
+   "CR450AF_33_P",
+   "CR450AF_34_P",
+   "CR450AF_35_P",
+   "CR450AF_36_P",
+   "CRH0307-0001-01_P",
+   "CRH0307-0001-02_P",
+   "CRH0307-0001-03_P",
+   "CRH0307-0001-04_P",
+   "CRH0307-0001-05_P",
+   "CRH0307-0001-06_P",
+   "CRH0307-0001-07_P",
+   "CRH0307-0001-08_P",
+   "CRH0307-0001-09_P",
+   "CRH0307-0001-10_P",
+   "CRH1A 1-P",
+   "CRH1A 10-P",
+   "CRH1A 2-P",
+   "CRH1A 3-P",
+   "CRH1A 4-P",
+   "CRH1A 5-P",
+   "CRH1A 6-P",
+   "CRH1A 7-P",
+   "CRH1A 8-P",
+   "CRH1A-1005 广铁广州动车段",
+   "CRH1A-1029 成局成都动车段",
+   "CRH1A-1038 成局成都动车段",
+   "CRH1A-1111 南局福州动车段",
+   "CRH1A-1112 南局福州动车段",
+   "CRH1A-1120 南局福州动车段",
+   "CRH1A-1122 南局福州动车段",
+   "CRH1A-1132 南局福州动车段",
+   "CRH1A-A_manual",
+   "CRH1E_manual",
+   "CRH2A(Standard)_manual",
+   "CRH2A-2059 武局武汉动车段",
+   "CRH2A-2282 南局福州动车段",
+   "CRH2B_manual",
+   "CRH2C_01_20251125",
+   "CRH2E-2464 京局北京动车段",
+   "CRH2E_P",
+   "CRH2E_manual",
+   "CRH2G_5219_P",
+   "CRH2G_P",
+   "CRH2H_2417_P",
+   "CRH2J_0205_P",
+   "CRH380A-2841 太局太原车辆段",
+   "CRH380AD_P",
+   "CRH380AJ.001_P",
+   "CRH380AJ.002_P",
+   "CRH380AJ.006_P",
+   "CRH380AJ.007_P",
+   "CRH380AJ.009_P",
+   "CRH380AJ.010_P",
+   "CRH380AJ.011_P",
+   "CRH380AJ.012_P",
+   "CRH380AJ.014_P",
+   "CRH380AJ.015_P",
+   "CRH380AJ.017_P",
+   "CRH380AJ.018_P",
+   "CRH380AJ.019_P",
+   "CRH380AJ.020_P",
+   "CRH380AJ.022_P",
+   "CRH380AJ.024_P",
+   "CRH380AL (2)_P",
+   "CRH380AL-2575 武局武汉动车段",
+   "CRH380AL.001_P",
+   "CRH380AL.002_P",
+   "CRH380AL.003_P",
+   "CRH380AL.004_P",
+   "CRH380AL.005_P",
+   "CRH380AL.006_P",
+   "CRH380AL.007_P",
+   "CRH380AL.009_P",
+   "CRH380AL.010_P",
+   "CRH380AM-0204-2_P",
+   "CRH380AM001_P",
+   "CRH380AM002_P",
+   "CRH380AM003_P",
+   "CRH380AM004_P",
+   "CRH380AM005_P",
+   "CRH380AM006_P",
+   "CRH380AM007_P",
+   "CRH380AM009_P",
+   "CRH380AM010_P",
+   "CRH380A_10_P",
+   "CRH380A_1_P",
+   "CRH380A_2_P",
+   "CRH380A_3_P",
+   "CRH380A_4_P",
+   "CRH380A_5_P",
+   "CRH380A_6_P",
+   "CRH380A_7_P",
+   "CRH380A_8_P",
+   "CRH380A_9_P",
+   "CRH380B0_02_P",
+   "CRH380B0_03_P",
+   "CRH380B0_04_P",
+   "CRH380B0_05_P",
+   "CRH380B0_06_P",
+   "CRH380B0_08_P",
+   "CRH380B0_09_P",
+   "CRH380B0_10_P",
+   "CRH380BJ_01_P",
+   "CRH380BJ_02_P",
+   "CRH380BJ_04_P",
+   "CRH380BJ_05_P",
+   "CRH380BJ_06_P",
+   "CRH380BJ_08_P",
+   "CRH380BJ_10_P",
+   "CRH380BL_01_P",
+   "CRH380BL_02_P",
+   "CRH380BL_03_P",
+   "CRH380BL_04_P",
+   "CRH380BL_05_P",
+   "CRH380BL_06_P",
+   "CRH380BL_07_P",
+   "CRH380BL_08_P",
+   "CRH380BL_10_P",
+   "CRH380BL_9_P",
+   "CRH380B_01_P",
+   "CRH380B_03_P",
+   "CRH380B_04_P",
+   "CRH380B_05_P",
+   "CRH380B_06_P",
+   "CRH380B_07_P",
+   "CRH380B_08_P",
+   "CRH380B_09_P",
+   "CRH380B_10_P",
+   "CRH380CL_01_P",
+   "CRH380CL_02_P",
+   "CRH380CL_04_P",
+   "CRH380CL_05_P",
+   "CRH380CL_06_P",
+   "CRH380CL_07_P",
+   "CRH380CL_08_P",
+   "CRH380CL_09_P",
+   "CRH380CL_10_P",
+   "CRH380D_01_P",
+   "CRH380D_02_P",
+   "CRH380D_03_P",
+   "CRH380D_04_P",
+   "CRH380D_05_P",
+   "CRH380D_06_P",
+   "CRH380D_07_P",
+   "CRH380D_08_P",
+   "CRH380D_10_P",
+   "CRH380G_01_P",
+   "CRH380G_02_P",
+   "CRH380G_03_P",
+   "CRH380G_05_P",
+   "CRH380G_06_P",
+   "CRH380G_08_P",
+   "CRH380G_09_P",
+   "CRH380G_10_P",
+   "CRH3A_02_P",
+   "CRH3A_03_P",
+   "CRH3A_04_P",
+   "CRH3A_05_P",
+   "CRH3A_07_P",
+   "CRH3A_08_P",
+   "CRH3A_09_P",
+   "CRH3C-01_P",
+   "CRH3C-02_P",
+   "CRH3C-03_P",
+   "CRH3C-04_P",
+   "CRH3C-05_P",
+   "CRH3C-06_P",
+   "CRH3C-07_P",
+   "CRH3C-08_P",
+   "CRH3C-09_P",
+   "CRH3C-10_P",
+   "CRH3C_P",
+   "CRH400AF-A-01_P",
+   "CRH400AF-A-02_P",
+   "CRH400AF-A-03_P",
+   "CRH400AF-A-04_P",
+   "CRH400AF-A-05_P",
+   "CRH400AF-A-06_P",
+   "CRH400AF-A-08_P",
+   "CRH400AF-A-09_P",
+   "CRH5-001A-01_P",
+   "CRH5-001A-02_P",
+   "CRH5-001A-03_P",
+   "CRH5-001A-04_P",
+   "CRH5-001A-05_P",
+   "CRH5-001A-06_P",
+   "CRH5-001A-07_P",
+   "CRH5-001A-08_P",
+   "CRH5-001A-09_P",
+   "CRH5-001A-10_P",
+   "CRH5A_P",
+   "CRH5E_Front_P",
+   "CRH5J_0501_P",
+   "CRH5_001A_Side_P",
+   "CRH6A-0613 广铁广州动车段",
+   "CRH6A_0002_A_P",
+   "CRH6A_01_P",
+   "CRH6A_02_P",
+   "CRH6A_0420_P",
+   "CRH6A_0424_P",
+   "CRH6A_0439_P",
+   "CRH6A_04_P",
+   "CRH6A_05_P",
+   "CRH6A_0618_Front_P",
+   "CRH6A_06_P",
+   "CRH6A_07_P",
+   "CRH6A_4002_P",
+   "CRH6F-0409_P",
+   "CRH6F-A-0442_P",
+   "CRH6F-A-0443_P",
+   "CRH6F-A-0447_P",
+   "CRH6F-A-0452_P",
+   "CRH6F_0402_P",
+   "CRH6F_4003_P",
+   "Concept001_CJ5E-A-0509 无配属_P",
+   "Concept002_CJ6-0706 广铁长沙车辆段_P",
+   "Concept003_CR200型动车组 FXD1-J0220 京局_P",
+   "Concept005_CR200型动车组 FXD1-J0280 广铁_P",
+   "Concept006_CR200型动车组 FXD1-J0302 西局_P",
+   "Concept007_CR200型动车组 FXD1-J8208 西局西段_P",
+   "Concept008_CR200型动车组 FXD3-J0044 西局_P",
+   "Concept009_CR200型动车组 FXD3-J0298 成局_P",
+   "Concept011_CR300AF-0004 宁局南宁车辆段_P",
+   "Concept012_CR400AF-A-1028 广铁广州动车段_P",
+   "Concept013_CRH2A-2059 武局武汉动车段_P",
+   "Concept014_CRH2A-2282 南局福州动车段_P",
+   "Concept015_CRH2A-2433 宁局南宁车辆段_P",
+   "Concept016_CRH2E-2464 京局北京动车段_P",
+   "Concept017_CRH380A-2684 南局南昌车辆段_P",
+   "Concept018_CRH380A-2841 太局太原车辆段_P",
+   "Concept019_CRH380AL-2575 武局武汉动车段_P",
+   "Concept020_CRH380BL-5891 郑局郑州动车段_P",
+   "Concept021_CRH6A-0613 广铁广州动车段_P",
+   "Concept022_复兴电1-动集-0014 FXD1-J0014 上局_P",
+   "Concept023_正侧视图视角_1_P",
+   "Concept024_正侧视图视角_2_P",
+   "Concept025_正侧视图视角_3_P",
+   "Concept026_正侧视图视角_4_P",
+   "Concept029_CJ5E-A-0509 无配属_P",
+   "Concept030_CJ6-0703 广铁广州动车段_P",
+   "Concept031_CJ6-0704 广铁广州动车段_P",
+   "Concept032_CJ6-0706 广铁长沙车辆段_P",
+   "Concept033_CJ6-0714 广铁广州动车段_P",
+   "Concept034_CR200型动车组 FXD1-J0069 上局_P",
+   "Concept035_CR200型动车组 FXD1-J0220 京局_P",
+   "Concept038_CR200型动车组 FXD1-J0257 昆局_P",
+   "Concept039_CR200型动车组 FXD1-J0265 郑局_P",
+   "Concept040_CR200型动车组 FXD1-J0266 郑局_P",
+   "Concept041_CR200型动车组 FXD1-J0267 郑局_P",
+   "Concept043_CR200型动车组 FXD1-J0272 广铁_P",
+   "Concept044_CR200型动车组 FXD1-J0273 广铁_P",
+   "Concept045_CR200型动车组 FXD1-J0274 广铁_P",
+   "Concept047_CR200型动车组 FXD1-J0280 广铁_P",
+   "Concept048_CR200型动车组 FXD1-J0284 武局_P",
+   "Concept049_CR200型动车组 FXD1-J0285 武局_P",
+   "Concept051_CR200型动车组 FXD1-J0290 武局_P",
+   "Concept052_CR200型动车组 FXD1-J0291 武局_P",
+   "Concept053_CR200型动车组 FXD1-J0302 西局_P",
+   "Concept055_CR200型动车组 FXD3-J0044 西局_P",
+   "Concept056_CR200型动车组 FXD3-J0215 京局_P",
+   "Concept059_CR200型动车组 FXD3-J0243 成局成段_P",
+   "Concept060_CR200型动车组 FXD3-J0260 西局_P",
+   "Concept061_CR200型动车组 FXD3-J0263 乌局_P",
+   "Concept062_CR200型动车组 FXD3-J0271 成局成段_P",
+   "Concept063_CR200型动车组 FXD3-J0274 乌局_P",
+   "Concept064_CR200型动车组 FXD3-J0286 成局_P",
+   "Concept065_CR200型动车组 FXD3-J0288 济局_P",
+   "Concept066_CR200型动车组 FXD3-J0297 成局_P",
+   "Concept067_CR200型动车组 FXD3-J0298 成局_P",
+   "Concept070_CR200型动车组 FXD3-J0312 兰局_P",
+   "Concept071_CR200型动车组 FXD3-J0314 兰局_P",
+   "Concept072_CR200型动车组 FXD3-J0315 成局_P",
+   "Concept073_CR200型动车组 FXD3-J0317 兰局_P",
+   "Concept074_CR200型动车组 FXD3-J0318 兰局_P",
+   "Concept076_CR200型动车组 FXD3-J0334 成局_P",
+   "Concept077_CR200型动车组 FXD3-J0335 成局_P",
+   "Concept078_CR200型动车组 FXD3-J0666 配属不详_P",
+   "Concept079_CR200型动车组 FXN3-A-J0001 无配属_P",
+   "Concept080_CR300AF-0004 宁局南宁车辆段_P",
+   "Concept082_CR300AF-1004 广铁广州动车段_P",
+   "Concept083_CR300AF-2001 济局青岛动车段_P",
+   "Concept084_CR300AF-2004 济局青岛动车段_P",
+   "Concept085_CR300AF-2005 济局青岛动车段_P",
+   "Concept087_CR300AF-2017 成局贵阳车辆段_P",
+   "Concept088_CR300AF-2018 成局贵阳车辆段_P",
+   "Concept089_CR300AF-2021 昆局昆明车辆段_P",
+   "Concept090_CR300AF-2023 昆局昆明车辆段_P",
+   "Concept091_CR300AF-2024 昆局昆明车辆段_P",
+   "Concept092_CR300AF-2027 广铁广州动车段_P",
+   "Concept093_CR300AF-2035 济局青岛动车段_P",
+   "Concept094_CR300AF-2036 济局青岛动车段_P",
+   "Concept095_CR300AF-2043 昆局昆明车辆段_P",
+   "Concept096_CR300AF-2046 成局贵阳车辆段_P",
+   "Concept097_CR300AF-6004 宁局南宁车辆段_P",
+   "Concept098_CR300BF-3001 西局西安动车段_P",
+   "Concept100_CR300BF-3005 西局西安动车段_P",
+   "Concept401_CR200型动车组 FXD3-J0243 成局成段_P",
+   "Concept402_CR200型动车组 FXD3-J0260 西局_P",
+   "Concept405_CR200型动车组 FXD3-J0275 乌局_P",
+   "Concept406_CR200型动车组 FXD3-J0286 成局_P",
+   "Concept407_CR200型动车组 FXD3-J0288 济局_P",
+   "Concept408_CR200型动车组 FXD3-J0297 成局_P",
+   "Concept409_CR200型动车组 FXD3-J0298 成局_P",
+   "Concept413_CR200型动车组 FXD3-J0314 兰局_P",
+   "Concept414_CR200型动车组 FXD3-J0315 成局_P",
+   "Concept418_CR200型动车组 FXD3-J0334 成局_P",
+   "Concept420_CR200型动车组 FXD3-J0666 配属不详_P",
+   "Concept421_CR200型动车组 FXN3-A-J0001 无配属_P",
+   "Concept422_CR300AF-0004 宁局南宁车辆段_P",
+   "Concept424_CR300AF-1004 广铁广州动车段_P",
+   "Concept425_CR300AF-2001 济局青岛动车段_P",
+   "Concept426_CR300AF-2004 济局青岛动车段_P",
+   "Concept427_CR300AF-2005 济局青岛动车段_P",
+   "Concept429_CR300AF-2017 成局贵阳车辆段_P",
+   "Concept430_CR300AF-2018 成局贵阳车辆段_P",
+   "Concept431_CR300AF-2021 昆局昆明车辆段_P",
+   "Concept433_CR300AF-2024 昆局昆明车辆段_P",
+   "Concept435_CR300AF-2035 济局青岛动车段_P",
+   "Concept436_CR300AF-2036 济局青岛动车段_P",
+   "Concept439_CR300AF-6004 宁局南宁车辆段_P",
+   "Concept441_CR300BF-3002 西局西安动车段_P",
+   "Concept446_CR300BF-3026 上局南京动车段_P",
+   "Concept447_CR300BF-5003 上局南京动车段_P",
+   "Concept448_CR300BF-5015 上局南京动车段_P",
+   "Concept451_CR300BF-5034 西局西安动车段_P",
+   "Concept452_CR300BF-5039 郑局郑州动车段_P",
+   "Concept453_CR400AF-1011 广铁广州动车段_P",
+   "Concept454_CR400AF-1012 广铁广州动车段_P",
+   "Concept455_CR400AF-1015 广铁广州动车段_P",
+   "Concept456_CR400AF-1017 广铁广州动车段_P",
+   "Concept458_CR400AF-1023 广铁广州动车段_P",
+   "Concept460_CR400AF-2008 京局北京动车段_P",
+   "Concept461_CR400AF-2009 京局北京动车段_P",
+   "Concept463_CR400AF-2024 广铁长沙车辆段_P",
+   "Concept465_CR400AF-2031 成局重庆车辆段_P",
+   "Concept466_CR400AF-2034 京局北京动车段_P",
+   "Concept467_CR400AF-2038 广铁长沙车辆段_P",
+   "Concept470_CR400AF-2060 广铁长沙车辆段_P",
+   "Concept471_CR400AF-2091 济局青岛动车段_P",
+   "Concept472_CR400AF-2124 武局武汉动车段_P",
+   "Concept473_CR400AF-2125 武局武汉动车段_P",
+   "Concept475_CR400AF-2130 广铁长沙车辆段_P",
+   "Concept476_CR400AF-2136 济局青岛动车段_P",
+   "Concept477_CR400AF-2140 成局重庆车辆段_P",
+   "Concept702_4edd0285-NYJ1-Side_Front_P",
+   "Concept704_51a3e84e-KDZ1A_18_FrontSide_P",
+   "Concept705_53b90ba8-CRH2H_front_side.024_P",
+   "Concept707_56d27a87-CR400BF-J-0003-03-FrontSide_P",
+   "Concept709_57c06014-CR400BF_25_FrontSide_P",
+   "Concept710_59f458e5-CJ6_-_03_-_FrontSide_P",
+   "Concept711_5a2a1dbe-CRH1B-Side_Front_P",
+   "Concept713_5b1ca36d-CRH2H_front_side.004_P",
+   "Concept719_5c8437cc-CRH2H_front_side.010_P",
+   "Concept720_5caa2757-DDJ1-Side_Front_P",
+   "Concept724_5ee8b860-CRH380CL_04-Side_Front_P",
+   "Concept727_5f68fb56-CRH5-001A-01-FrontSide_P",
+   "Concept733_65ef9f6c-CR200J1-09-FrontSide_P",
+   "Concept734_66d053cc-CR200J3-B-Side_Front_P",
+   "Concept739_67ffb045-DDJ2_01_Front_Side_P",
+   "Concept744_6a384bd0-CRH0307-0001-02-FrontSide_P",
+   "Concept746_6add7f29-CRH2B_8-Side_Front_P",
+   "Concept748_6b24e5ae-CR400BF_01-Side_Front_P",
+   "Concept749_6b59ab6b-CRH5-001A-10-FrontSide_P",
+   "Concept750_6bc8f342-CRH380BJ_09-Side_Front_P",
+   "Concept751_6bf71512-CRH2H_front_side.023_P",
+   "Concept752_6cd579bb-CR400BF-J-0003-01-FrontSide_P",
+   "Concept753_6ce51da1-DDJ2_03_Front_Side_P",
+   "Concept754_6d0e5d3d-CR200J-B_35_FrontSide_P",
+   "Concept755_6d130ad2-CR400BF_22_FrontSide_P",
+   "Concept756_6d493782-CRH380G_07-Side_Front_P",
+   "Concept758_6d6cde06-CRH2C_front_side.012_P",
+   "Concept761_6e0bc3b1-DJJ1-Side_Front_P",
+   "Concept763_6ea629db-CR400AF-J-0002-Side_Front_P",
+   "Concept766_70d1abca-CRH2H_front_side.012_P",
+   "Concept770_76fedfe0-NDJ3_-_04_-_FrontSide_P",
+   "Concept771_77e3ffd2-CR200J2-JT001_07_FrontSide_P",
+   "Concept775_79ce86b5-CR400BF-J-0003-09-FrontSide_P",
+   "Concept776_7a5aa37c-CRH1A__5-Side_Front_P",
+   "Concept777_7b14ee6c-CRH6A_05_FrontSide_P",
+   "Concept778_7b169f74-CR200J-B-Side_Front_P",
+   "Concept779_7b9c022a-CRH1A-A-Side_Front_P",
+   "Concept780_7ba9f030-CRH2H_front_side.002_P",
+   "Concept783_7cb74e40-CRH1B_10-Side_Front_P",
+   "Concept785_7dd865de-CRH2H_front_side.003_P",
+   "Concept787_7de541c4-CRH5-001A-02-FrontSide_P",
+   "Concept788_7e8229b9-KDZ1A_01_FrontSide_P",
+   "Concept791_7f4cc9c2-DJF2-Side_Front_P",
+   "Concept792_7fcd1b1c-CR200J0-D-Side_Front_P",
+   "Concept793_7ff24a79-KDZ1A_12_FrontSide_P",
+   "Concept797_81ad1894-CRH5J-0501-0-Side_Front_P",
+   "Concept798_84bec9dd-CRH380AL_front_side.006_P",
+   "Concept802_87aac5fc-CRH380BJ_04-Side_Front_P",
+   "Concept803_88adca49-CJ3-Side_Front_P",
+   "Concept805_89f0652a-CRH1E_NEW_2-Side_Front_P",
+   "Concept806_8a2ffb74-CR400BF_04_FrontSide_P",
+   "Concept807_8a3e2f9e-CR200J_D_08_FrontSide_P",
+   "Concept814_8c23b3ae-CR400BF_20_FrontSide_P",
+   "Concept815_8d9af067-CRH2_7-Side_Front_P",
+   "Concept818_8eb3791d-NZJ-Side_Front_P",
+   "Concept823_8fe3c291-CRH380A_3-Side_Front_P",
+   "Concept825_90e0f0f2-CRH2A_6-Side_Front_P",
+   "Concept826_92b36922-CRH2J_front_side.006_P",
+   "Concept827_92bce255-CR200J-B_02_FrontSide_P",
+   "Concept830_9a39ecce-CRH380AL_front_side.002_P",
+   "Concept832_9a6d0767-CR400BF_24_FrontSide_P",
+   "Concept836_9bc9d78c-CRH380AL_front_side.004_P",
+   "Concept837_9c25fb5d-CRH1A_6-Side_Front_P",
+   "Concept840_9d3729e2-CR200J-B_08_FrontSide_P",
+   "Concept843_9dfbfff2-CRH5A-Side_Front_P",
+   "Concept844_9e27fc74-CRH6A_03_FrontSide_P",
+   "Concept845_9e30bf73-CRH2H-2417-Side_Front_P",
+   "Concept846_9e4765e8-CRH380AM_front_side.006_P",
+   "Concept848_9ee23b63-FXD1-0001-Side_Front_P",
+   "Concept849_9eeb7002-CRH380AJ_front_side.006_P",
+   "Concept850_9eecb640-CRH0307-0001-09-FrontSide_P",
+   "Concept851_9f067688-NZJ_03_FrontSide_P",
+   "Concept_001_manual",
+   "Concept_002_manual",
+   "DDJ1_01_P",
+   "DDJ1_02_P",
+   "DDJ1_03_P",
+   "DDJ1_04_P",
+   "DDJ1_05_P",
+   "DDJ1_07_P",
+   "DDJ1_08_P",
+   "DDJ1_09_P",
+   "DDJ1_10_P",
+   "DDJ2_01_P",
+   "DDJ2_02_P",
+   "DDJ2_03_P",
+   "DDJ2_04_P",
+   "DDJ2_05_P",
+   "DDJ2_06_P",
+   "DDJ2_07_P",
+   "DDJ2_09_P",
+   "DJF1_01_P",
+   "DJF1_02_P",
+   "DJF1_03_P",
+   "DJF1_04_P",
+   "DJF1_05_P",
+   "DJF1_06_P",
+   "DJF1_07_P",
+   "KDZ1A_01_P",
+   "KDZ1A_02_P",
+   "KDZ1A_03_P",
+   "KDZ1A_04_P",
+   "KDZ1A_05_P",
+   "KDZ1A_06_P",
+   "KDZ1A_07_P",
+   "KDZ1A_08_P",
+   "KDZ1A_09_P",
+   "KDZ1A_10_P",
+   "KDZ1A_11_P",
+   "KDZ1A_13_P",
+   "KDZ1A_14_P",
+   "KDZ1A_16_P",
+   "KDZ1A_17_P",
+   "KDZ1A_18_P",
+   "KDZ1A_19_P",
+   "KDZ1A_20_P",
+   "KDZ1A_21_P",
+   "KDZ1A_22_P",
+   "KDZ1A_23_P",
+   "KDZ1_01_P",
+   "KDZ1_03_P",
+   "KDZ1_04_P",
+   "KDZ1_05_P",
+   "KDZ1_06_P",
+   "NDJ3-01_P",
+   "NDJ3-02_P",
+   "NDJ3-03_P",
+   "NDJ3-04_P",
+   "NDJ3-05_P",
+   "NDJ3-06_P",
+   "NDJ3-07_P",
+   "NDJ3-08_P",
+   "NDJ3-09_P",
+   "NDJ3-10_P",
+   "NZJ_02_P",
+   "NZJ_03_P",
+   "NZJ_04_P",
+   "NZJ_05_P",
+   "NZJ_06_P",
+   "NZJ_07_P",
+   "NZJ_08_P",
+   "NZJ_09_P",
+   "a05dcd33-CRH2C_front_side_011_cgt-20260811225320-2ssbf_20260811_225952",
+   "a246dbcf-CRH2B_4-Side_Front_cgt-20260811225954-kp9cg_20260811_230427",
+   "a28ab801-CRH380D_3-Side_Front_cgt-20260811230430-hz576_20260811_230831",
+   "a481e73a-CRH380D_2-Side_Front_cgt-20260811231339-njc29_20260811_231840",
+   "a5335e88-CJ3_-_07_-_FrontSide_cgt-20260811232721-9zg4g_20260811_233253",
+   "a54ae29b-CR450AF_37_FrontSide_cgt-20260811233255-887wg_20260811_233656",
+   "a5e3a7b5-CRH380AJ_front_side_014_cgt-20260811233658-bmp77_20260811_234259",
+   "a60669ac-CRH5-001A-07-FrontSide_cgt-20260811234302-zlt4g_20260811_234834",
+   "a6415924-CR400BF_15_FrontSide_cgt-20260811234836-jzrn8_20260811_235307",
+   "a7a8a886-CRH380B_07-Side_Front_cgt-20260811235310-727lb_20260811_235813",
+   "a888863a-CRH380BJ_01-Side_Front_cgt-20260811235815-6b9fh_20260812_002420",
+   "a9082c1d-NDJ3-Side_Front_cgt-20260812002422-dzm8x_20260812_002954",
+   "a90d6e2d-CJ5_-_0505_-_08_-_FrontSide_cgt-20260812002956-tdbv8_20260812_003558",
+   "ab0bd553-CRH380AM_front_side_005_cgt-20260812004034-6h756_20260812_004505",
+   "ab1d530e-CJ6-Side_Front_cgt-20260812004508-k8422_20260812_005139",
+   "ab79bc7a-CRH2C_front_side_007_cgt-20260812005142-hc468_20260812_005644",
+   "ab81c816-CRH400AF-A-06-FrontSide_cgt-20260812005647-bb2fc_20260812_010119",
+   "abb0dc6b-CRH2A_2-Side_Front_cgt-20260812010122-rkdwl_20260812_010553",
+   "acb4d52c-CR400BF-C-5162-Side_Front_cgt-20260812010557-lqznm_20260812_010928",
+   "acc2660a-CR400BF_16_FrontSide_cgt-20260812010932-2rccj_20260812_012134",
+   "ad0e0589-CRH0307-0001-Side_Front_cgt-20260812012137-xfcnh_20260812_012538",
+   "ad720f74-CRH380BJ_10-Side_Front_cgt-20260812012542-27ls7_20260812_013013",
+   "adb4712a-CRH6A-4001-Side_Front_cgt-20260812013016-j8b9h_20260812_015252",
+   "b0e2be2b-DDJ2-Side_Front_cgt-20260812020634-9pvts_20260812_021035",
+   "b1e79ca2-CRH1E_9-Side_Front_cgt-20260812021038-cldll_20260812_021509",
+   "b20dde7f-CRH380AJ_front_side_008_cgt-20260812021514-6dzlg_20260812_022045",
+   "b23eadab-C400BF-K-0001-01-FrontSide_006_cgt-20260812022048-wwvs8_20260812_022849",
+   "b26928c5-NDJ3_-_06_-_FrontSide_cgt-20260812022852-m7wg7_20260812_023323",
+   "b273a287-CRH2J_front_side_003_cgt-20260812023325-kpq9c_20260812_023756",
+   "b2ea911d-CRH3C-04-FrontSide_cgt-20260812023759-xj68g_20260812_024200",
+   "b30f369c-CR300BF-0002-Side_Front_cgt-20260812024203-d5dqt_20260812_024804",
+   "b3709d22-CRH2G_front_side_001_cgt-20260812024806-bfwzs_20260812_025307",
+   "b462707d-CJ1_-_02_-FrontSide_cgt-20260812025310-bkxqz_20260812_030011",
+   "b52b426a-CR450AF-Side_Front_cgt-20260812030417-6lzwq_20260812_030818",
+   "b554e60c-DDJ1_10_Front_Side_cgt-20260812030820-pnd69_20260812_031251",
+   "b5a1eaaf-NDJ3_-_07_-_FrontSide_cgt-20260812031254-p426z_20260812_031855",
+   "b77b7fcb-CRH380AM_front_side_003_cgt-20260812031858-fqxqc_20260812_032429",
+   "b7c058a6-CRH380BJ_03-Side_Front_cgt-20260812032431-crdtj_20260812_032932",
+   "b7f6975a-CR400BF_23_FrontSide_cgt-20260812032934-7cvff_20260812_033335",
+   "b892c5b3-CR400BF_19_FrontSide_cgt-20260812033338-vhzmb_20260812_033738",
+   "b93b84d4-CR450AF_33_FrontSide_cgt-20260812033741-n4fgc_20260812_035815",
+   "b964a64a-CRH3C-01-FrontSide_cgt-20260812035817-l8vvg_20260812_040218",
+   "ba2ecfb1-CR400BF_02_FrontSide_cgt-20260812040624-qn5z7_20260812_042728",
+   "baaa1b50-CRH380AJ_front_side_018_cgt-20260812043705-8v5gn_20260812_044106",
+   "bab6ca6f-CRH1E_10-Side_Front_cgt-20260812044108-fmwps_20260812_044840",
+   "bb2dc50d-CR400BF_10_FrontSide_cgt-20260812044843-6kb95_20260812_045243",
+   "bbb4c183-CRH400AF0-Side_Front_cgt-20260812045246-jg62j_20260812_045646",
+   "bbe46835-CRH2C-2150-Side_Front_cgt-20260812045650-2nr79_20260812_050121",
+   "bc6cbe58-CRH1A_9-Side_Front_cgt-20260812050123-b2jft_20260812_050524",
+   "bd900933-CJ3_-_03_-_FrontSide_cgt-20260812050527-kkch7_20260812_050957",
+   "be8c3d5b-CR200J_D_06_FrontSide_cgt-20260812051000-nbc7v_20260812_051400",
+   "be8f4235-DJF1_05_Front_Side_cgt-20260812051403-bs2sz_20260812_053537",
+   "bf0cd6e2-DDJ2_06_Front_Side_cgt-20260812053539-cq6nx_20260812_054110",
+   "c0595a09-C300BF-K-0001-05-FrontSide_cgt-20260812054954-28qn2_20260812_055355",
+   "c06956a5-NYJ1-7001A-Side_Front_cgt-20260812055357-r9mch_20260812_055928",
+   "c114f990-CRH2_2-Side_Front_cgt-20260812055931-k7w6l_20260812_060702",
+   "c1c66fd7-CRH380AM_front_side_004_cgt-20260812061439-4msg2_20260812_062311",
+   "c200e5c1-CRH3C-08-FrontSide_cgt-20260812062314-fw5ht_20260812_062715",
+   "c243126c-CRH2E_front_side_008_cgt-20260812062724-6jb2k_20260812_063125",
+   "c376fc3a-CRH6A_01_FrontSide_cgt-20260812063805-5lpd6_20260812_064235",
+   "c4785362-CJ1-Side_Front_cgt-20260812064239-ssmws_20260812_064640",
+   "c6369d2c-CRH6F-A-0447-Side_Front_cgt-20260812065117-z7q4j_20260812_065618",
+   "c6b5a504-CRH2A_8-Side_Front_cgt-20260812065621-n4ng9_20260812_070222",
+   "c7401f30-C400BF-K-0001-Side_Front_cgt-20260812070225-htdx7_20260812_070626",
+   "c7488cdc-CRH3A-Side_Front_cgt-20260812070628-9l7nc_20260812_071059",
+   "c9b4ea66-CRH2J_front_side_009_cgt-20260812071941-p54ml_20260812_072342",
+   "c9c00fa3-CR400BF-A-Side_Front_cgt-20260812072345-njww5_20260812_072847",
+   "caf4bb10-CRH0307-0001-04-FrontSide_cgt-20260812072850-5q4xx_20260812_075024",
+   "cafe0864-CRH380AJ-0201-Side_Front_cgt-20260812075029-flqxg_20260812_075400",
+   "cb071342-CRH380CL_05-Side_Front_cgt-20260812075403-75dkt_20260812_075934",
+   "cbb298cd-DDJ2_09_Front_Side_cgt-20260812075937-mnrn2_20260812_080338",
+   "cdba4ea9-CR450AF_11_FrontSide_cgt-20260812080342-hbjwx_20260812_080942",
+   "ce572f2e-CR400BF_06_FrontSide_cgt-20260812080945-424qg_20260812_081346",
+   "ce7eae8d-CRH380AJ_front_side_015_cgt-20260812081350-xsqkl_20260812_081850",
+   "ced3a81c-CRH2G_front_side_005_cgt-20260812081853-s4q56_20260812_082525",
+   "cf0b141b-CR300AF-0003_-_05_-_FrontSide_cgt-20260812082528-hhs59_20260812_083058",
+   "cf68234d-CR450AF_32_FrontSide_cgt-20260812083101-pqt4h_20260812_083602",
+   "cf6a0fcc-CJ6_-_02_-_FrontSide_cgt-20260812083605-b5ct5_20260812_084035",
+   "cfe15c12-DDJ1_09_Front_Side_cgt-20260812084038-vsxjx_20260812_084509",
+   "cffc54b0-CRH380CL_07-Side_Front_cgt-20260812084512-vh688_20260812_085043",
+   "d1f80c59-DJF1_08_Front_Side_cgt-20260812085046-g4kr8_20260812_085817",
+   "d4e82840-NDJ3_-_02_-_FrontSide_cgt-20260812090930-8qs7x_20260812_093004",
+   "d6ac0554-CRH380AM_front_side_002_cgt-20260812093007-xzd2m_20260812_093708",
+   "d7cd1123-CR200J_D_11_FrontSide_cgt-20260812093711-qbcrw_20260812_094612",
+   "d9e6fa37-CR200J_D_10_FrontSide_cgt-20260812094615-d88b7_20260812_095146"
+  ]
+ },
+ "holdout": {
+  "objects_count": 156,
+  "textured": 115,
+  "geometry_only": 41,
+  "identity_groups": 7,
+  "multi_node_units": 1,
+  "units": [
+   {
+    "key": "CRH2C_manual",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": true,
+    "members": [
+     "CRH2C_manual"
+    ]
+   },
+   {
+    "key": "c74e3aab-CR450AF_07_FrontSide_cgt-20260812071104-x5vsv_20260812_071505",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "c74e3aab-CR450AF_07_FrontSide_cgt-20260812071104-x5vsv_20260812_071505"
+    ]
+   },
+   {
+    "key": "CR200J-B_40",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200J-B_40_P"
+    ]
+   },
+   {
+    "key": "009_cgt-20260815002438-ckp6x_20260815_002908",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "009_cgt-20260815002438-ckp6x_20260815_002908"
+    ]
+   },
+   {
+    "key": "CR400BF_16",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR400BF_16_P"
+    ]
+   },
+   {
+    "key": "CR400BF_15",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR400BF_15_P"
+    ]
+   },
+   {
+    "key": "CR400BF_19",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR400BF_19_P"
+    ]
+   },
+   {
+    "key": "CR450AF_31",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR450AF_31_P"
+    ]
+   },
+   {
+    "key": "069_cgt-20260815072541-rsnft_20260815_073011",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "069_cgt-20260815072541-rsnft_20260815_073011"
+    ]
+   },
+   {
+    "key": "0103bde6-CRH1A_1-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "0103bde6-CRH1A_1-Side_Front"
+    ]
+   },
+   {
+    "key": "147_cgt-20260819020449-d9m8x_20260819_021250",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "147_cgt-20260819020449-d9m8x_20260819_021250"
+    ]
+   },
+   {
+    "key": "c8b1a412-CR400BF_26_FrontSide_cgt-20260812071507-mngtv_20260812_071938",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "c8b1a412-CR400BF_26_FrontSide_cgt-20260812071507-mngtv_20260812_071938"
+    ]
+   },
+   {
+    "key": "c13e8906-DJF1_10_Front_Side_cgt-20260812060704-vhz9s_20260812_061436",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "c13e8906-DJF1_10_Front_Side_cgt-20260812060704-vhz9s_20260812_061436"
+    ]
+   },
+   {
+    "key": "CR200J-B_24",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200J-B_24_P"
+    ]
+   },
+   {
+    "key": "8a60c22c-CR400AF-S-0001-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept809_8a60c22c-CR400AF-S-0001-Side_Front_P"
+    ]
+   },
+   {
+    "key": "CR400AF-2127 武局武汉动车段",
+    "n": 2,
+    "tex": 2,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR400AF-2127 武局武汉动车段",
+     "Concept474_CR400AF-2127 武局武汉动车段_P"
+    ]
+   },
+   {
+    "key": "CRH380B0_07",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380B0_07_P"
+    ]
+   },
+   {
+    "key": "164_cgt-20260819032941-cqbhs_20260819_033341",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "164_cgt-20260819032941-cqbhs_20260819_033341"
+    ]
+   },
+   {
+    "key": "CJ5 - 0505 - 04",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CJ5 - 0505 - 04_P"
+    ]
+   },
+   {
+    "key": "b4f7351b-CJ3_-_02_-_FrontSide_cgt-20260812030014-g6bjx_20260812_030415",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "b4f7351b-CJ3_-_02_-_FrontSide_cgt-20260812030014-g6bjx_20260812_030415"
+    ]
+   },
+   {
+    "key": "7f3ffa35-DDJ2_04_Front_Side",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept790_7f3ffa35-DDJ2_04_Front_Side_P"
+    ]
+   },
+   {
+    "key": "CR200J-B_22",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200J-B_22_P"
+    ]
+   },
+   {
+    "key": "0c24508e-CRH380BL_05-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "0c24508e-CRH380BL_05-Side_Front"
+    ]
+   },
+   {
+    "key": "CRH380AJ.023",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AJ.023_P"
+    ]
+   },
+   {
+    "key": "075_cgt-20260815075133-xf2vw_20260815_080103",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "075_cgt-20260815075133-xf2vw_20260815_080103"
+    ]
+   },
+   {
+    "key": "CRH380G_07",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380G_07_P"
+    ]
+   },
+   {
+    "key": "CR400AF-2049 成局重庆车辆段",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept469_CR400AF-2049 成局重庆车辆段_P"
+    ]
+   },
+   {
+    "key": "KDZ1_02",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "KDZ1_02_P"
+    ]
+   },
+   {
+    "key": "CRH400AF-A-07",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH400AF-A-07_P"
+    ]
+   },
+   {
+    "key": "087_cgt-20260815090812-llnc6_20260815_091211",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "087_cgt-20260815090812-llnc6_20260815_091211"
+    ]
+   },
+   {
+    "key": "C400BF-K-0001-06",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "C400BF-K-0001-06_P"
+    ]
+   },
+   {
+    "key": "226_cgt-20260819084901-lln5p_20260819_085532",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "226_cgt-20260819084901-lln5p_20260819_085532"
+    ]
+   },
+   {
+    "key": "NZJ_01",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "NZJ_01_P"
+    ]
+   },
+   {
+    "key": "208_cgt-20260819070426-tqt4f_20260819_070827",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "208_cgt-20260819070426-tqt4f_20260819_070827"
+    ]
+   },
+   {
+    "key": "229f3b0c-CRH2G-5219-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "229f3b0c-CRH2G-5219-Side_Front"
+    ]
+   },
+   {
+    "key": "CR200型动车组 FXD1-J0232 昆局",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept037_CR200型动车组 FXD1-J0232 昆局_P"
+    ]
+   },
+   {
+    "key": "191_cgt-20260819053030-vcq6k_20260819_053400",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "191_cgt-20260819053030-vcq6k_20260819_053400"
+    ]
+   },
+   {
+    "key": "DJF1_08",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "DJF1_08_P"
+    ]
+   },
+   {
+    "key": "CR200J_D_08",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200J_D_08_P"
+    ]
+   },
+   {
+    "key": "173_cgt-20260819040909-sbmn7_20260819_041308",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "173_cgt-20260819040909-sbmn7_20260819_041308"
+    ]
+   },
+   {
+    "key": "136_cgt-20260819003500-k78vp_20260819_004202",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "136_cgt-20260819003500-k78vp_20260819_004202"
+    ]
+   },
+   {
+    "key": "02e4f58b-CRH1A-2-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "02e4f58b-CRH1A-2-Side_Front"
+    ]
+   },
+   {
+    "key": "d4b9a05a-CRH380AJ_front_side_003_cgt-20260812090326-7tbvf_20260812_090927",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "d4b9a05a-CRH380AJ_front_side_003_cgt-20260812090326-7tbvf_20260812_090927"
+    ]
+   },
+   {
+    "key": "111_cgt-20260815114611-bm2fr_20260815_115110",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "111_cgt-20260815114611-bm2fr_20260815_115110"
+    ]
+   },
+   {
+    "key": "CJ2 - 04",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CJ2 - 04_P"
+    ]
+   },
+   {
+    "key": "139e6681-CRH2H_front_side.018",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "139e6681-CRH2H_front_side.018"
+    ]
+   },
+   {
+    "key": "198_cgt-20260819060321-qpkpz_20260819_060722",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "198_cgt-20260819060321-qpkpz_20260819_060722"
+    ]
+   },
+   {
+    "key": "adf37ec7-CRH1A_3-Side_Front_cgt-20260812015257-qdpzb_20260812_015658",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "adf37ec7-CRH1A_3-Side_Front_cgt-20260812015257-qdpzb_20260812_015658"
+    ]
+   },
+   {
+    "key": "0e961cc9-CRH3C-07-FrontSide",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "0e961cc9-CRH3C-07-FrontSide"
+    ]
+   },
+   {
+    "key": "062_cgt-20260815063640-cljjc_20260815_064140",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "062_cgt-20260815063640-cljjc_20260815_064140"
+    ]
+   },
+   {
+    "key": "CRH380AJ.004",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AJ.004_P"
+    ]
+   },
+   {
+    "key": "2dae1a74-CRH380BL_03-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "2dae1a74-CRH380BL_03-Side_Front"
+    ]
+   },
+   {
+    "key": "CRH380BJ_09",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380BJ_09_P"
+    ]
+   },
+   {
+    "key": "8eff105e-CRH380AM_front_side.008",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept820_8eff105e-CRH380AM_front_side.008_P"
+    ]
+   },
+   {
+    "key": "CR450AF_09",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR450AF_09_P"
+    ]
+   },
+   {
+    "key": "79b1d694-CR450AF_26_FrontSide",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept772_79b1d694-CR450AF_26_FrontSide_P"
+    ]
+   },
+   {
+    "key": "080_cgt-20260815081917-hpdgn_20260815_082517",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "080_cgt-20260815081917-hpdgn_20260815_082517"
+    ]
+   },
+   {
+    "key": "187_cgt-20260819051148-5l2vr_20260819_051518",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "187_cgt-20260819051148-5l2vr_20260819_051518"
+    ]
+   },
+   {
+    "key": "C400BF-K-0001-01",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "C400BF-K-0001-01_P"
+    ]
+   },
+   {
+    "key": "CR200J-B_36",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200J-B_36_P"
+    ]
+   },
+   {
+    "key": "DDJ1_06",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "DDJ1_06_P"
+    ]
+   },
+   {
+    "key": "016_cgt-20260815005629-hh45q_20260815_010030",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "016_cgt-20260815005629-hh45q_20260815_010030"
+    ]
+   },
+   {
+    "key": "CRH380AM011",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AM011_P"
+    ]
+   },
+   {
+    "key": "152_cgt-20260819023408-l5zgh_20260819_024141",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "152_cgt-20260819023408-l5zgh_20260819_024141"
+    ]
+   },
+   {
+    "key": "CR200型动车组 FXD1-J0278 广铁",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200型动车组 FXD1-J0278 广铁"
+    ]
+   },
+   {
+    "key": "116_cgt-20260815122958-fzm68_20260815_123659",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "116_cgt-20260815122958-fzm68_20260815_123659"
+    ]
+   },
+   {
+    "key": "ba034c0c-CRH1E_8-Side_Front_cgt-20260812040221-5k2td_20260812_040621",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "ba034c0c-CRH1E_8-Side_Front_cgt-20260812040221-5k2td_20260812_040621"
+    ]
+   },
+   {
+    "key": "CJ6 - 09",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CJ6 - 09_P"
+    ]
+   },
+   {
+    "key": "0d72625f-CR400BF-B-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "0d72625f-CR400BF-B-Side_Front"
+    ]
+   },
+   {
+    "key": "CJ3 - 10",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CJ3 - 10_P"
+    ]
+   },
+   {
+    "key": "082_cgt-20260815082954-q5td6_20260815_083353",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "082_cgt-20260815082954-q5td6_20260815_083353"
+    ]
+   },
+   {
+    "key": "CRH380AJ.021",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AJ.021_P"
+    ]
+   },
+   {
+    "key": "c2ff1b5a-CRH2-001A-Side_Front_cgt-20260812063129-5qmhc_20260812_063801",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "c2ff1b5a-CRH2-001A-Side_Front_cgt-20260812063129-5qmhc_20260812_063801"
+    ]
+   },
+   {
+    "key": "C400BF-K-0001-07",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "C400BF-K-0001-07_P"
+    ]
+   },
+   {
+    "key": "80a05902-CRH380B0_04-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept794_80a05902-CRH380B0_04-Side_Front_P"
+    ]
+   },
+   {
+    "key": "DDJ2_08",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "DDJ2_08_P"
+    ]
+   },
+   {
+    "key": "CR300AF-1001 广铁广州动车段",
+    "n": 3,
+    "tex": 3,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR300AF-1001 广铁广州动车段",
+     "Concept081_CR300AF-1001 广铁广州动车段_P",
+     "Concept423_CR300AF-1001 广铁广州动车段_P"
+    ]
+   },
+   {
+    "key": "NZJ_10",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "NZJ_10_P"
+    ]
+   },
+   {
+    "key": "CRH3A_10",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH3A_10_P"
+    ]
+   },
+   {
+    "key": "108_cgt-20260815112858-wtqwq_20260815_113559",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "108_cgt-20260815112858-wtqwq_20260815_113559"
+    ]
+   },
+   {
+    "key": "CRH400AF-A-10",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH400AF-A-10_P"
+    ]
+   },
+   {
+    "key": "d2af429c-CRH2E_front_side_005_cgt-20260812085822-p2xfp_20260812_090322",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "d2af429c-CRH2E_front_side_005_cgt-20260812085822-p2xfp_20260812_090322"
+    ]
+   },
+   {
+    "key": "C300BF-K-0001-01",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "C300BF-K-0001-01_P"
+    ]
+   },
+   {
+    "key": "174_cgt-20260819041311-746vs_20260819_041811",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "174_cgt-20260819041311-746vs_20260819_041811"
+    ]
+   },
+   {
+    "key": "0d844a68-CRH6A_04_FrontSide",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "0d844a68-CRH6A_04_FrontSide"
+    ]
+   },
+   {
+    "key": "077_cgt-20260815080439-m52zj_20260815_080838",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "077_cgt-20260815080439-m52zj_20260815_080838"
+    ]
+   },
+   {
+    "key": "CJ1_Side",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CJ1_Side_P"
+    ]
+   },
+   {
+    "key": "CR400BF-GZ-5204 京局北京动车段",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR400BF-GZ-5204 京局北京动车段"
+    ]
+   },
+   {
+    "key": "CRH380AJ.003",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AJ.003_P"
+    ]
+   },
+   {
+    "key": "055_cgt-20260815054915-gwdm5_20260815_055444",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "055_cgt-20260815054915-gwdm5_20260815_055444"
+    ]
+   },
+   {
+    "key": "CRH380D_09",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380D_09_P"
+    ]
+   },
+   {
+    "key": "CR200型动车组 FXD1-J0289 武局",
+    "n": 2,
+    "tex": 2,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200型动车组 FXD1-J0289 武局",
+     "Concept050_CR200型动车组 FXD1-J0289 武局_P"
+    ]
+   },
+   {
+    "key": "CRH380AJ-0201",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AJ-0201_P"
+    ]
+   },
+   {
+    "key": "CR400BF_05",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR400BF_05_P"
+    ]
+   },
+   {
+    "key": "CRH380BJ_03",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380BJ_03_P"
+    ]
+   },
+   {
+    "key": "CR200型动车组 FXD3-J0233 成局",
+    "n": 2,
+    "tex": 2,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200型动车组 FXD3-J0233 成局",
+     "Concept058_CR200型动车组 FXD3-J0233 成局_P"
+    ]
+   },
+   {
+    "key": "CRH380AJ.005",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AJ.005_P"
+    ]
+   },
+   {
+    "key": "228_cgt-20260819085940-jxz9l_20260819_090310",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "228_cgt-20260819085940-jxz9l_20260819_090310"
+    ]
+   },
+   {
+    "key": "CR200J_D_10",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200J_D_10_P"
+    ]
+   },
+   {
+    "key": "CR200型动车组 FXD3-J0303 成局",
+    "n": 4,
+    "tex": 4,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200型动车组 FXD3-J0303 成局",
+     "Concept010_CR200型动车组 FXD3-J0303 成局_P",
+     "Concept069_CR200型动车组 FXD3-J0303 成局_P",
+     "Concept411_CR200型动车组 FXD3-J0303 成局_P"
+    ]
+   },
+   {
+    "key": "a04addde-CR450AF_09_FrontSide_cgt-20260811224914-k5dl8_20260811_225316",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "a04addde-CR450AF_09_FrontSide_cgt-20260811224914-k5dl8_20260811_225316"
+    ]
+   },
+   {
+    "key": "CR400BF-J-0003-09",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR400BF-J-0003-09_P"
+    ]
+   },
+   {
+    "key": "2f9eec19-CRH2G_front_side.010",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "2f9eec19-CRH2G_front_side.010"
+    ]
+   },
+   {
+    "key": "CRH380CL_03",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380CL_03_P"
+    ]
+   },
+   {
+    "key": "KDZ1A_15",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "KDZ1A_15_P"
+    ]
+   },
+   {
+    "key": "9ca91fa6-CRH2AStandard-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept838_9ca91fa6-CRH2AStandard-Side_Front_P"
+    ]
+   },
+   {
+    "key": "CR200J_D_04",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200J_D_04_P"
+    ]
+   },
+   {
+    "key": "ba329401-CRH380G_01-Side_Front_cgt-20260812042730-mcgmw_20260812_043702",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "ba329401-CRH380G_01-Side_Front_cgt-20260812042730-mcgmw_20260812_043702"
+    ]
+   },
+   {
+    "key": "CR200J2-JT001_06",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200J2-JT001_06_P"
+    ]
+   },
+   {
+    "key": "078_cgt-20260815080842-26mq5_20260815_081311",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "078_cgt-20260815080842-26mq5_20260815_081311"
+    ]
+   },
+   {
+    "key": "60a0df16-CRH6A-4002-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept729_60a0df16-CRH6A-4002-Side_Front_P"
+    ]
+   },
+   {
+    "key": "bf7d9a28-CR450AF_06_FrontSide_cgt-20260812054116-2x475_20260812_054516",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "bf7d9a28-CR450AF_06_FrontSide_cgt-20260812054116-2x475_20260812_054516"
+    ]
+   },
+   {
+    "key": "CRH1A-1009 广铁广州动车段",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH1A-1009 广铁广州动车段"
+    ]
+   },
+   {
+    "key": "c0210454-CJ1_-_06_-FrontSide_cgt-20260812054519-lzdtj_20260812_054950",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "c0210454-CJ1_-_06_-FrontSide_cgt-20260812054519-lzdtj_20260812_054950"
+    ]
+   },
+   {
+    "key": "CR200型动车组 FXD1-J0225 昆局",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept036_CR200型动车组 FXD1-J0225 昆局_P"
+    ]
+   },
+   {
+    "key": "061_cgt-20260815063135-rqg77_20260815_063635",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "061_cgt-20260815063135-rqg77_20260815_063635"
+    ]
+   },
+   {
+    "key": "CR400AF-2144 京局北京动车段",
+    "n": 2,
+    "tex": 2,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR400AF-2144 京局北京动车段",
+     "Concept478_CR400AF-2144 京局北京动车段_P"
+    ]
+   },
+   {
+    "key": "1723bd38-C300BF-K-0001-02-FrontSide",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "1723bd38-C300BF-K-0001-02-FrontSide"
+    ]
+   },
+   {
+    "key": "CRH3A_06",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH3A_06_P"
+    ]
+   },
+   {
+    "key": "CJ5 - 0505 - 03",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CJ5 - 0505 - 03_P"
+    ]
+   },
+   {
+    "key": "C400BF-K-0001-08",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "C400BF-K-0001-08_P"
+    ]
+   },
+   {
+    "key": "KDZ1A_12",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "KDZ1A_12_P"
+    ]
+   },
+   {
+    "key": "224_cgt-20260819084051-qcn74_20260819_084421",
+    "n": 1,
+    "tex": 0,
+    "geo": 1,
+    "multi_node": false,
+    "members": [
+     "224_cgt-20260819084051-qcn74_20260819_084421"
+    ]
+   },
+   {
+    "key": "CR450AF_24",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR450AF_24_P"
+    ]
+   },
+   {
+    "key": "CR300AF-0003 -10",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR300AF-0003 -10_P"
+    ]
+   },
+   {
+    "key": "CR400BF_25",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR400BF_25_P"
+    ]
+   },
+   {
+    "key": "CRH380B0_01",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380B0_01_P"
+    ]
+   },
+   {
+    "key": "CR400AF-1021 广铁广州动车段",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept457_CR400AF-1021 广铁广州动车段_P"
+    ]
+   },
+   {
+    "key": "1b131e12-CRH2B_6-Side_Front",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "1b131e12-CRH2B_6-Side_Front"
+    ]
+   },
+   {
+    "key": "DDJ2_10",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "DDJ2_10_P"
+    ]
+   },
+   {
+    "key": "CRH380BJ_07",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380BJ_07_P"
+    ]
+   },
+   {
+    "key": "C400BF-K-0001-02",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "C400BF-K-0001-02_P"
+    ]
+   },
+   {
+    "key": "CR450AF_32",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR450AF_32_P"
+    ]
+   },
+   {
+    "key": "CR200J-B_21",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200J-B_21_P"
+    ]
+   },
+   {
+    "key": "Concept_003_manual",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept_003_manual"
+    ]
+   },
+   {
+    "key": "CRH380AJ.016",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AJ.016_P"
+    ]
+   },
+   {
+    "key": "CRH380AJ.008",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AJ.008_P"
+    ]
+   },
+   {
+    "key": "CRH380B_02",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380B_02_P"
+    ]
+   },
+   {
+    "key": "CRH6F_0418",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH6F_0418_P"
+    ]
+   },
+   {
+    "key": "CRH380AM012",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AM012_P"
+    ]
+   },
+   {
+    "key": "CRH380AJ.013",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380AJ.013_P"
+    ]
+   },
+   {
+    "key": "7cb882e3-CR200J-B_01_FrontSide",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "Concept784_7cb882e3-CR200J-B_01_FrontSide_P"
+    ]
+   },
+   {
+    "key": "CR200型动车组 FXD3-J0301 成局",
+    "n": 3,
+    "tex": 3,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200型动车组 FXD3-J0301 成局",
+     "Concept068_CR200型动车组 FXD3-J0301 成局_P",
+     "Concept410_CR200型动车组 FXD3-J0301 成局_P"
+    ]
+   },
+   {
+    "key": "CR200J_B_02",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CR200J_B_02_P"
+    ]
+   },
+   {
+    "key": "CRH380G_04",
+    "n": 1,
+    "tex": 1,
+    "geo": 0,
+    "multi_node": false,
+    "members": [
+     "CRH380G_04_P"
+    ]
+   }
+  ],
+  "objects": [
+   "009_cgt-20260815002438-ckp6x_20260815_002908",
+   "0103bde6-CRH1A_1-Side_Front",
+   "016_cgt-20260815005629-hh45q_20260815_010030",
+   "02e4f58b-CRH1A-2-Side_Front",
+   "055_cgt-20260815054915-gwdm5_20260815_055444",
+   "061_cgt-20260815063135-rqg77_20260815_063635",
+   "062_cgt-20260815063640-cljjc_20260815_064140",
+   "069_cgt-20260815072541-rsnft_20260815_073011",
+   "075_cgt-20260815075133-xf2vw_20260815_080103",
+   "077_cgt-20260815080439-m52zj_20260815_080838",
+   "078_cgt-20260815080842-26mq5_20260815_081311",
+   "080_cgt-20260815081917-hpdgn_20260815_082517",
+   "082_cgt-20260815082954-q5td6_20260815_083353",
+   "087_cgt-20260815090812-llnc6_20260815_091211",
+   "0c24508e-CRH380BL_05-Side_Front",
+   "0d72625f-CR400BF-B-Side_Front",
+   "0d844a68-CRH6A_04_FrontSide",
+   "0e961cc9-CRH3C-07-FrontSide",
+   "108_cgt-20260815112858-wtqwq_20260815_113559",
+   "111_cgt-20260815114611-bm2fr_20260815_115110",
+   "116_cgt-20260815122958-fzm68_20260815_123659",
+   "136_cgt-20260819003500-k78vp_20260819_004202",
+   "139e6681-CRH2H_front_side.018",
+   "147_cgt-20260819020449-d9m8x_20260819_021250",
+   "152_cgt-20260819023408-l5zgh_20260819_024141",
+   "164_cgt-20260819032941-cqbhs_20260819_033341",
+   "1723bd38-C300BF-K-0001-02-FrontSide",
+   "173_cgt-20260819040909-sbmn7_20260819_041308",
+   "174_cgt-20260819041311-746vs_20260819_041811",
+   "187_cgt-20260819051148-5l2vr_20260819_051518",
+   "191_cgt-20260819053030-vcq6k_20260819_053400",
+   "198_cgt-20260819060321-qpkpz_20260819_060722",
+   "1b131e12-CRH2B_6-Side_Front",
+   "208_cgt-20260819070426-tqt4f_20260819_070827",
+   "224_cgt-20260819084051-qcn74_20260819_084421",
+   "226_cgt-20260819084901-lln5p_20260819_085532",
+   "228_cgt-20260819085940-jxz9l_20260819_090310",
+   "229f3b0c-CRH2G-5219-Side_Front",
+   "2dae1a74-CRH380BL_03-Side_Front",
+   "2f9eec19-CRH2G_front_side.010",
+   "C300BF-K-0001-01_P",
+   "C400BF-K-0001-01_P",
+   "C400BF-K-0001-02_P",
+   "C400BF-K-0001-06_P",
+   "C400BF-K-0001-07_P",
+   "C400BF-K-0001-08_P",
+   "CJ1_Side_P",
+   "CJ2 - 04_P",
+   "CJ3 - 10_P",
+   "CJ5 - 0505 - 03_P",
+   "CJ5 - 0505 - 04_P",
+   "CJ6 - 09_P",
+   "CR200J-B_21_P",
+   "CR200J-B_22_P",
+   "CR200J-B_24_P",
+   "CR200J-B_36_P",
+   "CR200J-B_40_P",
+   "CR200J2-JT001_06_P",
+   "CR200J_B_02_P",
+   "CR200J_D_04_P",
+   "CR200J_D_08_P",
+   "CR200J_D_10_P",
+   "CR200型动车组 FXD1-J0278 广铁",
+   "CR200型动车组 FXD1-J0289 武局",
+   "CR200型动车组 FXD3-J0233 成局",
+   "CR200型动车组 FXD3-J0301 成局",
+   "CR200型动车组 FXD3-J0303 成局",
+   "CR300AF-0003 -10_P",
+   "CR300AF-1001 广铁广州动车段",
+   "CR400AF-2127 武局武汉动车段",
+   "CR400AF-2144 京局北京动车段",
+   "CR400BF-GZ-5204 京局北京动车段",
+   "CR400BF-J-0003-09_P",
+   "CR400BF_05_P",
+   "CR400BF_15_P",
+   "CR400BF_16_P",
+   "CR400BF_19_P",
+   "CR400BF_25_P",
+   "CR450AF_09_P",
+   "CR450AF_24_P",
+   "CR450AF_31_P",
+   "CR450AF_32_P",
+   "CRH1A-1009 广铁广州动车段",
+   "CRH2C_manual",
+   "CRH380AJ-0201_P",
+   "CRH380AJ.003_P",
+   "CRH380AJ.004_P",
+   "CRH380AJ.005_P",
+   "CRH380AJ.008_P",
+   "CRH380AJ.013_P",
+   "CRH380AJ.016_P",
+   "CRH380AJ.021_P",
+   "CRH380AJ.023_P",
+   "CRH380AM011_P",
+   "CRH380AM012_P",
+   "CRH380B0_01_P",
+   "CRH380B0_07_P",
+   "CRH380BJ_03_P",
+   "CRH380BJ_07_P",
+   "CRH380BJ_09_P",
+   "CRH380B_02_P",
+   "CRH380CL_03_P",
+   "CRH380D_09_P",
+   "CRH380G_04_P",
+   "CRH380G_07_P",
+   "CRH3A_06_P",
+   "CRH3A_10_P",
+   "CRH400AF-A-07_P",
+   "CRH400AF-A-10_P",
+   "CRH6F_0418_P",
+   "Concept010_CR200型动车组 FXD3-J0303 成局_P",
+   "Concept036_CR200型动车组 FXD1-J0225 昆局_P",
+   "Concept037_CR200型动车组 FXD1-J0232 昆局_P",
+   "Concept050_CR200型动车组 FXD1-J0289 武局_P",
+   "Concept058_CR200型动车组 FXD3-J0233 成局_P",
+   "Concept068_CR200型动车组 FXD3-J0301 成局_P",
+   "Concept069_CR200型动车组 FXD3-J0303 成局_P",
+   "Concept081_CR300AF-1001 广铁广州动车段_P",
+   "Concept410_CR200型动车组 FXD3-J0301 成局_P",
+   "Concept411_CR200型动车组 FXD3-J0303 成局_P",
+   "Concept423_CR300AF-1001 广铁广州动车段_P",
+   "Concept457_CR400AF-1021 广铁广州动车段_P",
+   "Concept469_CR400AF-2049 成局重庆车辆段_P",
+   "Concept474_CR400AF-2127 武局武汉动车段_P",
+   "Concept478_CR400AF-2144 京局北京动车段_P",
+   "Concept729_60a0df16-CRH6A-4002-Side_Front_P",
+   "Concept772_79b1d694-CR450AF_26_FrontSide_P",
+   "Concept784_7cb882e3-CR200J-B_01_FrontSide_P",
+   "Concept790_7f3ffa35-DDJ2_04_Front_Side_P",
+   "Concept794_80a05902-CRH380B0_04-Side_Front_P",
+   "Concept809_8a60c22c-CR400AF-S-0001-Side_Front_P",
+   "Concept820_8eff105e-CRH380AM_front_side.008_P",
+   "Concept838_9ca91fa6-CRH2AStandard-Side_Front_P",
+   "Concept_003_manual",
+   "DDJ1_06_P",
+   "DDJ2_08_P",
+   "DDJ2_10_P",
+   "DJF1_08_P",
+   "KDZ1A_12_P",
+   "KDZ1A_15_P",
+   "KDZ1_02_P",
+   "NZJ_01_P",
+   "NZJ_10_P",
+   "a04addde-CR450AF_09_FrontSide_cgt-20260811224914-k5dl8_20260811_225316",
+   "adf37ec7-CRH1A_3-Side_Front_cgt-20260812015257-qdpzb_20260812_015658",
+   "b4f7351b-CJ3_-_02_-_FrontSide_cgt-20260812030014-g6bjx_20260812_030415",
+   "ba034c0c-CRH1E_8-Side_Front_cgt-20260812040221-5k2td_20260812_040621",
+   "ba329401-CRH380G_01-Side_Front_cgt-20260812042730-mcgmw_20260812_043702",
+   "bf7d9a28-CR450AF_06_FrontSide_cgt-20260812054116-2x475_20260812_054516",
+   "c0210454-CJ1_-_06_-FrontSide_cgt-20260812054519-lzdtj_20260812_054950",
+   "c13e8906-DJF1_10_Front_Side_cgt-20260812060704-vhz9s_20260812_061436",
+   "c2ff1b5a-CRH2-001A-Side_Front_cgt-20260812063129-5qmhc_20260812_063801",
+   "c74e3aab-CR450AF_07_FrontSide_cgt-20260812071104-x5vsv_20260812_071505",
+   "c8b1a412-CR400BF_26_FrontSide_cgt-20260812071507-mngtv_20260812_071938",
+   "d2af429c-CRH2E_front_side_005_cgt-20260812085822-p2xfp_20260812_090322",
+   "d4b9a05a-CRH380AJ_front_side_003_cgt-20260812090326-7tbvf_20260812_090927"
+  ]
+ },
+ "provenance": {
+  "script": "/data/lzx/TRELLIS.2/diagnostics/pool_split_v1/build_split.py",
+  "script_sha256": "ad5c653c23afd1809c596ddc4d49ad1223d8b8801524fcf255ade8bb0296d4a8",
+  "pool_targets_manifest_sha256": "f2f0620c20132b877df97c9fbb26da8c003fb4c5eb9676f5e0d9b84c89dadf73",
+  "records_sha256": "91a408488e23d5c27e12540dbf1a69c9224518687de4d0dac8ba2062651dfca4",
+  "texture_rule": "records.jsonl texture_slots>0（另经 GLB 内嵌 images/textures 独立复核一致）"
+ },
+ "training_approved": false,
+ "note": "划分提案；未写入训练数据根。训练仍需单独批准。"
+}

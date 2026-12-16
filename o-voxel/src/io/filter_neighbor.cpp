@@ -8,11 +8,11 @@
 
 /**
  * Encode the attribute of a sparse voxel octree into deltas from its neighbors.
- *
+ * 
  * @param coord    [N, 3] tensor containing the coordinates of each sparse voxel
  * @param res      The resolution of the sparse voxel grid
  * @param attr     [N, C] tensor containing the attribute of each sparse voxel
- *
+ * 
  * @return         uint8 tensor containing the deltas
  */
 torch::Tensor encode_sparse_voxel_octree_attr_neighbor_cpu(
@@ -25,7 +25,7 @@ torch::Tensor encode_sparse_voxel_octree_attr_neighbor_cpu(
     int* coord_data = coord.data_ptr<int>();
     uint8_t* attr_data = attr.data_ptr<uint8_t>();
     std::vector<uint8_t> buffer(res * res * res * (C + 1), 0);
-
+    
     // Densify the coordinates
     for (int i = 0; i < N; i++) {
         int x = coord_data[i * 3 + 0];
@@ -37,7 +37,7 @@ torch::Tensor encode_sparse_voxel_octree_attr_neighbor_cpu(
             buffer[ptr + c] = attr_data[i * C + c];
         }
     }
-
+    
     // Compute the deltas
     for (int z = res-1; z >= 0; z--) {
         for (int y = res-1; y >= 0; y--) {
@@ -94,11 +94,11 @@ torch::Tensor encode_sparse_voxel_octree_attr_neighbor_cpu(
 
 /**
  * Decode the attribute of a sparse voxel octree from its neighbors and deltas.
- *
+ * 
  * @param coord    [N, 3] tensor containing the coordinates of each sparse voxel
  * @param res      The resolution of the sparse voxel grid
  * @param delta    [N, C] tensor containing the deltas
- *
+ * 
  * @return         [N, C] tensor containing the attribute of each sparse voxel
  */
 torch::Tensor decode_sparse_voxel_octree_attr_neighbor_cpu(
@@ -111,7 +111,7 @@ torch::Tensor decode_sparse_voxel_octree_attr_neighbor_cpu(
     int* coord_data = coord.data_ptr<int>();
     uint8_t* delta_data = delta.data_ptr<uint8_t>();
     std::vector<uint8_t> buffer(res * res * res * (C + 1), 0);
-
+    
     // Densify the coordinates
     for (int i = 0; i < N; i++) {
         int x = coord_data[i * 3 + 0];
@@ -123,7 +123,7 @@ torch::Tensor decode_sparse_voxel_octree_attr_neighbor_cpu(
             buffer[ptr + c] = delta_data[i * C + c];
         }
     }
-
+    
     // Reconstruct the attribute
     for (int z = 0; z < res; z++) {
         for (int y = 0; y < res; y++) {

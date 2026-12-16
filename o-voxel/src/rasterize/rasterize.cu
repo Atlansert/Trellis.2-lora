@@ -63,9 +63,9 @@ static __global__ void preprocess(
 
 
 /**
- * Generates one key/value pair for all voxel / tile overlaps.
+ * Generates one key/value pair for all voxel / tile overlaps. 
  * Run once per voxel (1:N mapping).
- *
+ * 
  * @param P Number of points.
  * @param grid Grid size.
  * @param depths Depths of points.
@@ -94,11 +94,11 @@ static __global__ void duplicateWithKeys(
         uint2 rect_min, rect_max;
         getRect(bboxes[idx], rect_min, rect_max, grid);
 
-        // For each tile that the bounding rect overlaps, emit a
+        // For each tile that the bounding rect overlaps, emit a 
         // key/value pair. The key is |  tile ID  |      depth      |,
-        // and the value is the ID of the voxel. Sorting the values
+        // and the value is the ID of the voxel. Sorting the values 
         // with this key yields voxel IDs in a list, such that they
-        // are first sorted by tile and then by depth.
+        // are first sorted by tile and then by depth. 
         for (int y = rect_min.y; y < rect_max.y; y++)
         {
             for (int x = rect_min.x; x < rect_max.x; x++)
@@ -117,7 +117,7 @@ static __global__ void duplicateWithKeys(
 
 /**
  * Check keys to see if it is at the start/end of one tile's range in the full sorted list. If yes, write start/end of this tile.
- *
+ * 
  * @param L Number of points.
  * @param point_list_keys List of keys.
  * @param ranges Ranges of tiles.
@@ -149,9 +149,9 @@ static __global__ void identifyTileRanges(int L, int64_t* point_list_keys, uint2
 
 /**
  * Main rasterization method. Collaboratively works on one tile per
- * block, each thread treats one pixel. Alternates between fetching
+ * block, each thread treats one pixel. Alternates between fetching 
  * and rasterizing data.
- *
+ * 
  * @param ranges Ranges of voxel instances for each tile.
  * @param point_list List of voxel instances.
  * @param C Number of channels.
@@ -307,7 +307,7 @@ void forward(
     int num_rendered = pt_offsets[num_nodes - 1].item<int>();
     if (num_rendered == 0) return;
 
-    // For each instance to be rendered, produce adequate [ tile | depth ] key
+    // For each instance to be rendered, produce adequate [ tile | depth ] key 
     auto pt_keys_unsorted = torch::zeros({num_rendered}, torch::TensorOptions().dtype(torch::kInt64).device(torch::kCUDA));
     auto pt_indices_unsorted = torch::zeros({num_rendered}, torch::TensorOptions().dtype(torch::kInt32).device(torch::kCUDA));
     duplicateWithKeys<<<(num_nodes+255)/256, 256>>>(

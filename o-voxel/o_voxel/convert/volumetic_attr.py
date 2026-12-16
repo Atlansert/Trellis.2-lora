@@ -50,7 +50,7 @@ def textured_mesh_to_volumetric_attr(
 ) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
     """
     Voxelize a mesh into a sparse voxel grid with PBR properties.
-
+    
     Args:
         mesh (trimesh.Scene, trimesh.Trimesh, str): The input mesh.
             If a string is provided, it will be loaded as a mesh using trimesh.load().
@@ -63,7 +63,7 @@ def textured_mesh_to_volumetric_attr(
         mip_level_offset (float): The mip level offset for texture mip level selection.
         verbose (bool): Whether to print the settings.
         timing (bool): Whether to print the timing information.
-
+        
     Returns:
         torch.Tensor: The indices of the voxels that are occupied by the mesh.
         Dict[str, torch.Tensor]: A dictionary containing the following keys:
@@ -74,7 +74,7 @@ def textured_mesh_to_volumetric_attr(
         - "alpha": The alpha value of the occupied voxels.
         - "normal": The normal of the occupied voxels.
     """
-
+    
     # Load mesh
     if isinstance(mesh, str):
         mesh = trimesh.load(mesh)
@@ -83,7 +83,7 @@ def textured_mesh_to_volumetric_attr(
     if isinstance(mesh, trimesh.Trimesh):
         groups = [mesh]
     scene = trimesh.Scene(groups)
-
+        
     # Voxelize settings
     assert voxel_size is not None or grid_size is not None, "Either voxel_size or grid_size must be provided"
 
@@ -141,16 +141,16 @@ def textured_mesh_to_volumetric_attr(
         voxel_size = (aabb[1] - aabb[0]) / grid_size
     if grid_size is None:
         grid_size = ((aabb[1] - aabb[0]) / voxel_size).round().int()
-
+    
     grid_range = torch.stack([torch.zeros_like(grid_size), grid_size], dim=0).int()
-
+        
     # Print settings
     if verbose:
         print(f"Voxelize settings:")
         print(f"  Voxel size: {voxel_size}")
         print(f"  Grid size: {grid_size}")
         print(f"  AABB: {aabb}")
-
+        
     # Load Scene
     scene_buffers = {
         'triangles': [],
@@ -198,7 +198,7 @@ def textured_mesh_to_volumetric_attr(
                 print(f"  Alpha cutoff: {g.visual.material.alphaCutoff}")
             if g.visual.material.normalTexture is not None:
                 print(f"  Normal texture: {g.visual.material.normalTexture.size} {g.visual.material.normalTexture.mode}")
-
+        
         assert isinstance(g, trimesh.Trimesh), f"Only trimesh.Trimesh is supported, but got {type(g)}"
         assert isinstance(g.visual, trimesh.visual.TextureVisuals), f"Only trimesh.visual.TextureVisuals is supported, but got {type(g.visual)}"
         assert isinstance(g.visual.material, trimesh.visual.material.PBRMaterial), f"Only trimesh.visual.material.PBRMaterial is supported, but got {type(g.visual.material)}"
@@ -227,7 +227,7 @@ def textured_mesh_to_volumetric_attr(
                        else torch.tensor([])                                                                                                                    # [H, W]
         normalTexture = torch.tensor(np.array(g.visual.material.normalTexture.convert('RGB'))[..., :3], dtype=torch.uint8) if g.visual.material.normalTexture is not None \
                         else torch.tensor([])                                                                                                                   # [H, W, 3]
-
+        
         scene_buffers['triangles'].append(triangles)
         scene_buffers['normals'].append(normals)
         scene_buffers['uvs'].append(uvs)
@@ -245,12 +245,12 @@ def textured_mesh_to_volumetric_attr(
         scene_buffers['alpha_factor'].append(alphaFactor)
         scene_buffers['alpha_texture'].append(alphaTexture)
         scene_buffers['normal_texture'].append(normalTexture)
-
+        
     scene_buffers['triangles'] = torch.cat(scene_buffers['triangles'], dim=0)   # [N, 3, 3]
     scene_buffers['normals'] = torch.cat(scene_buffers['normals'], dim=0)       # [N, 3, 3]
     scene_buffers['uvs'] = torch.cat(scene_buffers['uvs'], dim=0)               # [N, 3, 2]
     scene_buffers['material_ids'] = torch.cat(scene_buffers['material_ids'], dim=0)  # [N]
-
+            
     # Voxelize
     out_tuple = _C.textured_mesh_to_volumetric_attr_cpu(
         voxel_size,
@@ -287,7 +287,7 @@ def textured_mesh_to_volumetric_attr(
         mip_level_offset,
         timing,
     )
-
+    
     # Post process
     coord = out_tuple[0]
     attr = {
@@ -298,7 +298,7 @@ def textured_mesh_to_volumetric_attr(
         "alpha": torch.clamp(out_tuple[5] * 255, 0, 255).byte().reshape(-1, 1),
         "normal": torch.clamp((out_tuple[6] * 0.5 + 0.5) * 255, 0, 255).byte().reshape(-1, 3),
     }
-
+    
     return coord, attr
 
 
@@ -313,7 +313,7 @@ def blender_dump_to_volumetric_attr(
 ) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
     """
     Voxelize a mesh into a sparse voxel grid with PBR properties.
-
+    
     Args:
         dump (Dict[str, Any]): Dumped data from a blender scene.
         voxel_size (float, list, tuple, np.ndarray, torch.Tensor): The size of each voxel.
@@ -324,7 +324,7 @@ def blender_dump_to_volumetric_attr(
         mip_level_offset (float): The mip level offset for texture mip level selection.
         verbose (bool): Whether to print the settings.
         timing (bool): Whether to print the timing information.
-
+        
     Returns:
         torch.Tensor: The indices of the voxels that are occupied by the mesh.
         Dict[str, torch.Tensor]: A dictionary containing the following keys:
@@ -334,7 +334,7 @@ def blender_dump_to_volumetric_attr(
         - "emissive": The emissive value of the occupied voxels.
         - "alpha": The alpha value of the occupied voxels.
         - "normal": The normal of the occupied voxels.
-    """
+    """        
     # Voxelize settings
     assert voxel_size is not None or grid_size is not None, "Either voxel_size or grid_size must be provided"
 
@@ -397,16 +397,16 @@ def blender_dump_to_volumetric_attr(
         voxel_size = (aabb[1] - aabb[0]) / grid_size
     if grid_size is None:
         grid_size = ((aabb[1] - aabb[0]) / voxel_size).round().int()
-
+    
     grid_range = torch.stack([torch.zeros_like(grid_size), grid_size], dim=0).int()
-
+        
     # Print settings
     if verbose:
         print(f"Voxelize settings:")
         print(f"  Voxel size: {voxel_size}")
         print(f"  Grid size: {grid_size}")
         print(f"  AABB: {aabb}")
-
+        
     # Load Scene
     scene_buffers = {
         'triangles': [],
@@ -514,7 +514,7 @@ def blender_dump_to_volumetric_attr(
         scene_buffers['alpha_texture'].append(alphaTexture)
         scene_buffers['alpha_texture_filter'].append(alphaTextureFilter)
         scene_buffers['alpha_texture_wrap'].append(alphaTextureWrap)
-
+    
     for object in dump['objects']:
         triangles = torch.tensor(object['vertices'][object['faces']], dtype=torch.float32).reshape(-1, 3, 3) - aabb[0].reshape(1, 1, 3)
         normails = torch.tensor(object['normals'], dtype=torch.float32)
@@ -524,14 +524,14 @@ def blender_dump_to_volumetric_attr(
         scene_buffers['normals'].append(normails)
         scene_buffers['uvs'].append(uvs)
         scene_buffers['material_ids'].append(material_id)
-
+        
     scene_buffers['triangles'] = torch.cat(scene_buffers['triangles'], dim=0)   # [N, 3, 3]
     scene_buffers['normals'] = torch.cat(scene_buffers['normals'], dim=0)       # [N, 3, 3]
     scene_buffers['uvs'] = torch.cat(scene_buffers['uvs'], dim=0)               # [N, 3, 2]
     scene_buffers['material_ids'] = torch.cat(scene_buffers['material_ids'], dim=0)  # [N]
 
     scene_buffers['uvs'][:, :, 1] = 1 - scene_buffers['uvs'][:, :, 1]  # Flip v coordinate
-
+            
     # Voxelize
     out_tuple = _C.textured_mesh_to_volumetric_attr_cpu(
         voxel_size,
@@ -568,7 +568,7 @@ def blender_dump_to_volumetric_attr(
         mip_level_offset,
         timing,
     )
-
+    
     # Post process
     coord = out_tuple[0]
     attr = {
@@ -579,5 +579,5 @@ def blender_dump_to_volumetric_attr(
         "alpha": torch.clamp(out_tuple[5] * 255, 0, 255).byte().reshape(-1, 1),
         "normal": torch.clamp((out_tuple[6] * 0.5 + 0.5) * 255, 0, 255).byte().reshape(-1, 3),
     }
-
+    
     return coord, attr

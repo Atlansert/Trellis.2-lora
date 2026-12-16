@@ -414,6 +414,10 @@ class BasicTrainer:
         # 恢复 misc：步数已与所选组校验一致，下面依次恢复采样进度、精度状态、调度器、弹性控制器与 RNG
         self.step = misc_ckpt['step']
         self.data_sampler.load_state_dict(misc_ckpt['data_sampler'])
+        # FIX 2026-12-11: restore prefetched batch produced before interruption.
+        if 'data_prefetched' in misc_ckpt:
+            self._data_prefetched = recursive_to_device(
+                misc_ckpt['data_prefetched'], self.device, non_blocking=True)
         if self.mix_precision_mode == 'amp' and self.mix_precision_dtype == torch.float16:
             self.scaler.load_state_dict(misc_ckpt['scaler'])
         elif self.mix_precision_mode == 'inflat_all' and self.mix_precision_dtype == torch.float16:
@@ -456,6 +460,10 @@ class BasicTrainer:
         misc_ckpt = {'optimizer': self.optimizer.state_dict(), 'step': self.step,
                      'data_sampler': self.data_sampler.state_dict(),
                      'rng_state': capture_rng_state(rank=self.rank, world_size=self.world_size)}
+        # FIX 2026-12-11: persist the already-fetched next batch so resume does
+        # not silently skip it (sampler.idx already advanced past this batch).
+        if getattr(self, 'prefetch_data', False):
+            misc_ckpt['data_prefetched'] = getattr(self, '_data_prefetched', None)
         if self.mix_precision_mode == 'amp' and self.mix_precision_dtype == torch.float16:
             misc_ckpt['scaler'] = self.scaler.state_dict()
         elif self.mix_precision_mode == 'inflat_all' and self.mix_precision_dtype == torch.float16:
@@ -1019,5 +1027,8 @@ class BasicTrainer:
             with_stack=True,
         ) as prof:
             for _ in range(wait + warmup + active):
-                self.run_step()
+                # FIX 2026-12-11: profile must feed a real batch, matching run().
+                data_list = self.load_data()
+                self.run_step(data_list)
+                self.step += 1
                 prof.step()

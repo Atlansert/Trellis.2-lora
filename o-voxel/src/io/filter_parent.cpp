@@ -62,11 +62,11 @@ std::vector<uint8_t> encode_recursive(
 
 /**
  * Encode the attribute of a sparse voxel octree into deltas from its parent node.
- *
+ * 
  * @param octree   uint8 tensor containing the sparse voxel octree
  * @param depth    The depth of the sparse voxel octree
  * @param attr     [N, C] tensor containing the attribute of each sparse voxel
- *
+ * 
  * @return         uint8 tensor containing the deltas
  */
 torch::Tensor encode_sparse_voxel_octree_attr_parent_cpu(
@@ -133,11 +133,11 @@ void decode_recursive(
 
 /**
  * Decode the attribute of a sparse voxel octree from its parent node and its deltas.
- *
+ * 
  * @param octree   uint8 tensor containing the sparse voxel octree
  * @param depth    The depth of the sparse voxel octree
  * @param delta    uint8 tensor containing the deltas
- *
+ * 
  * @return         [N, C] tensor containing the attribute of each sparse voxel
  */
 torch::Tensor decode_sparse_voxel_octree_attr_parent_cpu(

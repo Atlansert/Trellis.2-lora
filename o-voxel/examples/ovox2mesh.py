@@ -23,12 +23,12 @@ intersected = torch.cat([
 ], dim=-1).bool()
 
 # Extract Mesh
-# O-Voxel connects dual vertices to form quads, optionally splitting them
+# O-Voxel connects dual vertices to form quads, optionally splitting them 
 # based on geometric features.
 rec_verts, rec_faces = o_voxel.convert.flexible_dual_grid_to_mesh(
-    coords.cuda(),
-    dual_vertices.cuda(),
-    intersected.cuda(),
+    coords.cuda(), 
+    dual_vertices.cuda(), 
+    intersected.cuda(), 
     split_weight=None, # Auto-split based on min angle if None
     grid_size=RES,
     aabb=[[-0.5,-0.5,-0.5],[0.5,0.5,0.5]],

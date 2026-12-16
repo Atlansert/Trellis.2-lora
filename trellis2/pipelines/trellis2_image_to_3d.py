@@ -196,6 +196,10 @@ class Trellis2ImageTo3DPipeline(Pipeline):
         alpha = output_np[:, :, 3]
         # 以 alpha>0.8 为前景，求包围盒后取中心方形区域（size 已按 crop_scale 放大留边）
         bbox = np.argwhere(alpha > 0.8 * 255)
+        if bbox.size == 0:
+            # FIX 2026-12-11: fall back to full image when segmentation yields no foreground.
+            print('[preprocess_image] WARNING: empty foreground mask; using full image.', flush=True)
+            bbox = np.array([[0, 0], [alpha.shape[0] - 1, alpha.shape[1] - 1]])
         bbox = np.min(bbox[:, 1]), np.min(bbox[:, 0]), np.max(bbox[:, 1]), np.max(bbox[:, 0])
         center = (bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2
         size = max(bbox[2] - bbox[0], bbox[3] - bbox[1])

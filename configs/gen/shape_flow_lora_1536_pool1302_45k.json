@@ -1,0 +1,190 @@
+{
+ "models": {
+  "denoiser": {
+   "name": "ElasticSLatFlowModel",
+   "args": {
+    "resolution": 96,
+    "in_channels": 32,
+    "out_channels": 32,
+    "model_channels": 1536,
+    "cond_channels": 1024,
+    "num_blocks": 30,
+    "num_heads": 12,
+    "mlp_ratio": 5.3334,
+    "pe_mode": "rope",
+    "share_mod": true,
+    "initialization": "scaled",
+    "qk_rms_norm": true,
+    "qk_rms_norm_cross": true
+   }
+  }
+ },
+ "pretrained": {
+  "denoiser": "checkpoints/ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.pt"
+ },
+ "lora": {
+  "enabled": true,
+  "models": [
+   "denoiser"
+  ],
+  "rank": 16,
+  "alpha": 16.0,
+  "dropout": 0.0,
+  "targets": [
+   "self_attn.to_qkv",
+   "self_attn.to_out",
+   "cross_attn.to_q",
+   "cross_attn.to_kv",
+   "cross_attn.to_out"
+  ]
+ },
+ "dataset": {
+  "name": "ImageConditionedSLatShape",
+  "args": {
+   "resolution": 1536,
+   "image_size": 1024,
+   "real_view_prob": 0.75,
+   "min_aesthetic_score": 4.5,
+   "max_tokens": 32768,
+   "normalization": {
+    "mean": [
+     0.272512,
+     -0.549552,
+     -0.702326,
+     -1.674068,
+     0.677521,
+     -0.136016,
+     2.151562,
+     -0.789863,
+     -1.052691,
+     3.209866,
+     0.445192,
+     -2.66391,
+     0.143337,
+     -2.962472,
+     -2.753729,
+     -1.989421,
+     0.314035,
+     -2.689684,
+     1.154511,
+     -1.276199,
+     5.195708,
+     1.760518,
+     -2.603199,
+     -1.587667,
+     0.209942,
+     2.042182,
+     2.374547,
+     0.70561,
+     1.031407,
+     -3.600393,
+     -4.811697,
+     1.767176
+    ],
+    "std": [
+     6.601899,
+     4.737277,
+     5.491537,
+     5.190259,
+     4.853405,
+     3.63592,
+     4.0519,
+     5.607308,
+     5.415372,
+     5.365092,
+     5.230414,
+     4.803721,
+     5.792853,
+     4.837279,
+     4.052572,
+     4.708274,
+     4.239541,
+     4.611163,
+     5.115308,
+     4.265035,
+     4.626762,
+     5.784169,
+     5.049178,
+     5.509692,
+     6.098149,
+     4.34669,
+     6.405741,
+     5.786831,
+     5.40227,
+     4.190989,
+     4.847162,
+     4.983597
+    ]
+   },
+   "pretrained_slat_dec": "checkpoints/ckpts/shape_dec_next_dc_f16c32_fp16"
+  }
+ },
+ "trainer": {
+  "name": "ImageConditionedSparseFlowMatchingCFGTrainer",
+  "args": {
+   "max_steps": 45000,
+   "batch_size_per_gpu": 1,
+   "batch_split": 1,
+   "optimizer": {
+    "name": "AdamW",
+    "args": {
+     "lr": 0.0001,
+     "weight_decay": 0.0,
+     "betas": [
+      0.9,
+      0.95
+     ],
+     "eps": 1e-08
+    }
+   },
+   "ema_rate": [
+    0.9999
+   ],
+   "mix_precision_mode": "amp",
+   "mix_precision_dtype": "bfloat16",
+   "elastic": {
+    "name": "LinearMemoryController",
+    "args": {
+     "target_ratio": 0.75,
+     "max_mem_ratio_start": 0.25
+    }
+   },
+   "grad_clip": {
+    "name": "AdaptiveGradClipper",
+    "args": {
+     "max_norm": 1.0,
+     "clip_percentile": 95
+    }
+   },
+   "i_log": 50,
+   "i_sample": 2000,
+   "i_save": 1000,
+   "p_uncond": 0.1,
+   "t_schedule": {
+    "name": "logitNormal",
+    "args": {
+     "mean": 1.0,
+     "std": 1.0
+    }
+   },
+   "sigma_min": 1e-05,
+   "image_cond_model": {
+    "name": "DinoV3FeatureExtractor",
+    "args": {
+     "model_name": "./dinov3",
+     "image_size": 1024
+    }
+   },
+   "snapshot_sampler_params": {
+    "steps": 12,
+    "guidance_strength": 7.5,
+    "guidance_rescale": 0.5,
+    "guidance_interval": [
+     0.6,
+     1.0
+    ],
+    "rescale_t": 3.0
+   }
+  }
+ }
+}

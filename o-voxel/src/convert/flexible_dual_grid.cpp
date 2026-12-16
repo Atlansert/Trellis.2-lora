@@ -163,7 +163,7 @@ void intersect_qef(
                 }
             };
             scan_line_half(start, mid, t[0], t[1], t[2]);
-            scan_line_half(mid, end, t[2], t[1], t[0]);
+            scan_line_half(mid, end, t[2], t[1], t[0]);   
         };
         scan_line_fill(0);
         scan_line_fill(1);
@@ -498,7 +498,7 @@ std::tuple<torch::Tensor, torch::Tensor, torch::Tensor> mesh_to_flexible_dual_gr
     Eigen::Vector3f e_voxel_size(voxel_size_ptr[0], voxel_size_ptr[1], voxel_size_ptr[2]);
     Eigen::Vector3i e_grid_min(grid_range_ptr[0], grid_range_ptr[1], grid_range_ptr[2]);
     Eigen::Vector3i e_grid_max(grid_range_ptr[3], grid_range_ptr[4], grid_range_ptr[5]);
-
+    
     // Intersect QEF computation
     start = clock();
     std::vector<Eigen::Vector3f> triangles;
@@ -772,3 +772,4 @@ std::tuple<torch::Tensor, torch::Tensor, torch::Tensor> mesh_to_flexible_dual_gr
         torch::from_blob(intersected.data(), {int(intersected.size()), 3}, torch::kBool).clone()
     );
 }
+

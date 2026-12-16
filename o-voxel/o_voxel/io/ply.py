@@ -26,10 +26,10 @@ DTYPE_MAP = {
 def read_ply(file) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
     """
     Read a PLY file containing voxels.
-
+    
     Args:
         file: Path or file-like object of the PLY file.
-
+        
     Returns:
         torch.Tensor: the coordinates of the voxels.
         Dict[str, torch.Tensor]: the attributes of the voxels.
@@ -38,7 +38,7 @@ def read_ply(file) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
     xyz = np.stack([plydata.elements[0][k] for k in ['x', 'y', 'z']], axis=1)
     coord = np.round(xyz).astype(int)
     coord = torch.from_numpy(coord)
-
+    
     attr_keys = [k for k in plydata.elements[0].data.dtype.names if k not in ['x', 'y', 'z']]
     attr_names = ['_'.join(k.split('_')[:-1]) for k in attr_keys]
     attr_chs = [sum([1 for k in attr_keys if k.startswith(f'{name}_')]) for name in attr_names]
@@ -47,19 +47,19 @@ def read_ply(file) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
     for i, name in enumerate(attr_names):
         attr[name] = np.stack([plydata.elements[0][f'{name}_{j}'] for j in range(attr_chs[i])], axis=1)
     attr = {k: torch.from_numpy(v) for k, v in attr.items()}
-
+    
     return coord, attr
 
 
 def write_ply(file, coord: torch.Tensor, attr: Dict[str, torch.Tensor]):
     """
     Write a PLY file containing voxels.
-
+    
     Args:
         file: Path or file-like object of the PLY file.
         coord: the coordinates of the voxels.
         attr: the attributes of the voxels.
-    """
+    """    
     dtypes = [('x', 'f4'), ('y', 'f4'), ('z', 'f4')]
     for k, v in attr.items():
         for j in range(v.shape[-1]):
@@ -69,3 +69,4 @@ def write_ply(file, coord: torch.Tensor, attr: Dict[str, torch.Tensor]):
     all_chs = np.concatenate([coord.cpu().numpy().astype(np.float32)] + [v.cpu().numpy() for v in attr.values()], axis=1)
     data[:] = list(map(tuple, all_chs))
     plyfile.PlyData([plyfile.PlyElement.describe(data, 'vertex')]).write(file)
+    

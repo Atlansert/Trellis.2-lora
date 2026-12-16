@@ -29,6 +29,7 @@ __attributes = {
     'MultiImageConditionedSparseFlowMatchingCFGTrainer': 'flow_matching.sparse_flow_matching',
     
     'DinoV2FeatureExtractor': 'flow_matching.mixins.image_conditioned',
+    'DinoV2HubFeatureExtractor': 'flow_matching.mixins.image_conditioned',
     'DinoV3FeatureExtractor': 'flow_matching.mixins.image_conditioned',
 }
 
@@ -77,5 +78,6 @@ if __name__ == '__main__':
     
     from .flow_matching.mixins.image_conditioned import (
         DinoV2FeatureExtractor,
+        DinoV2HubFeatureExtractor,
         DinoV3FeatureExtractor,
     )
