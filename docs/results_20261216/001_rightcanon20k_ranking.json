@@ -1,0 +1,162 @@
+[
+  {
+    "arm": "step2500",
+    "fscore": 0.28783375812137635,
+    "chamfer_relative": 0.02256574156610864,
+    "chamfer_l1": 0.043471929220976084,
+    "precision": 0.20534,
+    "recall": 0.48112,
+    "iou_avg": 0.5108912553706318,
+    "iou": [
+      0.4201,
+      0.6404,
+      0.4722
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  },
+  {
+    "arm": "step5000",
+    "fscore": 0.2326205663276505,
+    "chamfer_relative": 0.028562747725601915,
+    "chamfer_l1": 0.05502490329627947,
+    "precision": 0.16784,
+    "recall": 0.37884,
+    "iou_avg": 0.49945876960413704,
+    "iou": [
+      0.4049,
+      0.6423,
+      0.4512
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  },
+  {
+    "arm": "pretrained",
+    "fscore": 0.23226885394104907,
+    "chamfer_relative": 0.02403149886275768,
+    "chamfer_l1": 0.04629564752282688,
+    "precision": 0.15276,
+    "recall": 0.48438,
+    "iou_avg": 0.5013699181527759,
+    "iou": [
+      0.41,
+      0.6317,
+      0.4625
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  },
+  {
+    "arm": "pure_pretrained",
+    "fscore": 0.23019734042216528,
+    "chamfer_relative": 0.024865373373685582,
+    "chamfer_l1": 0.0479020708531675,
+    "precision": 0.15134,
+    "recall": 0.48064,
+    "iou_avg": 0.49591134399395126,
+    "iou": [
+      0.4049,
+      0.6248,
+      0.4581
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  },
+  {
+    "arm": "step7500",
+    "fscore": 0.20304221159331257,
+    "chamfer_relative": 0.03126993326412574,
+    "chamfer_l1": 0.06024017963780731,
+    "precision": 0.15264,
+    "recall": 0.30314,
+    "iou_avg": 0.5003674171180087,
+    "iou": [
+      0.3933,
+      0.6661,
+      0.4417
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  },
+  {
+    "arm": "step10000",
+    "fscore": 0.13601256109346954,
+    "chamfer_relative": 0.03963461326595078,
+    "chamfer_l1": 0.07635437539468792,
+    "precision": 0.10906,
+    "recall": 0.18066,
+    "iou_avg": 0.48098446773541054,
+    "iou": [
+      0.4005,
+      0.6036,
+      0.4388
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  },
+  {
+    "arm": "step12500",
+    "fscore": 0.12541668454044258,
+    "chamfer_relative": 0.040579224485675,
+    "chamfer_l1": 0.07817412822509634,
+    "precision": 0.10198,
+    "recall": 0.16284,
+    "iou_avg": 0.4738761384911144,
+    "iou": [
+      0.4003,
+      0.5808,
+      0.4405
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  },
+  {
+    "arm": "step20000",
+    "fscore": 0.1252258572300183,
+    "chamfer_relative": 0.04080239476705354,
+    "chamfer_l1": 0.07860405616023161,
+    "precision": 0.10332,
+    "recall": 0.15892,
+    "iou_avg": 0.45976895455708805,
+    "iou": [
+      0.4001,
+      0.5431,
+      0.4362
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  },
+  {
+    "arm": "step15000",
+    "fscore": 0.12175868425135764,
+    "chamfer_relative": 0.040115163490663484,
+    "chamfer_l1": 0.07728013470530637,
+    "precision": 0.09856,
+    "recall": 0.15924,
+    "iou_avg": 0.47263512603534,
+    "iou": [
+      0.4021,
+      0.5747,
+      0.4411
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  },
+  {
+    "arm": "step17500",
+    "fscore": 0.11656604571707477,
+    "chamfer_relative": 0.0404052002054191,
+    "chamfer_l1": 0.07783887794440636,
+    "precision": 0.09496,
+    "recall": 0.1509,
+    "iou_avg": 0.4703869108340477,
+    "iou": [
+      0.4002,
+      0.5712,
+      0.4398
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  }
+]

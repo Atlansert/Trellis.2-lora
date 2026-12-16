@@ -1,0 +1,34 @@
+[
+  {
+    "arm": "leftcanon_step2500",
+    "fscore": 0.23090918246445497,
+    "chamfer_relative": 0.031014334967811585,
+    "chamfer_l1": 0.05974778052857267,
+    "precision": 0.15498,
+    "recall": 0.4527,
+    "iou_avg": 0.506751356549819,
+    "iou": [
+      0.6639,
+      0.3241,
+      0.5322
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  },
+  {
+    "arm": "pretrained",
+    "fscore": 0.2116965829461697,
+    "chamfer_relative": 0.028810442918826246,
+    "chamfer_l1": 0.0555020774177981,
+    "precision": 0.14016,
+    "recall": 0.43238,
+    "iou_avg": 0.47111075079621223,
+    "iou": [
+      0.3718,
+      0.6195,
+      0.422
+    ],
+    "rotation_identity": false,
+    "ref_sha256": "338c2d8763c6ab4be27c5f53585e11e32bda95f276ca1fae8ddb7563cee4844b"
+  }
+]
