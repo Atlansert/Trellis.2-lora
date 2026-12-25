@@ -25,3 +25,8 @@
 - `EXPERIMENT_FINDINGS_20261225.md`（根目录，含总表与结论）
 
 评测协议统一为固定帧 Demo 协议（24 个旋转对齐 + 对称 Chamfer + 3 视图 side/top/oblique + points=50000/seed=42/tol=0.01/repeat=2）。
+
+相关脚本（2026-12-25 补充）：
+- `scripts/blender/`：8 视角（45°）Blender 渲染脚本 `render_view_8.py`（810 训练 renders_cond）与并行驱动 `render_parallel.py`
+- `scripts/eval_demo/`：评测三视图 Blender 脚本 `render_views.py`（workbench 正交 side/top/oblique）与 `evaluate_3d_simple.py`
+- 24 视角（15°）渲染脚本：`data_toolkit/blender_script/render_view.py`、`scripts/utils/render_views.py`、`scripts/utils/render_new_data.py`（仓库已有）
