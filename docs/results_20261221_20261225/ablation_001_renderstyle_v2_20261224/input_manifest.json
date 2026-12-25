@@ -1,0 +1,50 @@
+{
+  "purpose": "corrected render-style input for data_test/001 (preserves shading/pattern; no pure-white silhouette)",
+  "source_rgb": {
+    "path": "/data/lzx/TRELLIS.2/data_test/001.png",
+    "sha256": "4941464d651ecc0b44901cb3fd64a03105509eb31507c60c329ead55585bc6a5"
+  },
+  "source_alpha": {
+    "path": "/data/lzx/TRELLIS.2/diagnostics/datatest_mask_cpu_20261217/001_rgba_soft.png",
+    "sha256": "72b80fdfe5de2f5984738799aef9fb7821f283e48adf5713f5f1a61890f050ee"
+  },
+  "output": {
+    "path": "/data/lzx/TRELLIS.2/diagnostics/ablation_001_renderstyle_v2_20261224/input/001_renderstyle.png",
+    "sha256": "d2c2ed04c7253b474dfc74e8fbb9cdfc66bcfe4c58c786f36ba33aff5fe73f6f",
+    "size": [
+      518,
+      518
+    ],
+    "mode": "RGBA"
+  },
+  "transform": "luminance (Rec.709) -> linear tone match to training-render fg gray mean/std -> clip to [p2,p98]; alpha unchanged; RGB=0 where alpha=0",
+  "original_photo_fg_luminance": {
+    "mean": 131.34,
+    "std": 68.61
+  },
+  "train_render_gray_stats": {
+    "n_images": 240,
+    "n_pixels": 959008,
+    "mean": 132.89,
+    "std": 58.875,
+    "p2": 36.0,
+    "p5": 52.0,
+    "p25": 72.67,
+    "p50": 137.0,
+    "p75": 193.67,
+    "p95": 202.0,
+    "p98": 205.0
+  },
+  "output_fg_gray_stats": {
+    "mean": 131.28,
+    "std": 55.59,
+    "p5": 36.0,
+    "p50": 139.99,
+    "p95": 205.0,
+    "pure_white_fraction_alpha_gt_204": 0.0,
+    "pure_black_fraction_alpha_gt_204": 0.0,
+    "gray_fraction_alpha_gt_204": 1.0
+  },
+  "note": "alpha is the same BiRefNet soft alpha as 12-21; 001 not mirrored",
+  "created_at": "2026-12-24T13:39:36Z"
+}

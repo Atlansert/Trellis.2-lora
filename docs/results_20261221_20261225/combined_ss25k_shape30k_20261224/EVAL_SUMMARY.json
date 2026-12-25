@@ -1,0 +1,34 @@
+{
+  "sample": "data_test/001",
+  "input_condition": "render-style (BiRefNet soft alpha + near-white foreground), byte-identical to inputs_stylized/st_001.png",
+  "weights": {
+    "ss": "meshy810_leftcanon_balanced_preprocess_v1_30k/ckpts/denoiser_ema0.9999_step0025000.pt",
+    "shape": "meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0030000.pt",
+    "shape_config": "configs/gen/shape_flow_lora_1024_meshy810_leftcanon_30k.json"
+  },
+  "seed": 42,
+  "protocol": "fixed-frame Demo protocol; unchanged (24 rotations, 10000-pt alignment, 3 Blender views, points=50000, seed=42, tol=0.01, repeat=2)",
+  "generated": "/data/lzx/TRELLIS.2/diagnostics/combined_ss25k_shape30k_20261224/generated/001.glb",
+  "F": 0.5150976812243374,
+  "CRel": 0.012474074491412869,
+  "IoU": 0.7141349269488507,
+  "views": [
+    {
+      "view": "side",
+      "silhouette_iou": 0.7056453682319733
+    },
+    {
+      "view": "top",
+      "silhouette_iou": 0.7066277408534691
+    },
+    {
+      "view": "oblique",
+      "silhouette_iou": 0.7301316717611098
+    }
+  ],
+  "reference": {
+    "path": "/data/lzx/TRELLIS.2/data_test_gt/001.glb",
+    "type": "independent_unverified (data_test_gt Meshy proxy per prior notes)"
+  },
+  "finished_at": "2026-12-24T12:19:03Z"
+}

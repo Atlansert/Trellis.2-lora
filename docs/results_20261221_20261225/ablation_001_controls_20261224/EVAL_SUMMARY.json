@@ -1,0 +1,36 @@
+{
+  "sample": "data_test/001",
+  "input": "render-style (BiRefNet soft alpha + near-white foreground), sha256 20a6883f...",
+  "protocol": "fixed-frame Demo protocol; unchanged (24 rotations, 10000-pt alignment, 3 views, points=50000, seed=42, tol=0.01, repeat=2)",
+  "reference": {
+    "path": "/data/lzx/TRELLIS.2/data_test_gt/001.glb",
+    "type": "independent_unverified (data_test_gt Meshy proxy)"
+  },
+  "arms": {
+    "g1_ss25k_shapepretrained": {
+      "arm": "g1_ss25k_shapepretrained",
+      "generated": "/data/lzx/TRELLIS.2/diagnostics/ablation_001_controls_20261224/g1_ss25k_shapepretrained/input_001_renderstyle.glb",
+      "F": 0.5090441705592136,
+      "CRel": 0.012758545480467282,
+      "IoU": 0.7084100911196597,
+      "views": {
+        "side": 0.7024232963996008,
+        "top": 0.6983910891089109,
+        "oblique": 0.7244158878504673
+      }
+    },
+    "g2_sspretrained_shape30k": {
+      "arm": "g2_sspretrained_shape30k",
+      "generated": "/data/lzx/TRELLIS.2/diagnostics/ablation_001_controls_20261224/g2_sspretrained_shape30k/input_001_renderstyle.glb",
+      "F": 0.2772482859998824,
+      "CRel": 0.024027984886675374,
+      "IoU": 0.4995399156609741,
+      "views": {
+        "side": 0.425852740132639,
+        "top": 0.5709610834214368,
+        "oblique": 0.5018059234288467
+      }
+    }
+  },
+  "finished_at": "2026-12-24T13:36:56Z"
+}

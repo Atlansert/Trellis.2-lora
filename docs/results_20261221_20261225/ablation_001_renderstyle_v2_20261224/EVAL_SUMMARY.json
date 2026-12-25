@@ -1,0 +1,48 @@
+{
+  "sample": "data_test/001",
+  "input": "corrected render-style: luminance grayscale + training-render tone match + original BiRefNet soft alpha, sha256 d2c2ed04...",
+  "protocol": "fixed-frame Demo protocol; unchanged (24 rotations, 10000-pt alignment, 3 views, points=50000, seed=42, tol=0.01, repeat=2)",
+  "reference": {
+    "path": "/data/lzx/TRELLIS.2/data_test_gt/001.glb",
+    "type": "independent_unverified (data_test_gt Meshy proxy)"
+  },
+  "arms": {
+    "combined_ss25k_shape30k": {
+      "arm": "combined_ss25k_shape30k",
+      "generated": "/data/lzx/TRELLIS.2/diagnostics/ablation_001_renderstyle_v2_20261224/combined_ss25k_shape30k/001_renderstyle.glb",
+      "F": 0.11541990702307821,
+      "CRel": 0.04500875501277044,
+      "IoU": 0.4341158792801185,
+      "views": {
+        "side": 0.36810855508411394,
+        "top": 0.5373615689250397,
+        "oblique": 0.3968775138312019
+      }
+    },
+    "g1_ss25k_shapepretrained": {
+      "arm": "g1_ss25k_shapepretrained",
+      "generated": "/data/lzx/TRELLIS.2/diagnostics/ablation_001_renderstyle_v2_20261224/g1_ss25k_shapepretrained/001_renderstyle.glb",
+      "F": 0.11299884553533643,
+      "CRel": 0.045249926153219454,
+      "IoU": 0.43471805874707387,
+      "views": {
+        "side": 0.3680874168589657,
+        "top": 0.5396761325861905,
+        "oblique": 0.3963906267960655
+      }
+    },
+    "g2_sspretrained_shape30k": {
+      "arm": "g2_sspretrained_shape30k",
+      "generated": "/data/lzx/TRELLIS.2/diagnostics/ablation_001_renderstyle_v2_20261224/g2_sspretrained_shape30k/001_renderstyle.glb",
+      "F": 0.2529882769928484,
+      "CRel": 0.027177730521583125,
+      "IoU": 0.46975130695634365,
+      "views": {
+        "side": 0.3989507398443501,
+        "top": 0.572417365100292,
+        "oblique": 0.4378858159243888
+      }
+    }
+  },
+  "finished_at": "2026-12-24T13:48:06Z"
+}

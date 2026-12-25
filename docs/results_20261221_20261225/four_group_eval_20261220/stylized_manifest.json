@@ -1,0 +1,22 @@
+{
+  "001": {
+    "src": "/data/lzx/TRELLIS.2/diagnostics/datatest_mask_cpu_20261217/001_rgba_soft.png",
+    "sha": "20a6883f67924cc8",
+    "flipped": false
+  },
+  "002": {
+    "src": "/data/lzx/TRELLIS.2/diagnostics/datatest_mask_cpu_20261217/002_rgba_soft.png",
+    "sha": "461c8c9cdc748273",
+    "flipped": false
+  },
+  "003": {
+    "src": "/data/lzx/TRELLIS.2/diagnostics/datatest_mask_cpu_20261217/003_rgba_soft.png",
+    "sha": "12431c25f93b6a04",
+    "flipped": true
+  },
+  "004": {
+    "src": "/data/lzx/TRELLIS.2/diagnostics/datatest_mask_cpu_20261217/004_rgba_soft.png",
+    "sha": "b6d3b916077ee977",
+    "flipped": true
+  }
+}

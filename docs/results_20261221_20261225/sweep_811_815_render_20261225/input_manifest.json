@@ -1,0 +1,15 @@
+{
+  "purpose": "811-815 render inputs (GLB 270deg side renders) for sweeping SS-LoRA and Shape-LoRA checkpoints",
+  "inputs": {
+    "811": "inputs/811.png",
+    "812": "inputs/812.png",
+    "813": "inputs/813.png",
+    "814": "inputs/814.png",
+    "815": "inputs/815.png"
+  },
+  "source": "results_infer/meshy_train_810_ss_lora8_eval/inputs_glb_render/{811..815}/006_cam_270.png",
+  "input_properties": "RGBA 512x512, soft alpha from render, RGB gray shaded render (not white silhouette)",
+  "fixed": "seed=42, 1536_cascade, shared foreground_square_v1 (alpha threshold 0.8, max_input_size 1024, crop_scale 1.0), texture adapter tex_r8_s5000",
+  "arms": "baseline ss_pretrained__shape_pretrained; SS sweep step 2500..30000 x shape pretrained; Shape sweep step 2500..30000 x SS pretrained",
+  "created_at": "2026-12-25T10:33:00Z"
+}

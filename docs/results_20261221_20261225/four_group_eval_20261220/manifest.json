@@ -1,0 +1,144 @@
+{
+  "g1_render_side": {
+    "811": {
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_glb_render/811/006_cam_270.png",
+      "sha": "aae43b7597a66f97",
+      "flipped": false
+    },
+    "812": {
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_glb_render/812/006_cam_270.png",
+      "sha": "4b85623e31d57a64",
+      "flipped": false
+    },
+    "813": {
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_glb_render/813/006_cam_270.png",
+      "sha": "eaf4f68504882c21",
+      "flipped": false
+    },
+    "814": {
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_glb_render/814/006_cam_270.png",
+      "sha": "de92ac393a35dffc",
+      "flipped": false
+    },
+    "815": {
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_glb_render/815/006_cam_270.png",
+      "sha": "a374fae95cbf7c84",
+      "flipped": false
+    }
+  },
+  "g2_real_side": {
+    "811": {
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_real_side/811.png",
+      "sha": "8b593eed950a545b",
+      "flipped": false,
+      "head_left_before": true
+    },
+    "812": {
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_real_side/812.png",
+      "sha": "0058213123ce29b3",
+      "flipped": false,
+      "head_left_before": true
+    },
+    "813": {
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_real_side/813.png",
+      "sha": "9e0ea72558719707",
+      "flipped": false,
+      "head_left_before": true
+    },
+    "814": {
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_real_side/814.png",
+      "sha": "ab85603407f95448",
+      "flipped": false,
+      "head_left_before": true
+    },
+    "815": {
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_real_side/815.png",
+      "sha": "ec04c6805c6e2f4b",
+      "flipped": false,
+      "head_left_before": true
+    }
+  },
+  "g3_data_for_train": {
+    "df1": {
+      "src": "/data/lzx/TRELLIS.2/data_for_train/b7c058a6-CRH380BJ_03-Side_Front_cgt-20260812032431-crdtj_20260812_032932/010_cam_150.png",
+      "gt": "/data/lzx/TRELLIS.2/data_for_train/b7c058a6-CRH380BJ_03-Side_Front_cgt-20260812032431-crdtj_20260812_032932/canonical_geometry.npz",
+      "view": "010_cam_150.png",
+      "sha": "f668ae97ee865082",
+      "head_left": [
+        true,
+        37.1,
+        55.2
+      ]
+    },
+    "df2": {
+      "src": "/data/lzx/TRELLIS.2/data_for_train/144_cgt-20260819012831-5d9dg_20260819_014734/003_cam_045.png",
+      "gt": "/data/lzx/TRELLIS.2/data_for_train/144_cgt-20260819012831-5d9dg_20260819_014734/canonical_geometry.npz",
+      "view": "003_cam_045.png",
+      "sha": "7bfe603ae668aa5d",
+      "head_left": [
+        true,
+        22.9,
+        65.1
+      ]
+    },
+    "df3": {
+      "src": "/data/lzx/TRELLIS.2/data_for_train/Concept802_87aac5fc-CRH380BJ_04-Side_Front_P/003_cam_045.png",
+      "gt": "/data/lzx/TRELLIS.2/data_for_train/Concept802_87aac5fc-CRH380BJ_04-Side_Front_P/canonical_geometry.npz",
+      "view": "003_cam_045.png",
+      "sha": "346e9aaab6117e89",
+      "head_left": [
+        true,
+        34.7,
+        67.6
+      ]
+    },
+    "df4": {
+      "src": "/data/lzx/TRELLIS.2/data_for_train/154_cgt-20260819024516-vtnqt_20260819_024916/010_cam_150.png",
+      "gt": "/data/lzx/TRELLIS.2/data_for_train/154_cgt-20260819024516-vtnqt_20260819_024916/canonical_geometry.npz",
+      "view": "010_cam_150.png",
+      "sha": "47e0b784e7367ecf",
+      "head_left": [
+        true,
+        19.6,
+        54.7
+      ]
+    },
+    "df5": {
+      "src": "/data/lzx/TRELLIS.2/data_for_train/CR400BF-J-0003-10_P/003_cam_045.png",
+      "gt": "/data/lzx/TRELLIS.2/data_for_train/CR400BF-J-0003-10_P/canonical_geometry.npz",
+      "view": "003_cam_045.png",
+      "sha": "8b4286e263bcd788",
+      "head_left": [
+        true,
+        34.6,
+        71.3
+      ]
+    }
+  },
+  "g4_data_test": {
+    "001": {
+      "src": "/data/lzx/TRELLIS.2/diagnostics/datatest_mask_cpu_20261217/001_rgba_soft.png",
+      "sha": "72b80fdfe5de2f59",
+      "flipped": false,
+      "head_left_before": true
+    },
+    "002": {
+      "src": "/data/lzx/TRELLIS.2/diagnostics/datatest_mask_cpu_20261217/002_rgba_soft.png",
+      "sha": "33bccaa6f5315f29",
+      "flipped": false,
+      "head_left_before": true
+    },
+    "003": {
+      "src": "/data/lzx/TRELLIS.2/diagnostics/datatest_mask_cpu_20261217/003_rgba_soft.png",
+      "sha": "3bb0cf8b116810e0",
+      "flipped": true,
+      "head_left_before": false
+    },
+    "004": {
+      "src": "/data/lzx/TRELLIS.2/diagnostics/datatest_mask_cpu_20261217/004_rgba_soft.png",
+      "sha": "06827941828f6225",
+      "flipped": true,
+      "head_left_before": false
+    }
+  }
+}

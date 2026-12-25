@@ -1,0 +1,1247 @@
+{
+  "protocol": "fixed-frame Demo protocol; unchanged (24 proper rotations, 10000-pt symmetric Chamfer alignment, 3 Blender views side/top/oblique, Demo points=50000 seed=42 tol=0.01 repeat=2)",
+  "reference": {
+    "dir": "/data/lzx/TRELLIS.2/meshy_val_811_820",
+    "type": "meshy_reference"
+  },
+  "inputs": {
+    "dir": "/data/lzx/TRELLIS.2/diagnostics/sweep_811_815_real_20261225/inputs",
+    "samples": [
+      "811",
+      "812",
+      "813",
+      "814",
+      "815"
+    ],
+    "note": "811-815 original real-side photos (RGB); BiRefNet alpha at inference via foreground_square_v1"
+  },
+  "arms": {
+    "ss_pretrained__shape_pretrained": {
+      "family": "baseline",
+      "n": 5,
+      "F": 0.40038017734474013,
+      "CRel": 0.01681033312726605,
+      "IoU": 0.7277770660499885,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_pretrained",
+          "family": "baseline",
+          "sid": "811",
+          "F": 0.48877975207449936,
+          "CRel": 0.014644770076967167,
+          "IoU": 0.7702768597526486
+        },
+        {
+          "arm": "ss_pretrained__shape_pretrained",
+          "family": "baseline",
+          "sid": "812",
+          "F": 0.35666231477243837,
+          "CRel": 0.01985840033750551,
+          "IoU": 0.6994161409828163
+        },
+        {
+          "arm": "ss_pretrained__shape_pretrained",
+          "family": "baseline",
+          "sid": "813",
+          "F": 0.3622432277157828,
+          "CRel": 0.01879712526946831,
+          "IoU": 0.7824876538225921
+        },
+        {
+          "arm": "ss_pretrained__shape_pretrained",
+          "family": "baseline",
+          "sid": "814",
+          "F": 0.29844516695957823,
+          "CRel": 0.017921225865161528,
+          "IoU": 0.6562080036153878
+        },
+        {
+          "arm": "ss_pretrained__shape_pretrained",
+          "family": "baseline",
+          "sid": "815",
+          "F": 0.4957704252014017,
+          "CRel": 0.012830144087227734,
+          "IoU": 0.7304966720764972
+        }
+      ]
+    },
+    "ss_step002500__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.34779755508889426,
+      "CRel": 0.017611202569418633,
+      "IoU": 0.7175923482096148,
+      "samples": [
+        {
+          "arm": "ss_step002500__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.323856752470416,
+          "CRel": 0.01661490598652089,
+          "IoU": 0.7440249702419856
+        },
+        {
+          "arm": "ss_step002500__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.3281560455397032,
+          "CRel": 0.01919829662003167,
+          "IoU": 0.6928878752050857
+        },
+        {
+          "arm": "ss_step002500__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.43240710026728807,
+          "CRel": 0.01726757782973826,
+          "IoU": 0.7791002523889868
+        },
+        {
+          "arm": "ss_step002500__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.27780914495981407,
+          "CRel": 0.019440017025009203,
+          "IoU": 0.6574671448016495
+        },
+        {
+          "arm": "ss_step002500__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.37675873220725004,
+          "CRel": 0.015535215385793135,
+          "IoU": 0.7144814984103666
+        }
+      ]
+    },
+    "ss_step005000__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.3187793509288573,
+      "CRel": 0.018614342591835163,
+      "IoU": 0.720805539348419,
+      "samples": [
+        {
+          "arm": "ss_step005000__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.31873014800995025,
+          "CRel": 0.016810945624473935,
+          "IoU": 0.73806600262616
+        },
+        {
+          "arm": "ss_step005000__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.3655931731878737,
+          "CRel": 0.019537121404861812,
+          "IoU": 0.699461546803546
+        },
+        {
+          "arm": "ss_step005000__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.27929943783022193,
+          "CRel": 0.02142562550283816,
+          "IoU": 0.7326657261727051
+        },
+        {
+          "arm": "ss_step005000__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.31171573763506316,
+          "CRel": 0.01843518237481696,
+          "IoU": 0.6864664795489178
+        },
+        {
+          "arm": "ss_step005000__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.3185582579811774,
+          "CRel": 0.01686283805218496,
+          "IoU": 0.747367941590766
+        }
+      ]
+    },
+    "ss_step007500__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.3057183232620884,
+      "CRel": 0.017416108209761826,
+      "IoU": 0.7344788243638863,
+      "samples": [
+        {
+          "arm": "ss_step007500__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.30167957425840153,
+          "CRel": 0.01689200367392984,
+          "IoU": 0.7466929214274952
+        },
+        {
+          "arm": "ss_step007500__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.3107106181405323,
+          "CRel": 0.02035199136148485,
+          "IoU": 0.6945975920354637
+        },
+        {
+          "arm": "ss_step007500__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.2234518243541134,
+          "CRel": 0.018382393935038148,
+          "IoU": 0.7374332704175383
+        },
+        {
+          "arm": "ss_step007500__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.3639884241770102,
+          "CRel": 0.01429499614507246,
+          "IoU": 0.7603328924459966
+        },
+        {
+          "arm": "ss_step007500__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.32876117538038446,
+          "CRel": 0.017159155933283817,
+          "IoU": 0.7333374454929378
+        }
+      ]
+    },
+    "ss_step010000__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.35570953322859145,
+      "CRel": 0.016032597207783515,
+      "IoU": 0.7511603251089191,
+      "samples": [
+        {
+          "arm": "ss_step010000__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.26287929800775806,
+          "CRel": 0.015714501891760924,
+          "IoU": 0.7680042259018202
+        },
+        {
+          "arm": "ss_step010000__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.3180022164649944,
+          "CRel": 0.019555885041759213,
+          "IoU": 0.7127290339779586
+        },
+        {
+          "arm": "ss_step010000__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.5145343674833395,
+          "CRel": 0.012546859481324822,
+          "IoU": 0.7943028825482507
+        },
+        {
+          "arm": "ss_step010000__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.3622772984247214,
+          "CRel": 0.015836640190637078,
+          "IoU": 0.7265446483381695
+        },
+        {
+          "arm": "ss_step010000__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.32085448576214404,
+          "CRel": 0.01650909943343555,
+          "IoU": 0.7542208347783964
+        }
+      ]
+    },
+    "ss_step012500__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.30590130216141637,
+      "CRel": 0.017914054707293875,
+      "IoU": 0.7391581484418724,
+      "samples": [
+        {
+          "arm": "ss_step012500__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.259477367433669,
+          "CRel": 0.01807409823965395,
+          "IoU": 0.7327760172943515
+        },
+        {
+          "arm": "ss_step012500__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.3358446992248519,
+          "CRel": 0.020553715143382112,
+          "IoU": 0.7102603425291818
+        },
+        {
+          "arm": "ss_step012500__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.3188387225923493,
+          "CRel": 0.01611412018895526,
+          "IoU": 0.7648056788293022
+        },
+        {
+          "arm": "ss_step012500__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.2902076586036837,
+          "CRel": 0.018844710232243204,
+          "IoU": 0.7239143639676113
+        },
+        {
+          "arm": "ss_step012500__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.32513806295252806,
+          "CRel": 0.015983629732234855,
+          "IoU": 0.7640343395889153
+        }
+      ]
+    },
+    "ss_step015000__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.31275399735763126,
+      "CRel": 0.017961199368920443,
+      "IoU": 0.7350739224649392,
+      "samples": [
+        {
+          "arm": "ss_step015000__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.28996030587751187,
+          "CRel": 0.01743720388086087,
+          "IoU": 0.740923249373097
+        },
+        {
+          "arm": "ss_step015000__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.3427329561286287,
+          "CRel": 0.020154914330607433,
+          "IoU": 0.7013354762348706
+        },
+        {
+          "arm": "ss_step015000__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.2843492123636109,
+          "CRel": 0.016585866988203045,
+          "IoU": 0.7568018459232203
+        },
+        {
+          "arm": "ss_step015000__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.33950747490211086,
+          "CRel": 0.018943275577120142,
+          "IoU": 0.7208247675495123
+        },
+        {
+          "arm": "ss_step015000__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.3072200375162942,
+          "CRel": 0.016684736067810742,
+          "IoU": 0.7554842732439955
+        }
+      ]
+    },
+    "ss_step017500__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.36156456622090016,
+      "CRel": 0.01745372247005984,
+      "IoU": 0.7405072923691518,
+      "samples": [
+        {
+          "arm": "ss_step017500__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.2857579519200749,
+          "CRel": 0.01736927445483638,
+          "IoU": 0.7419475460642935
+        },
+        {
+          "arm": "ss_step017500__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.30448879818299807,
+          "CRel": 0.020075327964119295,
+          "IoU": 0.7132275785485777
+        },
+        {
+          "arm": "ss_step017500__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.6089061987808456,
+          "CRel": 0.01425325212211981,
+          "IoU": 0.7710611882530878
+        },
+        {
+          "arm": "ss_step017500__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.2851260010491345,
+          "CRel": 0.019199948017976986,
+          "IoU": 0.7228189147991736
+        },
+        {
+          "arm": "ss_step017500__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.3235438811714475,
+          "CRel": 0.01637080979124674,
+          "IoU": 0.7534812341806268
+        }
+      ]
+    },
+    "ss_step020000__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.4166775169890543,
+      "CRel": 0.01657237599481323,
+      "IoU": 0.7499346853476767,
+      "samples": [
+        {
+          "arm": "ss_step020000__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.27749735933227804,
+          "CRel": 0.017184640251258564,
+          "IoU": 0.7405281115137612
+        },
+        {
+          "arm": "ss_step020000__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.3218068450178861,
+          "CRel": 0.019982744424912467,
+          "IoU": 0.7102441095989501
+        },
+        {
+          "arm": "ss_step020000__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.72548610955442,
+          "CRel": 0.01231771257346766,
+          "IoU": 0.797328696689164
+        },
+        {
+          "arm": "ss_step020000__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.43454678865423857,
+          "CRel": 0.017004562960006638,
+          "IoU": 0.7453179458285121
+        },
+        {
+          "arm": "ss_step020000__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.3240504823864488,
+          "CRel": 0.01637221976442081,
+          "IoU": 0.7562545631079964
+        }
+      ]
+    },
+    "ss_step022500__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.38598946399026585,
+      "CRel": 0.016928636492111866,
+      "IoU": 0.7444620390857332,
+      "samples": [
+        {
+          "arm": "ss_step022500__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.2119396762304642,
+          "CRel": 0.01850108987114663,
+          "IoU": 0.7280002022214944
+        },
+        {
+          "arm": "ss_step022500__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.32532155894692033,
+          "CRel": 0.02061658921549885,
+          "IoU": 0.7114915866023509
+        },
+        {
+          "arm": "ss_step022500__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.7015286063098193,
+          "CRel": 0.012102998404459579,
+          "IoU": 0.8054611078201636
+        },
+        {
+          "arm": "ss_step022500__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.3780521138040042,
+          "CRel": 0.017085316567110383,
+          "IoU": 0.714078469599329
+        },
+        {
+          "arm": "ss_step022500__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.31310536466012107,
+          "CRel": 0.016337188402343883,
+          "IoU": 0.7632788291853281
+        }
+      ]
+    },
+    "ss_step025000__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.376606593295803,
+      "CRel": 0.017323451156080166,
+      "IoU": 0.7445810979754216,
+      "samples": [
+        {
+          "arm": "ss_step025000__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.26756752358490565,
+          "CRel": 0.018208395721253524,
+          "IoU": 0.7255297851376455
+        },
+        {
+          "arm": "ss_step025000__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.2985366653439153,
+          "CRel": 0.020499883345458873,
+          "IoU": 0.7246366926405482
+        },
+        {
+          "arm": "ss_step025000__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.7198422230830958,
+          "CRel": 0.011861259110698354,
+          "IoU": 0.8097551321789634
+        },
+        {
+          "arm": "ss_step025000__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.3180663549658513,
+          "CRel": 0.018822548782875165,
+          "IoU": 0.7173635312728289
+        },
+        {
+          "arm": "ss_step025000__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.2790201995012469,
+          "CRel": 0.017225168820114916,
+          "IoU": 0.745620348647122
+        }
+      ]
+    },
+    "ss_step027500__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.34223093230838464,
+      "CRel": 0.01845585520740206,
+      "IoU": 0.7311132306407535,
+      "samples": [
+        {
+          "arm": "ss_step027500__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.3547808471820312,
+          "CRel": 0.018419176049258964,
+          "IoU": 0.7296569629333508
+        },
+        {
+          "arm": "ss_step027500__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.32745933877200517,
+          "CRel": 0.021882913104849973,
+          "IoU": 0.6854222701709762
+        },
+        {
+          "arm": "ss_step027500__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.47211105763944683,
+          "CRel": 0.013948387217938327,
+          "IoU": 0.7913823391610285
+        },
+        {
+          "arm": "ss_step027500__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.2721229555443476,
+          "CRel": 0.021020704864577473,
+          "IoU": 0.695448242179246
+        },
+        {
+          "arm": "ss_step027500__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.28468046240409206,
+          "CRel": 0.01700809480038556,
+          "IoU": 0.7536563387591665
+        }
+      ]
+    },
+    "ss_step030000__shape_pretrained": {
+      "family": "ss",
+      "n": 5,
+      "F": 0.337366385146014,
+      "CRel": 0.018050749905251285,
+      "IoU": 0.7336791404320072,
+      "samples": [
+        {
+          "arm": "ss_step030000__shape_pretrained",
+          "family": "ss",
+          "sid": "811",
+          "F": 0.27364213856829545,
+          "CRel": 0.018100053251782454,
+          "IoU": 0.729295756321179
+        },
+        {
+          "arm": "ss_step030000__shape_pretrained",
+          "family": "ss",
+          "sid": "812",
+          "F": 0.27327095600013634,
+          "CRel": 0.02129002779883397,
+          "IoU": 0.6947993438231626
+        },
+        {
+          "arm": "ss_step030000__shape_pretrained",
+          "family": "ss",
+          "sid": "813",
+          "F": 0.5826913848051813,
+          "CRel": 0.012349372071534708,
+          "IoU": 0.798287803933951
+        },
+        {
+          "arm": "ss_step030000__shape_pretrained",
+          "family": "ss",
+          "sid": "814",
+          "F": 0.2545834084691558,
+          "CRel": 0.021599336326390065,
+          "IoU": 0.6911624647749482
+        },
+        {
+          "arm": "ss_step030000__shape_pretrained",
+          "family": "ss",
+          "sid": "815",
+          "F": 0.30264403788730126,
+          "CRel": 0.016914960077715233,
+          "IoU": 0.7548503333067952
+        }
+      ]
+    },
+    "ss_pretrained__shape_step002500": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.3935247667882243,
+      "CRel": 0.016849177778499792,
+      "IoU": 0.7274819719524037,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step002500",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.484472930925157,
+          "CRel": 0.014564732353407713,
+          "IoU": 0.7703307949801781
+        },
+        {
+          "arm": "ss_pretrained__shape_step002500",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.35485540289335554,
+          "CRel": 0.01985637489113833,
+          "IoU": 0.699143982035184
+        },
+        {
+          "arm": "ss_pretrained__shape_step002500",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.35595099608189396,
+          "CRel": 0.019214719254370596,
+          "IoU": 0.7800479090264654
+        },
+        {
+          "arm": "ss_pretrained__shape_step002500",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.27458288323462265,
+          "CRel": 0.01812749014109505,
+          "IoU": 0.6507646400259469
+        },
+        {
+          "arm": "ss_pretrained__shape_step002500",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.4977616208060924,
+          "CRel": 0.012482572252487278,
+          "IoU": 0.7371225336942441
+        }
+      ]
+    },
+    "ss_pretrained__shape_step005000": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.3976559465353483,
+      "CRel": 0.016817547246892182,
+      "IoU": 0.7235604824121749,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step005000",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.5016342463584548,
+          "CRel": 0.014213817529423557,
+          "IoU": 0.7686412706966149
+        },
+        {
+          "arm": "ss_pretrained__shape_step005000",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.35821896080865395,
+          "CRel": 0.019639056508358895,
+          "IoU": 0.7036450428744562
+        },
+        {
+          "arm": "ss_pretrained__shape_step005000",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.3584302381539642,
+          "CRel": 0.01901933143294066,
+          "IoU": 0.7669910361907607
+        },
+        {
+          "arm": "ss_pretrained__shape_step005000",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.27653860218224713,
+          "CRel": 0.018174605647751665,
+          "IoU": 0.6500251835025419
+        },
+        {
+          "arm": "ss_pretrained__shape_step005000",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.4934576851734214,
+          "CRel": 0.013040925115986136,
+          "IoU": 0.7284998787965007
+        }
+      ]
+    },
+    "ss_pretrained__shape_step007500": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.3962784789141075,
+      "CRel": 0.016870099956473737,
+      "IoU": 0.7275538501915839,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step007500",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.5004278811441266,
+          "CRel": 0.01425138119279085,
+          "IoU": 0.7666978930561127
+        },
+        {
+          "arm": "ss_pretrained__shape_step007500",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.34718495504758895,
+          "CRel": 0.020060130495221398,
+          "IoU": 0.7073528640539326
+        },
+        {
+          "arm": "ss_pretrained__shape_step007500",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.3582450564234919,
+          "CRel": 0.019082220511916374,
+          "IoU": 0.7801134585363703
+        },
+        {
+          "arm": "ss_pretrained__shape_step007500",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.29152931174595237,
+          "CRel": 0.01805184862295626,
+          "IoU": 0.6510955800962587
+        },
+        {
+          "arm": "ss_pretrained__shape_step007500",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.48400519020937777,
+          "CRel": 0.012904918959483794,
+          "IoU": 0.7325094552152454
+        }
+      ]
+    },
+    "ss_pretrained__shape_step010000": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.3608661317990066,
+      "CRel": 0.016973398106670926,
+      "IoU": 0.7202108578515425,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step010000",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.5045818425249563,
+          "CRel": 0.014287228432192106,
+          "IoU": 0.7684447466937878
+        },
+        {
+          "arm": "ss_pretrained__shape_step010000",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.3473838915162124,
+          "CRel": 0.019635052552724845,
+          "IoU": 0.710601923230436
+        },
+        {
+          "arm": "ss_pretrained__shape_step010000",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.17140335472250368,
+          "CRel": 0.01937740570119992,
+          "IoU": 0.7455328710871996
+        },
+        {
+          "arm": "ss_pretrained__shape_step010000",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.2915952740712899,
+          "CRel": 0.01850874812930075,
+          "IoU": 0.647837115912325
+        },
+        {
+          "arm": "ss_pretrained__shape_step010000",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.48936629616007066,
+          "CRel": 0.013058555717936998,
+          "IoU": 0.7286376323339637
+        }
+      ]
+    },
+    "ss_pretrained__shape_step012500": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.3822531581260371,
+      "CRel": 0.017034217324855404,
+      "IoU": 0.7196103235566745,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step012500",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.43480147479239456,
+          "CRel": 0.014328134019848945,
+          "IoU": 0.7674074901575968
+        },
+        {
+          "arm": "ss_pretrained__shape_step012500",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.35226133306020024,
+          "CRel": 0.019700419841610226,
+          "IoU": 0.6994936876608328
+        },
+        {
+          "arm": "ss_pretrained__shape_step012500",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.3375118272579522,
+          "CRel": 0.019918164363279443,
+          "IoU": 0.7490840979378284
+        },
+        {
+          "arm": "ss_pretrained__shape_step012500",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.2976996920825584,
+          "CRel": 0.018094724154037716,
+          "IoU": 0.6543863392677577
+        },
+        {
+          "arm": "ss_pretrained__shape_step012500",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.48899146343708016,
+          "CRel": 0.013129644245500682,
+          "IoU": 0.7276800027593576
+        }
+      ]
+    },
+    "ss_pretrained__shape_step015000": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.37529163496675394,
+      "CRel": 0.01692356975344283,
+      "IoU": 0.7208632909055528,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step015000",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.3932237245115497,
+          "CRel": 0.014498212151270758,
+          "IoU": 0.7640438341444155
+        },
+        {
+          "arm": "ss_pretrained__shape_step015000",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.35509358090999765,
+          "CRel": 0.019596761287708275,
+          "IoU": 0.7013663426330042
+        },
+        {
+          "arm": "ss_pretrained__shape_step015000",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.34286502103305194,
+          "CRel": 0.019497023538916934,
+          "IoU": 0.7532310474434946
+        },
+        {
+          "arm": "ss_pretrained__shape_step015000",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.29197702828145305,
+          "CRel": 0.018276481406083928,
+          "IoU": 0.6523898213080497
+        },
+        {
+          "arm": "ss_pretrained__shape_step015000",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.4932988200977174,
+          "CRel": 0.012749370383234256,
+          "IoU": 0.7332854089988001
+        }
+      ]
+    },
+    "ss_pretrained__shape_step017500": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.39427996195362464,
+      "CRel": 0.016974704701779968,
+      "IoU": 0.7270298326368445,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step017500",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.497715179311444,
+          "CRel": 0.014467326198438707,
+          "IoU": 0.765370911775357
+        },
+        {
+          "arm": "ss_pretrained__shape_step017500",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.3570517056805185,
+          "CRel": 0.019529642256295447,
+          "IoU": 0.7015115050171499
+        },
+        {
+          "arm": "ss_pretrained__shape_step017500",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.32245116621535275,
+          "CRel": 0.020352965991953208,
+          "IoU": 0.7765017855875733
+        },
+        {
+          "arm": "ss_pretrained__shape_step017500",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.2978697254260891,
+          "CRel": 0.01785270496509778,
+          "IoU": 0.6575064207442992
+        },
+        {
+          "arm": "ss_pretrained__shape_step017500",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.4963120331347188,
+          "CRel": 0.012670884097114695,
+          "IoU": 0.7342585400598436
+        }
+      ]
+    },
+    "ss_pretrained__shape_step020000": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.37469871006167604,
+      "CRel": 0.016962542164840184,
+      "IoU": 0.7225848513711218,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step020000",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.4017235591932757,
+          "CRel": 0.014325927417941305,
+          "IoU": 0.7660044598661129
+        },
+        {
+          "arm": "ss_pretrained__shape_step020000",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.35099758203979586,
+          "CRel": 0.019850814425090877,
+          "IoU": 0.7102096201145832
+        },
+        {
+          "arm": "ss_pretrained__shape_step020000",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.33837982011163487,
+          "CRel": 0.019743362249421595,
+          "IoU": 0.7517291241578518
+        },
+        {
+          "arm": "ss_pretrained__shape_step020000",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.2926854180953264,
+          "CRel": 0.017989321249824247,
+          "IoU": 0.6542369787170613
+        },
+        {
+          "arm": "ss_pretrained__shape_step020000",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.4897071708683473,
+          "CRel": 0.01290328548192289,
+          "IoU": 0.7307440740000003
+        }
+      ]
+    },
+    "ss_pretrained__shape_step022500": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.38014880004577845,
+      "CRel": 0.016887701389653842,
+      "IoU": 0.7243149957184043,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step022500",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.43679754015272676,
+          "CRel": 0.014155628852731476,
+          "IoU": 0.7686530010752332
+        },
+        {
+          "arm": "ss_pretrained__shape_step022500",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.3564028587409743,
+          "CRel": 0.019423167382645722,
+          "IoU": 0.7028260961798342
+        },
+        {
+          "arm": "ss_pretrained__shape_step022500",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.32635756959894174,
+          "CRel": 0.02020793236362138,
+          "IoU": 0.7617027203774823
+        },
+        {
+          "arm": "ss_pretrained__shape_step022500",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.2862742394658941,
+          "CRel": 0.018037944592104716,
+          "IoU": 0.6526819375606306
+        },
+        {
+          "arm": "ss_pretrained__shape_step022500",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.49491179227035514,
+          "CRel": 0.012613833757165911,
+          "IoU": 0.7357112233988411
+        }
+      ]
+    },
+    "ss_pretrained__shape_step025000": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.3949763177700102,
+      "CRel": 0.016911574151598708,
+      "IoU": 0.7228039597567724,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step025000",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.5106013735740522,
+          "CRel": 0.014200803702807558,
+          "IoU": 0.7686816012968846
+        },
+        {
+          "arm": "ss_pretrained__shape_step025000",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.35396794629486183,
+          "CRel": 0.01950670960785143,
+          "IoU": 0.7135800724476941
+        },
+        {
+          "arm": "ss_pretrained__shape_step025000",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.3319410702795242,
+          "CRel": 0.020077912078251305,
+          "IoU": 0.7473193790417345
+        },
+        {
+          "arm": "ss_pretrained__shape_step025000",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.2940991424534677,
+          "CRel": 0.017693393965185513,
+          "IoU": 0.6562623810979611
+        },
+        {
+          "arm": "ss_pretrained__shape_step025000",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.48427205624814496,
+          "CRel": 0.013079051403897734,
+          "IoU": 0.7281763648995878
+        }
+      ]
+    },
+    "ss_pretrained__shape_step027500": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.37198177428611323,
+      "CRel": 0.016912158558476352,
+      "IoU": 0.720745429813687,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step027500",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.41798246217233787,
+          "CRel": 0.014157418768258547,
+          "IoU": 0.7669324423421736
+        },
+        {
+          "arm": "ss_pretrained__shape_step027500",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.3318058070956428,
+          "CRel": 0.018841828407215995,
+          "IoU": 0.711138784194413
+        },
+        {
+          "arm": "ss_pretrained__shape_step027500",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.3288614624564745,
+          "CRel": 0.02029747806950226,
+          "IoU": 0.7471748461388437
+        },
+        {
+          "arm": "ss_pretrained__shape_step027500",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.2896338689479883,
+          "CRel": 0.01815935916323933,
+          "IoU": 0.6529971195393494
+        },
+        {
+          "arm": "ss_pretrained__shape_step027500",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.49162527075812273,
+          "CRel": 0.013104708384165628,
+          "IoU": 0.7254839568536555
+        }
+      ]
+    },
+    "ss_pretrained__shape_step030000": {
+      "family": "shape",
+      "n": 5,
+      "F": 0.3718383625429718,
+      "CRel": 0.016752694092095385,
+      "IoU": 0.7219747683213437,
+      "samples": [
+        {
+          "arm": "ss_pretrained__shape_step030000",
+          "family": "shape",
+          "sid": "811",
+          "F": 0.40209823196814,
+          "CRel": 0.014334419118610948,
+          "IoU": 0.7648221870801927
+        },
+        {
+          "arm": "ss_pretrained__shape_step030000",
+          "family": "shape",
+          "sid": "812",
+          "F": 0.3350401999022217,
+          "CRel": 0.01873000796172846,
+          "IoU": 0.72289973326232
+        },
+        {
+          "arm": "ss_pretrained__shape_step030000",
+          "family": "shape",
+          "sid": "813",
+          "F": 0.32957876691550425,
+          "CRel": 0.01994668776645884,
+          "IoU": 0.7511488628571193
+        },
+        {
+          "arm": "ss_pretrained__shape_step030000",
+          "family": "shape",
+          "sid": "814",
+          "F": 0.29825995497961916,
+          "CRel": 0.017768743886287696,
+          "IoU": 0.6430956035288413
+        },
+        {
+          "arm": "ss_pretrained__shape_step030000",
+          "family": "shape",
+          "sid": "815",
+          "F": 0.4942146589493736,
+          "CRel": 0.012983611727390982,
+          "IoU": 0.7279074548782448
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "finished_at": "2026-12-24T20:24:54Z"
+}

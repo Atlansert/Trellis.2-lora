@@ -1,0 +1,63 @@
+{
+  "purpose": "811-815 input originals (real-side photos) for sweeping SS-LoRA and Shape-LoRA checkpoints",
+  "inputs": {
+    "811": {
+      "path": "/data/lzx/TRELLIS.2/diagnostics/sweep_811_815_real_20261225/inputs/811.png",
+      "sha256": "aefc4d976719c86c23d3114b13068221567aef4e2afba23a8e03aa6197ea9137",
+      "size": [
+        1928,
+        390
+      ],
+      "mode": "RGB",
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_real_side/811.png",
+      "src_sha256": "aefc4d976719c86c23d3114b13068221567aef4e2afba23a8e03aa6197ea9137"
+    },
+    "812": {
+      "path": "/data/lzx/TRELLIS.2/diagnostics/sweep_811_815_real_20261225/inputs/812.png",
+      "sha256": "63eefd4330aaa391c354e50fed9679becd52ff72f2ebfb9f198d0e1c40a0c516",
+      "size": [
+        1928,
+        390
+      ],
+      "mode": "RGB",
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_real_side/812.png",
+      "src_sha256": "63eefd4330aaa391c354e50fed9679becd52ff72f2ebfb9f198d0e1c40a0c516"
+    },
+    "813": {
+      "path": "/data/lzx/TRELLIS.2/diagnostics/sweep_811_815_real_20261225/inputs/813.png",
+      "sha256": "c1f583cac5a810edef6a783ee223bcd70f708a622a76b81be4f666b23ae6507c",
+      "size": [
+        1928,
+        390
+      ],
+      "mode": "RGB",
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_real_side/813.png",
+      "src_sha256": "c1f583cac5a810edef6a783ee223bcd70f708a622a76b81be4f666b23ae6507c"
+    },
+    "814": {
+      "path": "/data/lzx/TRELLIS.2/diagnostics/sweep_811_815_real_20261225/inputs/814.png",
+      "sha256": "b9fbc4a179282ecdf174fc1785b68e0dac7608460b2a9b69a27368186649dac4",
+      "size": [
+        1928,
+        390
+      ],
+      "mode": "RGB",
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_real_side/814.png",
+      "src_sha256": "b9fbc4a179282ecdf174fc1785b68e0dac7608460b2a9b69a27368186649dac4"
+    },
+    "815": {
+      "path": "/data/lzx/TRELLIS.2/diagnostics/sweep_811_815_real_20261225/inputs/815.png",
+      "sha256": "84e50bbb1663a83d2199c4ed6e5cc96a4c3d39bf838baf77c7c220ecacf72da8",
+      "size": [
+        1928,
+        390
+      ],
+      "mode": "RGB",
+      "src": "/data/lzx/TRELLIS.2/results_infer/meshy_train_810_ss_lora8_eval/inputs_real_side/815.png",
+      "src_sha256": "84e50bbb1663a83d2199c4ed6e5cc96a4c3d39bf838baf77c7c220ecacf72da8"
+    }
+  },
+  "fixed": "seed=42, 1536_cascade, shared foreground_square_v1 (alpha threshold 0.8, max_input_size 1024, crop_scale 1.0), RGB input -> BiRefNet alpha at inference, texture adapter tex_r8_s5000 fixed",
+  "arms": "baseline ss_pretrained__shape_pretrained; SS sweep step 2500..30000 x shape pretrained; Shape sweep step 2500..30000 x SS pretrained",
+  "created_at": "2026-12-24T18:13:50Z"
+}

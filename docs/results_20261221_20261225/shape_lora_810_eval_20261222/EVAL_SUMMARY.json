@@ -1,0 +1,1397 @@
+{
+  "protocol": "fixed-frame Demo protocol; unchanged",
+  "groups": [
+    {
+      "group": "real_side_811_815",
+      "arm": "shape_pretrained",
+      "n": 5,
+      "F": 0.27642209934007045,
+      "CRel": 0.02032183429761494,
+      "IoU": 0.7215877479511714,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.17336467095608984,
+          "CRel": 0.01928095519167162,
+          "IoU": 0.7377091329533606,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/shape_pretrained/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.20475152498189716,
+          "CRel": 0.022346224331788626,
+          "IoU": 0.6998138796927739,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/shape_pretrained/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.47209562856481385,
+          "CRel": 0.01916200748202527,
+          "IoU": 0.767369484945614,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/shape_pretrained/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.2684359917549633,
+          "CRel": 0.02239910786385164,
+          "IoU": 0.6521752237072412,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/shape_pretrained/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.26346268044258814,
+          "CRel": 0.01842087661873755,
+          "IoU": 0.7508710184568672,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/shape_pretrained/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step002500",
+      "n": 5,
+      "F": 0.2803394815317768,
+      "CRel": 0.020036786551795843,
+      "IoU": 0.7258473048519274,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.17254279306829765,
+          "CRel": 0.01902988470545101,
+          "IoU": 0.7433327609419228,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step002500/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.20355788440990774,
+          "CRel": 0.021746900358275464,
+          "IoU": 0.706293741182309,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step002500/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.48716852606045785,
+          "CRel": 0.018288219327216575,
+          "IoU": 0.7812492151940958,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step002500/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.2768495736597721,
+          "CRel": 0.022393813292857428,
+          "IoU": 0.6505033682107221,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step002500/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.26157863046044866,
+          "CRel": 0.01872511507517874,
+          "IoU": 0.7478574387305871,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step002500/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step005000",
+      "n": 5,
+      "F": 0.27995480422462793,
+      "CRel": 0.01990401260321521,
+      "IoU": 0.7277898444769327,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.17287654220411858,
+          "CRel": 0.018896346759620795,
+          "IoU": 0.7430534775409386,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step005000/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.20820386335521934,
+          "CRel": 0.021513054786701798,
+          "IoU": 0.7087560543495406,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step005000/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.49027687346823035,
+          "CRel": 0.01823767316524158,
+          "IoU": 0.782643816083637,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step005000/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.2682743130781789,
+          "CRel": 0.02239260125558284,
+          "IoU": 0.6506305946490049,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step005000/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.26014242901739265,
+          "CRel": 0.018480387048929035,
+          "IoU": 0.7538652797615429,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step005000/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step007500",
+      "n": 5,
+      "F": 0.283503325216653,
+      "CRel": 0.02010923963578474,
+      "IoU": 0.723812785491047,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.17071234193511473,
+          "CRel": 0.01952658735325714,
+          "IoU": 0.7326324756130709,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step007500/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.2175598306550735,
+          "CRel": 0.021837648353914232,
+          "IoU": 0.7042665564366178,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step007500/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.48779927406049495,
+          "CRel": 0.018363652275278627,
+          "IoU": 0.7805650128490146,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step007500/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.2827482294195159,
+          "CRel": 0.022081305376026227,
+          "IoU": 0.6522564804156018,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step007500/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.25869695001306603,
+          "CRel": 0.018737004820447455,
+          "IoU": 0.7493434021409299,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step007500/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step010000",
+      "n": 5,
+      "F": 0.2882969279179059,
+      "CRel": 0.0200217820837987,
+      "IoU": 0.7262477810268277,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.17059370013755157,
+          "CRel": 0.019549010843464866,
+          "IoU": 0.7336822390525445,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step010000/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.23328881324592365,
+          "CRel": 0.021647917264304876,
+          "IoU": 0.7077127590882802,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step010000/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.479719499295366,
+          "CRel": 0.01842337126798097,
+          "IoU": 0.7804433621313606,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step010000/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.2993223601341135,
+          "CRel": 0.021838202258980515,
+          "IoU": 0.6568676461986587,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step010000/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.2585602667765747,
+          "CRel": 0.018650408784262256,
+          "IoU": 0.752532898663295,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step010000/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step012500",
+      "n": 5,
+      "F": 0.28213302670376494,
+      "CRel": 0.0200413866227034,
+      "IoU": 0.7245820932435907,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.17259648703956343,
+          "CRel": 0.019580192432714773,
+          "IoU": 0.7336814231936595,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step012500/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.22678210190804696,
+          "CRel": 0.02103804806078965,
+          "IoU": 0.711151176613579,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step012500/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.4825474572152316,
+          "CRel": 0.01843570952301733,
+          "IoU": 0.7791699835496725,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step012500/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.2735498776087726,
+          "CRel": 0.022223264034909658,
+          "IoU": 0.6505360975633484,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step012500/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.2551892097472102,
+          "CRel": 0.0189297190620856,
+          "IoU": 0.7483717852976947,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step012500/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step015000",
+      "n": 5,
+      "F": 0.2812877598077229,
+      "CRel": 0.02010515604962592,
+      "IoU": 0.726218486767777,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.1714155154698025,
+          "CRel": 0.01956305910603651,
+          "IoU": 0.73198657837341,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step015000/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.23493630852616218,
+          "CRel": 0.02173137381652306,
+          "IoU": 0.7089932273850188,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step015000/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.48000101827514124,
+          "CRel": 0.018367637704785538,
+          "IoU": 0.7792920177697895,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step015000/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.26666663793413065,
+          "CRel": 0.022541965048167613,
+          "IoU": 0.6500149667878871,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step015000/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.2534193188333779,
+          "CRel": 0.018321744572616882,
+          "IoU": 0.7608056435227794,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step015000/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step017500",
+      "n": 5,
+      "F": 0.27356197783726943,
+      "CRel": 0.020341455503972636,
+      "IoU": 0.7225100672644823,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.1701494532729046,
+          "CRel": 0.019585186549304186,
+          "IoU": 0.7301629988449299,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step017500/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.22816196524761076,
+          "CRel": 0.021814363608362395,
+          "IoU": 0.7035333264696799,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step017500/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.45041248416079827,
+          "CRel": 0.01939187403777306,
+          "IoU": 0.773423300162655,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step017500/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.2579319501091824,
+          "CRel": 0.022645060043679558,
+          "IoU": 0.6487219367467394,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step017500/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.26115403639585105,
+          "CRel": 0.018270793280743977,
+          "IoU": 0.7567087740984073,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step017500/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step020000",
+      "n": 5,
+      "F": 0.27194472517768997,
+      "CRel": 0.02025936126248822,
+      "IoU": 0.7246078968819277,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.16864358188233933,
+          "CRel": 0.020017761629025754,
+          "IoU": 0.7249290993975723,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step020000/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.23916228860675462,
+          "CRel": 0.02153171207818527,
+          "IoU": 0.7078891184961901,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step020000/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.44242736790079085,
+          "CRel": 0.019093149753071664,
+          "IoU": 0.7801813023641082,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step020000/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.25632139737991266,
+          "CRel": 0.02231443279286068,
+          "IoU": 0.6509783265582448,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step020000/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.25316899011865246,
+          "CRel": 0.01833975005929773,
+          "IoU": 0.7590616375935234,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step020000/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step022500",
+      "n": 5,
+      "F": 0.27359609625074965,
+      "CRel": 0.020417717643642648,
+      "IoU": 0.7221108406058151,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.16527898695498883,
+          "CRel": 0.020129702812574906,
+          "IoU": 0.7237075536944969,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step022500/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.24607835508297085,
+          "CRel": 0.021903169058898178,
+          "IoU": 0.6989387610763876,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step022500/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.4373843109636967,
+          "CRel": 0.01936345212485374,
+          "IoU": 0.7769421701831537,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step022500/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.265252356232627,
+          "CRel": 0.02237561704887459,
+          "IoU": 0.6515616256347748,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step022500/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.2539864720194647,
+          "CRel": 0.018316647173011825,
+          "IoU": 0.7594040924402626,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step022500/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step025000",
+      "n": 5,
+      "F": 0.2672304386345809,
+      "CRel": 0.020566612836366023,
+      "IoU": 0.7213777175782028,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.1651069458040927,
+          "CRel": 0.020558116533107688,
+          "IoU": 0.7177849999634986,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step025000/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.22850051620179584,
+          "CRel": 0.02186363624261234,
+          "IoU": 0.7016071186910301,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step025000/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.41992250118292795,
+          "CRel": 0.01965876890756515,
+          "IoU": 0.7752253445182236,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step025000/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.26020560946919574,
+          "CRel": 0.022532705267654572,
+          "IoU": 0.655642939458498,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step025000/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.26241662051489223,
+          "CRel": 0.018219837230890348,
+          "IoU": 0.7566281852597639,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step025000/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step027500",
+      "n": 5,
+      "F": 0.2709503213377812,
+      "CRel": 0.020243773091048457,
+      "IoU": 0.7267491864586031,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.1735437070371829,
+          "CRel": 0.01932867868242061,
+          "IoU": 0.7372693690256787,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step027500/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.23581625278747845,
+          "CRel": 0.021446413587790026,
+          "IoU": 0.7093918648834553,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step027500/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.41579462800822925,
+          "CRel": 0.01993096297550695,
+          "IoU": 0.7725665664974609,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step027500/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.27421158153932745,
+          "CRel": 0.02218109651931052,
+          "IoU": 0.6565338243601492,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step027500/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.25538543731668795,
+          "CRel": 0.018331713690214184,
+          "IoU": 0.7579843075262716,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step027500/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "real_side_811_815",
+      "arm": "step030000",
+      "n": 5,
+      "F": 0.29483811405461674,
+      "CRel": 0.020102942646847387,
+      "IoU": 0.7384823674767041,
+      "ref_types": [
+        "meshy_reference"
+      ],
+      "samples": [
+        {
+          "sid": "811",
+          "F": 0.17784278012626956,
+          "CRel": 0.018941260268845315,
+          "IoU": 0.7437629366279731,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step030000/real_811.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/811/811.glb"
+        },
+        {
+          "sid": "812",
+          "F": 0.35573308174000173,
+          "CRel": 0.02177687912608099,
+          "IoU": 0.7585795302907448,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step030000/real_812.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/812/812.glb"
+        },
+        {
+          "sid": "813",
+          "F": 0.4177621395614327,
+          "CRel": 0.01981471166782746,
+          "IoU": 0.7723397041600842,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step030000/real_813.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/813/813.glb"
+        },
+        {
+          "sid": "814",
+          "F": 0.26371179024034963,
+          "CRel": 0.02227569453764611,
+          "IoU": 0.6497931044721159,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step030000/real_814.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/814/814.glb"
+        },
+        {
+          "sid": "815",
+          "F": 0.2591407786050302,
+          "CRel": 0.017706167633837065,
+          "IoU": 0.7679365618326024,
+          "ref_type": "meshy_reference",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step030000/real_815.glb",
+          "reference": "/data/lzx/TRELLIS.2/meshy_val_811_820/815/815.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "shape_pretrained",
+      "n": 4,
+      "F": 0.23385270333195754,
+      "CRel": 0.06134120257755819,
+      "IoU": 0.3918549978353329,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04957814000676361,
+          "CRel": 0.14548410612271118,
+          "IoU": 0.2915878854075547,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/shape_pretrained/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.43983590432124264,
+          "CRel": 0.01668557069795738,
+          "IoU": 0.44746591717988027,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/shape_pretrained/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17440353377030493,
+          "CRel": 0.05054050215887815,
+          "IoU": 0.37114707382704465,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/shape_pretrained/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.27159323522951895,
+          "CRel": 0.032654631330686086,
+          "IoU": 0.45721911492685213,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/shape_pretrained/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step002500",
+      "n": 4,
+      "F": 0.2331182028077856,
+      "CRel": 0.06126666986766338,
+      "IoU": 0.3922222655355414,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.049822612150306235,
+          "CRel": 0.14508398594160316,
+          "IoU": 0.2912163568157653,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step002500/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.43816252640315384,
+          "CRel": 0.01669894982182636,
+          "IoU": 0.4478221550691123,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step002500/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.1747285928620141,
+          "CRel": 0.05059739049142721,
+          "IoU": 0.372323424013649,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step002500/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.2697590798156682,
+          "CRel": 0.032686353215796826,
+          "IoU": 0.45752712624363895,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step002500/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step005000",
+      "n": 4,
+      "F": 0.23213421539388523,
+      "CRel": 0.06136319740113195,
+      "IoU": 0.39182422028723846,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04972647901567504,
+          "CRel": 0.14523714774217128,
+          "IoU": 0.2912399529954636,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step005000/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.43930380552394743,
+          "CRel": 0.016704328757970656,
+          "IoU": 0.44727040881430496,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step005000/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.1749298262745543,
+          "CRel": 0.05073411494680717,
+          "IoU": 0.3729245897556013,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step005000/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.26457675076136405,
+          "CRel": 0.03277719815757871,
+          "IoU": 0.45586192958358396,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step005000/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step007500",
+      "n": 4,
+      "F": 0.23114866900232345,
+      "CRel": 0.06127159682119995,
+      "IoU": 0.39147155732014866,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04957795973154362,
+          "CRel": 0.14502496062547443,
+          "IoU": 0.2914027722612809,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step007500/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.4384304479220645,
+          "CRel": 0.016725371819035984,
+          "IoU": 0.447101942177966,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step007500/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17415503960791018,
+          "CRel": 0.05066082210269727,
+          "IoU": 0.3716944072984323,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step007500/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.2624312287477754,
+          "CRel": 0.03267523273759211,
+          "IoU": 0.45568710754291536,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step007500/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step010000",
+      "n": 4,
+      "F": 0.23266898579796946,
+      "CRel": 0.06136994978279804,
+      "IoU": 0.3923880399981373,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04977064791562029,
+          "CRel": 0.14531678092329361,
+          "IoU": 0.2906184713802305,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step010000/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.43899086681986627,
+          "CRel": 0.01667172026711474,
+          "IoU": 0.44926625836382444,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step010000/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17229299683088448,
+          "CRel": 0.05081598933829132,
+          "IoU": 0.3721648895023122,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step010000/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.26962143162550684,
+          "CRel": 0.03267530860249247,
+          "IoU": 0.4575025407461822,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step010000/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step012500",
+      "n": 4,
+      "F": 0.23296249000150268,
+      "CRel": 0.061276744221344895,
+      "IoU": 0.393138957408267,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04954758854431453,
+          "CRel": 0.14517422879558853,
+          "IoU": 0.29124050448918776,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step012500/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.439360656347517,
+          "CRel": 0.016628082050371706,
+          "IoU": 0.4512208146784435,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step012500/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17326955027212834,
+          "CRel": 0.050533296474349,
+          "IoU": 0.37300316974583597,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step012500/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.2696721648420509,
+          "CRel": 0.03277136956507034,
+          "IoU": 0.4570913407196007,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step012500/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step015000",
+      "n": 4,
+      "F": 0.23158591891259392,
+      "CRel": 0.06131239266999422,
+      "IoU": 0.3923840561161607,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04925673806712768,
+          "CRel": 0.14523391395569774,
+          "IoU": 0.2913644171493995,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step015000/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.43809246654078393,
+          "CRel": 0.016683961004955106,
+          "IoU": 0.44970463818320905,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step015000/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17374667351715475,
+          "CRel": 0.05053209195792147,
+          "IoU": 0.37197353187017423,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step015000/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.26524779752530936,
+          "CRel": 0.032799603761402556,
+          "IoU": 0.45649363726185993,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step015000/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step017500",
+      "n": 4,
+      "F": 0.23081147009319652,
+      "CRel": 0.06136341221226624,
+      "IoU": 0.3918689614291341,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04954255533199196,
+          "CRel": 0.14521348243877544,
+          "IoU": 0.29143553259940663,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step017500/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.43751769491243747,
+          "CRel": 0.016727117675002765,
+          "IoU": 0.44822935985941115,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step017500/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17434982946793998,
+          "CRel": 0.05067630787831115,
+          "IoU": 0.37173304926506995,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step017500/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.26183580066041673,
+          "CRel": 0.03283674085697559,
+          "IoU": 0.4560779039926485,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step017500/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step020000",
+      "n": 4,
+      "F": 0.2306172793216804,
+      "CRel": 0.061345355192646736,
+      "IoU": 0.3925257975364521,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04876930662557781,
+          "CRel": 0.14526664221669316,
+          "IoU": 0.2921060962214408,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step020000/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.43901362837348773,
+          "CRel": 0.016681392469127535,
+          "IoU": 0.4496259782069982,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step020000/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17474134969325153,
+          "CRel": 0.050576423895640696,
+          "IoU": 0.3729764829984508,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step020000/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.25994483259440454,
+          "CRel": 0.032856962189125545,
+          "IoU": 0.45539463271891867,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step020000/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step022500",
+      "n": 4,
+      "F": 0.23012666458479503,
+      "CRel": 0.061440615789705125,
+      "IoU": 0.39256230983913165,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04915988413699097,
+          "CRel": 0.14559605220037933,
+          "IoU": 0.2915314569533008,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step022500/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.4375903427918096,
+          "CRel": 0.01666509148801749,
+          "IoU": 0.45110146328257844,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step022500/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17301261600229426,
+          "CRel": 0.0506414067089495,
+          "IoU": 0.3718990504393859,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step022500/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.2607438154080854,
+          "CRel": 0.032859912761474194,
+          "IoU": 0.45571726868126133,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step022500/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step025000",
+      "n": 4,
+      "F": 0.23017519612150222,
+      "CRel": 0.061309622298423155,
+      "IoU": 0.39159701889594145,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04961096217650962,
+          "CRel": 0.14515960981985926,
+          "IoU": 0.29130171143404837,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step025000/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.437266415282392,
+          "CRel": 0.016731188812330332,
+          "IoU": 0.44925092701128716,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step025000/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17456724294813467,
+          "CRel": 0.050482883317031046,
+          "IoU": 0.3705759776161372,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step025000/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.25925616407897256,
+          "CRel": 0.032864807244472,
+          "IoU": 0.45525945952229296,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step025000/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step027500",
+      "n": 4,
+      "F": 0.2298733929158882,
+      "CRel": 0.061295808144737556,
+      "IoU": 0.3919311565527531,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04825613248231844,
+          "CRel": 0.14522718098276405,
+          "IoU": 0.29198193024180225,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step027500/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.4376275945010057,
+          "CRel": 0.016699711486320233,
+          "IoU": 0.449989992353054,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step027500/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17429190912714226,
+          "CRel": 0.05029307984932573,
+          "IoU": 0.3713748080973747,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step027500/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.25931793555308635,
+          "CRel": 0.03296326026054019,
+          "IoU": 0.4543778955187816,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step027500/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    },
+    {
+      "group": "data_test_001_004",
+      "arm": "step030000",
+      "n": 4,
+      "F": 0.23066244557265866,
+      "CRel": 0.06127546797134531,
+      "IoU": 0.3925654328731636,
+      "ref_types": [
+        "independent_unverified"
+      ],
+      "samples": [
+        {
+          "sid": "001",
+          "F": 0.04940225860340796,
+          "CRel": 0.14510156267014263,
+          "IoU": 0.291524945650852,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step030000/test_001.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/001.glb"
+        },
+        {
+          "sid": "002",
+          "F": 0.43735851236925116,
+          "CRel": 0.016668745663452975,
+          "IoU": 0.4509767337915204,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step030000/test_002.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/002.glb"
+        },
+        {
+          "sid": "003",
+          "F": 0.17488673287554624,
+          "CRel": 0.05042264230851685,
+          "IoU": 0.3722747827368793,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step030000/test_003.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/003.glb"
+        },
+        {
+          "sid": "004",
+          "F": 0.2610022784424293,
+          "CRel": 0.032908921243268816,
+          "IoU": 0.45548526931340255,
+          "ref_type": "independent_unverified",
+          "generated": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/generated/step030000/test_004.glb",
+          "reference": "/data/lzx/TRELLIS.2/data_test_gt/004.glb"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

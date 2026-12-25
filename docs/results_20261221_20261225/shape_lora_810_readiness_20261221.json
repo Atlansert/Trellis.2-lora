@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-21",
+  "scope": "Readiness review for Shape Flow LoRA using the accepted 810 Meshy assets; no training or GPU batch executed.",
+  "ready_for_training": false,
+  "datasets": {
+    "base": "training_data/meshy_train_prepared_810",
+    "ss_leftcanon": "training_data/meshy_train_prepared_810_leftcanon",
+    "objects": 810,
+    "unique_ids": 810,
+    "unique_sources": 810,
+    "glb_files_present": 810,
+    "render_frames_present": 6480,
+    "views_per_object": 8,
+    "real_view_count": 0,
+    "render_example_resolution": [
+      512,
+      512
+    ],
+    "metadata_columns": [
+      "sha256",
+      "source",
+      "aesthetic_score",
+      "cond_rendered",
+      "num_views"
+    ],
+    "missing_metadata_columns": [
+      "shape_latent_encoded",
+      "shape_latent_tokens"
+    ],
+    "shape_latents_present": false,
+    "dual_grid_1024_present": false,
+    "mesh_dumps_present": false,
+    "render_root_metadata_present": false,
+    "shape_filter_reproduction": "KeyError: 'shape_latent_encoded' (exact SLat.filter_metadata method extracted via AST and called on current metadata; not a full dataset initialization)",
+    "cache_id_overlap": {
+      "custom_dataset_512": 0,
+      "pool1302_train_1024": 0,
+      "pool1302_holdout_1024": 0,
+      "pool1536_train_1536": 0
+    },
+    "cache_overlap_scope": "ID comparison only; matching geometry under different IDs was not ruled out."
+  },
+  "reference_config": "configs/gen/shape_flow_lora_1024_v2_pool1302.json",
+  "model_checks": {
+    "method": "CPU PyTorch meta-device model + mmap checkpoint metadata comparison, no real weights copied to GPU",
+    "checkpoint": "checkpoints/ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.pt",
+    "model_state_keys": 640,
+    "checkpoint_state_keys": 640,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "shape_mismatches": [],
+    "lora_rank": 8,
+    "lora_alpha": 8.0,
+    "lora_layers": 150,
+    "trainable_parameters": 4669440,
+    "trainable_base_parameters": [],
+    "cond_channels": 1024,
+    "dinov3_hidden_size": 1024,
+    "normalization_matches_official_pipeline": true,
+    "normalization_matches_current_infer_adapter": false,
+    "normalization_max_abs_mean_delta": 1.625009,
+    "normalization_max_abs_std_delta": 1.472512,
+    "dependency_modules_discoverable": [
+      "torch",
+      "transformers",
+      "o_voxel",
+      "cumesh",
+      "flex_gemm",
+      "flash_attn",
+      "nvdiffrast"
+    ],
+    "dependency_scope": "Module discovery; CUDA kernels and complete forward/backward were not validated."
+  },
+  "findings": [
+    {
+      "severity": "blocker",
+      "topic": "missing_shape_targets",
+      "detail": "810 roots contain SS latents only; Shape Flow requires sparse coords (N,3) and feats (N,32)."
+    },
+    {
+      "severity": "blocker",
+      "topic": "missing_metadata",
+      "detail": "shape_latent_encoded and shape_latent_tokens are absent; JSON-root SLat dataset also expects metadata.csv under each mapped root."
+    },
+    {
+      "severity": "blocker",
+      "topic": "no_810_launch_configuration",
+      "detail": "Existing valid launcher targets pool1302; four stage2 legacy launchers reference missing configs."
+    },
+    {
+      "severity": "before_formal_training",
+      "topic": "image_preprocessing",
+      "detail": "Shape uses components.ImageConditionedMixin legacy alpha>0 crop, resize then premultiply; it does not inherit SS foreground_square_v1 or balanced view expansion."
+    },
+    {
+      "severity": "before_evaluation",
+      "topic": "inference_adapter",
+      "detail": "Standalone inference hardcodes the old rank16 shape adapter and normalization; a newly trained rank8 adapter cannot be selected via CLI."
+    },
+    {
+      "severity": "measurement_gap",
+      "topic": "resolution_and_memory",
+      "detail": "810 target token counts, invalid target counts, memory use, and a real forward/backward/save/reload are unverified because Shape targets do not exist."
+    }
+  ],
+  "runtime_limitation": "Direct lazy import of the full Shape dataset with CUDA hidden encountered a CUDA requirement in the visualization/import path. Metadata filter was checked separately; do not interpret this CPU-only check as a machine-wide GPU failure."
+}

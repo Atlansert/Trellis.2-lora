@@ -1,0 +1,408 @@
+[
+  {
+    "group": "g3_data_for_train",
+    "arm": "pretrained",
+    "n": 5,
+    "F": 0.31590916216497283,
+    "CRel": 0.017009123813417605,
+    "IoU": 0.7095271505438032,
+    "ref_types": [
+      "cad_converted"
+    ],
+    "samples": [
+      {
+        "sid": "df1",
+        "F": 0.420366773907974,
+        "CRel": 0.015935039345092043,
+        "IoU": 0.74360770935901,
+        "ref_type": "cad_converted",
+        "gen_sha": "f30ce77dfe3f1621",
+        "ref_sha": "d93cd1b98fe7803b"
+      },
+      {
+        "sid": "df2",
+        "F": 0.4172323325160537,
+        "CRel": 0.01302539914483213,
+        "IoU": 0.7580341423669349,
+        "ref_type": "cad_converted",
+        "gen_sha": "c628a113fbd28a58",
+        "ref_sha": "a3d0b78a9f0ddcfb"
+      },
+      {
+        "sid": "df3",
+        "F": 0.174727476656798,
+        "CRel": 0.0182953261775276,
+        "IoU": 0.6886139213453809,
+        "ref_type": "cad_converted",
+        "gen_sha": "85c7c1376390a8b6",
+        "ref_sha": "720dd372aa4c2046"
+      },
+      {
+        "sid": "df4",
+        "F": 0.4023111237979363,
+        "CRel": 0.016114891148243566,
+        "IoU": 0.7451080641579951,
+        "ref_type": "cad_converted",
+        "gen_sha": "727572c75b753ad8",
+        "ref_sha": "49d901c3421e6a39"
+      },
+      {
+        "sid": "df5",
+        "F": 0.16490810394610203,
+        "CRel": 0.021674963251392683,
+        "IoU": 0.6122719154896955,
+        "ref_type": "cad_converted",
+        "gen_sha": "4e1ea3396cba61d0",
+        "ref_sha": "044e6c14dfb399e2"
+      }
+    ]
+  },
+  {
+    "group": "g3_data_for_train",
+    "arm": "step5000",
+    "n": 5,
+    "F": 0.2932147230249882,
+    "CRel": 0.016800218949108183,
+    "IoU": 0.7022636096816258,
+    "ref_types": [
+      "cad_converted"
+    ],
+    "samples": [
+      {
+        "sid": "df1",
+        "F": 0.22069611253426813,
+        "CRel": 0.015495706592412319,
+        "IoU": 0.7178909995323391,
+        "ref_type": "cad_converted",
+        "gen_sha": "b9696b003bef3c77",
+        "ref_sha": "d93cd1b98fe7803b"
+      },
+      {
+        "sid": "df2",
+        "F": 0.5304460511207811,
+        "CRel": 0.011583699673940111,
+        "IoU": 0.8040809414458087,
+        "ref_type": "cad_converted",
+        "gen_sha": "e1128177dcf89a2f",
+        "ref_sha": "a3d0b78a9f0ddcfb"
+      },
+      {
+        "sid": "df3",
+        "F": 0.20909946436243856,
+        "CRel": 0.017273512418760545,
+        "IoU": 0.6914646677469211,
+        "ref_type": "cad_converted",
+        "gen_sha": "917444ac1e618423",
+        "ref_sha": "720dd372aa4c2046"
+      },
+      {
+        "sid": "df4",
+        "F": 0.32599200249037813,
+        "CRel": 0.01835300033877475,
+        "IoU": 0.6919777951091654,
+        "ref_type": "cad_converted",
+        "gen_sha": "240238df57b34067",
+        "ref_sha": "49d901c3421e6a39"
+      },
+      {
+        "sid": "df5",
+        "F": 0.17983998461707504,
+        "CRel": 0.02129517572165319,
+        "IoU": 0.6059036445738951,
+        "ref_type": "cad_converted",
+        "gen_sha": "d793052377cb5496",
+        "ref_sha": "044e6c14dfb399e2"
+      }
+    ]
+  },
+  {
+    "group": "g3_data_for_train",
+    "arm": "step10000",
+    "n": 5,
+    "F": 0.4100150439770623,
+    "CRel": 0.013464842528297705,
+    "IoU": 0.7698725276712958,
+    "ref_types": [
+      "cad_converted"
+    ],
+    "samples": [
+      {
+        "sid": "df1",
+        "F": 0.32015550455870495,
+        "CRel": 0.012968195369767977,
+        "IoU": 0.8074660163998543,
+        "ref_type": "cad_converted",
+        "gen_sha": "e772f4ee22bc1ba1",
+        "ref_sha": "d93cd1b98fe7803b"
+      },
+      {
+        "sid": "df2",
+        "F": 0.6325245905577772,
+        "CRel": 0.009387169485302448,
+        "IoU": 0.8028088583812943,
+        "ref_type": "cad_converted",
+        "gen_sha": "00c8ad5a65388b88",
+        "ref_sha": "a3d0b78a9f0ddcfb"
+      },
+      {
+        "sid": "df3",
+        "F": 0.4833486262955103,
+        "CRel": 0.013254655220795353,
+        "IoU": 0.8067619842954019,
+        "ref_type": "cad_converted",
+        "gen_sha": "b75c5b403d9eaa75",
+        "ref_sha": "720dd372aa4c2046"
+      },
+      {
+        "sid": "df4",
+        "F": 0.4039608655230186,
+        "CRel": 0.016208478125762756,
+        "IoU": 0.7162606057810113,
+        "ref_type": "cad_converted",
+        "gen_sha": "194c2fadad4b4dfc",
+        "ref_sha": "49d901c3421e6a39"
+      },
+      {
+        "sid": "df5",
+        "F": 0.2100856329503003,
+        "CRel": 0.015505714439859979,
+        "IoU": 0.7160651734989171,
+        "ref_type": "cad_converted",
+        "gen_sha": "46d9cf3533173fc0",
+        "ref_sha": "044e6c14dfb399e2"
+      }
+    ]
+  },
+  {
+    "group": "g3_data_for_train",
+    "arm": "step15000",
+    "n": 5,
+    "F": 0.44589645999591987,
+    "CRel": 0.012116418067424998,
+    "IoU": 0.7783962535569405,
+    "ref_types": [
+      "cad_converted"
+    ],
+    "samples": [
+      {
+        "sid": "df1",
+        "F": 0.42274824461687227,
+        "CRel": 0.011120557068460388,
+        "IoU": 0.8131567959504246,
+        "ref_type": "cad_converted",
+        "gen_sha": "68518005b59492aa",
+        "ref_sha": "d93cd1b98fe7803b"
+      },
+      {
+        "sid": "df2",
+        "F": 0.5503988372938013,
+        "CRel": 0.011296191690545982,
+        "IoU": 0.705303015801944,
+        "ref_type": "cad_converted",
+        "gen_sha": "538e8eddf253d4ca",
+        "ref_sha": "a3d0b78a9f0ddcfb"
+      },
+      {
+        "sid": "df3",
+        "F": 0.40921977452415814,
+        "CRel": 0.013412944520194033,
+        "IoU": 0.7929294618682725,
+        "ref_type": "cad_converted",
+        "gen_sha": "441efe0b12d7a620",
+        "ref_sha": "720dd372aa4c2046"
+      },
+      {
+        "sid": "df4",
+        "F": 0.5042706877779483,
+        "CRel": 0.013165406486376282,
+        "IoU": 0.7624212041549088,
+        "ref_type": "cad_converted",
+        "gen_sha": "e6a149cc2c07fc37",
+        "ref_sha": "49d901c3421e6a39"
+      },
+      {
+        "sid": "df5",
+        "F": 0.3428447557668193,
+        "CRel": 0.0115869905715483,
+        "IoU": 0.8181707900091529,
+        "ref_type": "cad_converted",
+        "gen_sha": "53254b1773df2e71",
+        "ref_sha": "044e6c14dfb399e2"
+      }
+    ]
+  },
+  {
+    "group": "g3_data_for_train",
+    "arm": "step20000",
+    "n": 5,
+    "F": 0.4733964649884914,
+    "CRel": 0.0116647606303629,
+    "IoU": 0.7970865237906509,
+    "ref_types": [
+      "cad_converted"
+    ],
+    "samples": [
+      {
+        "sid": "df1",
+        "F": 0.41291908563134977,
+        "CRel": 0.011369450149488567,
+        "IoU": 0.7760468302624477,
+        "ref_type": "cad_converted",
+        "gen_sha": "229de8e8922e4f39",
+        "ref_sha": "d93cd1b98fe7803b"
+      },
+      {
+        "sid": "df2",
+        "F": 0.6504124742489931,
+        "CRel": 0.009736334805801095,
+        "IoU": 0.817225241710663,
+        "ref_type": "cad_converted",
+        "gen_sha": "5a6a25d1a841ba23",
+        "ref_sha": "a3d0b78a9f0ddcfb"
+      },
+      {
+        "sid": "df3",
+        "F": 0.6132121943277652,
+        "CRel": 0.009172049371639119,
+        "IoU": 0.8343881811327591,
+        "ref_type": "cad_converted",
+        "gen_sha": "a466497fe318ffb5",
+        "ref_sha": "720dd372aa4c2046"
+      },
+      {
+        "sid": "df4",
+        "F": 0.40729770374552987,
+        "CRel": 0.01569313420129042,
+        "IoU": 0.7354477789039252,
+        "ref_type": "cad_converted",
+        "gen_sha": "5b42af7ea3f5fcf8",
+        "ref_sha": "49d901c3421e6a39"
+      },
+      {
+        "sid": "df5",
+        "F": 0.28314086698881874,
+        "CRel": 0.012352834623595297,
+        "IoU": 0.8223245869434598,
+        "ref_type": "cad_converted",
+        "gen_sha": "da68e9e839857c88",
+        "ref_sha": "044e6c14dfb399e2"
+      }
+    ]
+  },
+  {
+    "group": "g3_data_for_train",
+    "arm": "step25000",
+    "n": 5,
+    "F": 0.506720576313316,
+    "CRel": 0.012069936941994987,
+    "IoU": 0.8024179046434907,
+    "ref_types": [
+      "cad_converted"
+    ],
+    "samples": [
+      {
+        "sid": "df1",
+        "F": 0.4609235980487805,
+        "CRel": 0.010930148266464742,
+        "IoU": 0.8166135420166049,
+        "ref_type": "cad_converted",
+        "gen_sha": "714b97341d7ee0dc",
+        "ref_sha": "d93cd1b98fe7803b"
+      },
+      {
+        "sid": "df2",
+        "F": 0.6708869703111959,
+        "CRel": 0.008567248764123066,
+        "IoU": 0.8345662801636052,
+        "ref_type": "cad_converted",
+        "gen_sha": "f266d6619647535a",
+        "ref_sha": "a3d0b78a9f0ddcfb"
+      },
+      {
+        "sid": "df3",
+        "F": 0.6136623436586791,
+        "CRel": 0.00902272594249524,
+        "IoU": 0.8402525688777372,
+        "ref_type": "cad_converted",
+        "gen_sha": "876cabf935b80349",
+        "ref_sha": "720dd372aa4c2046"
+      },
+      {
+        "sid": "df4",
+        "F": 0.2740223372012755,
+        "CRel": 0.019994044107558756,
+        "IoU": 0.69200306684118,
+        "ref_type": "cad_converted",
+        "gen_sha": "bbbbf29fdb275cf6",
+        "ref_sha": "49d901c3421e6a39"
+      },
+      {
+        "sid": "df5",
+        "F": 0.514107632346649,
+        "CRel": 0.011835517629333122,
+        "IoU": 0.8286540653183262,
+        "ref_type": "cad_converted",
+        "gen_sha": "a8b7aa8a4b078707",
+        "ref_sha": "044e6c14dfb399e2"
+      }
+    ]
+  },
+  {
+    "group": "g3_data_for_train",
+    "arm": "step30000",
+    "n": 5,
+    "F": 0.5159026624880907,
+    "CRel": 0.011846356815085697,
+    "IoU": 0.8016225405317844,
+    "ref_types": [
+      "cad_converted"
+    ],
+    "samples": [
+      {
+        "sid": "df1",
+        "F": 0.4492264376765812,
+        "CRel": 0.01113507343341299,
+        "IoU": 0.8166125554962709,
+        "ref_type": "cad_converted",
+        "gen_sha": "f778333e67036516",
+        "ref_sha": "d93cd1b98fe7803b"
+      },
+      {
+        "sid": "df2",
+        "F": 0.7116925670928761,
+        "CRel": 0.008637351228870428,
+        "IoU": 0.8439295905798417,
+        "ref_type": "cad_converted",
+        "gen_sha": "2662c0ede21ba1fd",
+        "ref_sha": "a3d0b78a9f0ddcfb"
+      },
+      {
+        "sid": "df3",
+        "F": 0.5959766749794969,
+        "CRel": 0.009389469514467744,
+        "IoU": 0.8421387358158204,
+        "ref_type": "cad_converted",
+        "gen_sha": "009f048d73f4b1dd",
+        "ref_sha": "720dd372aa4c2046"
+      },
+      {
+        "sid": "df4",
+        "F": 0.28386148152957213,
+        "CRel": 0.020221101453476838,
+        "IoU": 0.6568824092628518,
+        "ref_type": "cad_converted",
+        "gen_sha": "b95577d266997ea9",
+        "ref_sha": "49d901c3421e6a39"
+      },
+      {
+        "sid": "df5",
+        "F": 0.5387561511619274,
+        "CRel": 0.009848788445200485,
+        "IoU": 0.8485494115041371,
+        "ref_type": "cad_converted",
+        "gen_sha": "48dff50802601efa",
+        "ref_sha": "044e6c14dfb399e2"
+      }
+    ]
+  }
+]

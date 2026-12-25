@@ -1,0 +1,150 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-22T03:13:23Z",
+  "arms": [
+    {
+      "arm": "shape_pretrained",
+      "weight": null,
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 6617.4,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/shape_pretrained.log"
+    },
+    {
+      "arm": "step002500",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0002500.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 8745.0,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step002500.log"
+    },
+    {
+      "arm": "step005000",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0005000.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 6838.8,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step005000.log"
+    },
+    {
+      "arm": "step007500",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0007500.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 7951.9,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step007500.log"
+    },
+    {
+      "arm": "step010000",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0010000.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 7218.7,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step010000.log"
+    },
+    {
+      "arm": "step012500",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0012500.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 6717.8,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step012500.log"
+    },
+    {
+      "arm": "step015000",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0015000.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 6221.1,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step015000.log"
+    },
+    {
+      "arm": "step017500",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0017500.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 7088.6,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step017500.log"
+    },
+    {
+      "arm": "step020000",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0020000.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 8970.6,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step020000.log"
+    },
+    {
+      "arm": "step022500",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0022500.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 6757.0,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step022500.log"
+    },
+    {
+      "arm": "step025000",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0025000.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 8318.4,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step025000.log"
+    },
+    {
+      "arm": "step027500",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0027500.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 7309.1,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step027500.log"
+    },
+    {
+      "arm": "step030000",
+      "weight": "/data/lzx/TRELLIS.2/results/meshy810_shape_leftcanon_1024_lora8_30k/ckpts/denoiser_ema0.9999_step0030000.pt",
+      "gpu": 5,
+      "returncode": 0,
+      "status": "success",
+      "detail": "all 9 success",
+      "seconds": 7526.6,
+      "log": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/logs/step030000.log"
+    }
+  ],
+  "samples": [
+    "real_811",
+    "real_812",
+    "real_813",
+    "real_814",
+    "real_815",
+    "test_001",
+    "test_002",
+    "test_003",
+    "test_004"
+  ],
+  "protocol": "1536_cascade, seed=42, shared SS and texture; shape baseline plus EMA step 2500..30000",
+  "gpu": 5,
+  "evaluation_returncode": 0
+}

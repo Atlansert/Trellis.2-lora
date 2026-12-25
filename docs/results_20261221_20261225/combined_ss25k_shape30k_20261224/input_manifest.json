@@ -1,0 +1,85 @@
+{
+  "sample": "data_test/001",
+  "purpose": "combined SS-LoRA step25000 + shape-flow-LoRA step30000 inference on render-style 001",
+  "recipe": "render style = BiRefNet soft alpha kept as PNG alpha + near-white foreground RGB (alpha>204, 99.9% pure white) + transparent background; alpha of 001 unchanged (no mirror)",
+  "provenance": {
+    "original_image": {
+      "path": "/data/lzx/TRELLIS.2/data_test/001.png",
+      "sha256": "4941464d651ecc0b44901cb3fd64a03105509eb31507c60c329ead55585bc6a5",
+      "mode": "RGB",
+      "size": [
+        518,
+        518
+      ],
+      "alpha_mean": 255.0,
+      "foreground_fraction_alpha_gt_204": 1.0,
+      "fg_mean_rgb": [
+        14.22,
+        14.58,
+        16.4
+      ],
+      "fg_pure_white_fraction": 0.000157,
+      "fg_gray_fraction": 0.885933
+    },
+    "stylized_source": {
+      "path": "/data/lzx/TRELLIS.2/diagnostics/four_group_eval_20261220/inputs_stylized/st_001.png",
+      "sha256": "20a6883f67924cc868cb15a55cdad46b41fd152ad5662a1b30354d0af7efe4dd",
+      "mode": "RGBA",
+      "size": [
+        518,
+        518
+      ],
+      "alpha_mean": 28.2151,
+      "foreground_fraction_alpha_gt_204": 0.109427,
+      "fg_mean_rgb": [
+        254.87,
+        254.87,
+        254.87
+      ],
+      "fg_pure_white_fraction": 0.999012,
+      "fg_gray_fraction": 1.0
+    },
+    "reused_as_input": {
+      "path": "/data/lzx/TRELLIS.2/diagnostics/combined_ss25k_shape30k_20261224/input/001.png",
+      "sha256": "20a6883f67924cc868cb15a55cdad46b41fd152ad5662a1b30354d0af7efe4dd",
+      "mode": "RGBA",
+      "size": [
+        518,
+        518
+      ],
+      "alpha_mean": 28.2151,
+      "foreground_fraction_alpha_gt_204": 0.109427,
+      "fg_mean_rgb": [
+        254.87,
+        254.87,
+        254.87
+      ],
+      "fg_pure_white_fraction": 0.999012,
+      "fg_gray_fraction": 1.0
+    },
+    "sibling_shape_eval_renderstyle_input": {
+      "path": "/data/lzx/TRELLIS.2/diagnostics/shape_lora_810_eval_20261222/inputs_renderstyle/test_001.png",
+      "sha256": "1c63bdf33085ae6060492f171133a706f99cae7e522265fe000a4d4ecc6ca3fd",
+      "mode": "RGBA",
+      "size": [
+        518,
+        518
+      ],
+      "alpha_mean": 28.2102,
+      "foreground_fraction_alpha_gt_204": 0.109178,
+      "fg_mean_rgb": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "fg_pure_white_fraction": 1.0,
+      "fg_gray_fraction": 1.0
+    }
+  },
+  "notes": [
+    "Input is byte-identical to inputs_stylized/st_001.png used for the 2026-12-21 SS-25k stylized eval (001 F=0.4858).",
+    "Sibling shape-eval renderstyle/test_001.png has identical foreground fraction and same recipe; alpha differs on 3588/268324 pixels (max 21/255) because masks were recomputed separately.",
+    "Inference-side shared preprocessing foreground_square_v1 (alpha threshold 0.8, centered square crop, premultiply to black) is unchanged."
+  ],
+  "prepared_at": "2026-12-24T12:12:48Z"
+}
