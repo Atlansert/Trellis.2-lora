@@ -23,6 +23,7 @@ __attributes = {
     'ImageConditionedSLat': 'structured_latent',
     'SLatShape': 'structured_latent_shape',
     'ImageConditionedSLatShape': 'structured_latent_shape',
+    'ImageConditionedSLatShapeViews': 'structured_latent_shape_views',
     'MultiImageConditionedSLatShape': 'structured_latent_shape',
     'SLatPbr': 'structured_latent_svpbr',
     'ImageConditionedSLatPbr': 'structured_latent_svpbr',

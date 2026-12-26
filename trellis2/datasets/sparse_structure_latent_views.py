@@ -15,6 +15,10 @@ import numpy as np
 import torch
 from PIL import Image
 from torch.utils.data import Dataset
+from ..utils.image_preprocessing import (
+    normalize_image_preprocess_config,
+    prepare_condition_image,
+)
 
 class ImageConditionedSparseStructureLatentViews(Dataset):
     """TRELLIS.1-style paired supervision: each rendered view is paired with
@@ -27,6 +31,7 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
                  num_views=24, latent_frame='view',
                  canonical_latent_root=None, min_view_aspect=0.0,
                  max_view_offaxis=None, view_azimuths=None, canonical_manifest=None,
+                 view_sampling='random', preprocess_config=None,
                  allow_staged_contract=False, **kwargs):
         cfg=json.loads(roots) if isinstance(roots,str) else roots
         self.image_size=image_size; self.num_views=num_views
@@ -45,6 +50,10 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
                 canonical_manifest, canonical_latent_root, allow_staged=allow_staged_contract)
         self.crop_scale=float(crop_scale)
         self.crop_scale_jitter=None if crop_scale_jitter is None else tuple(float(x) for x in crop_scale_jitter)
+        self.view_sampling=str(view_sampling).lower()
+        if self.view_sampling not in ('random', 'balanced'):
+            raise ValueError("view_sampling must be 'random' or 'balanced'")
+        self.preprocess_config=normalize_image_preprocess_config(preprocess_config)
         self.min_view_aspect=float(min_view_aspect)
         if self.min_view_aspect < 0:
             raise ValueError('min_view_aspect must be >= 0 (0 = 不过滤视角)')
@@ -70,11 +79,11 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
         # 的 snapshot() 调用未包 try，失败会终止训练。配好 snapshot_sampler_params
         # 后可显式传 skip_snapshot=false，拿到与线上同口径的中间图。
         self.skip_snapshot = bool(skip_snapshot)
-        # TRELLIS.1 stores one instance per object and samples one view at
-        # random in ``get_instance``.  Keep the same sampling semantics here
-        # instead of expanding every object into 24 independent instances.
-        # 一个物体一条实例（具体视角在 __getitem__ 里随机抽），保持 TRELLIS.1 的采样语义
+        # random：每个对象一条实例，在 __getitem__ 中随机取视角（兼容旧实验）。
+        # balanced：显式展开为 object×view，每个 epoch 由 ResumableSampler 打乱，
+        # 从而保证一个完整 epoch 内每个有效视角恰好出现一次。
         self.instances=[]
+        self.object_records=[]
         self._view_aspect={}
         self._view_offaxis={}
         for _, r in cfg.items():
@@ -151,7 +160,12 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
                         if valid!=contract_views:
                             raise ValueError(f"configured filters change canonical contract views: {obj}")
                     if valid:
-                        self.instances.append((render_root,obj,cp,valid))
+                        record=(render_root,obj,cp,valid)
+                        self.object_records.append(record)
+                        if self.view_sampling == 'balanced':
+                            self.instances.extend((render_root,obj,cp,[v]) for v in valid)
+                        else:
+                            self.instances.append(record)
                 else:
                     # 逐视角相机帧：每张图配自己的 latent。端视的长轴不在 index1，
                     # 和 TRELLIS.2 底座的规范帧先验冲突，所以同样只保留侧视。
@@ -172,18 +186,26 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
                     valid=self._filter_offaxis(obj, frames, valid)
                     valid=self._filter_azimuth(frames, valid)
                     if valid:
-                        self.instances.append((render_root,obj,od,valid))
+                        record=(render_root,obj,od,valid)
+                        self.object_records.append(record)
+                        if self.view_sampling == 'balanced':
+                            self.instances.extend((render_root,obj,od,[v]) for v in valid)
+                        else:
+                            self.instances.append(record)
         # 最终一致性校验：实际物体集合必须与契约完全相同（多一个少一个都报错）
         if self._contract_objects is not None:
-            names=[item[1] for item in self.instances]
+            names=[item[1] for item in self.object_records]
             if len(names)!=len(self._contract_objects) or set(names)!=set(self._contract_objects):
                 raise ValueError('configured roots/metadata filters change canonical object set')
-        print(f'{self.__class__.__name__}: {len(self.instances)} objects, '
-              f'{sum(len(x[3]) for x in self.instances)} view pairs, '
+        print(f'{self.__class__.__name__}: {len(self.object_records)} objects, '
+              f'{len(self.instances)} samples, '
+              f'{sum(len(x[3]) for x in self.object_records)} view pairs, '
+              f'view_sampling={self.view_sampling}, '
               f'latent_frame={self.latent_frame}, '
               f'min_view_aspect={self.min_view_aspect}, '
               f'max_view_offaxis={self.max_view_offaxis}, '
-              f'view_azimuths={self.view_azimuths}', flush=True)
+              f'view_azimuths={self.view_azimuths}, '
+              f'preprocess={self.preprocess_config}', flush=True)
     def _filter_offaxis(self, obj, frames, valid):
         """按目标长轴偏角（度）过滤视角；该物体没有偏角缓存表时不保留任何视角。"""
         if self.max_view_offaxis is None:
@@ -198,7 +220,7 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
                 kept.append(i)
         return kept
     def _filter_azimuth(self, frames, valid):
-        """按方位角白名单过滤视角（从文件名 *\_cam\_NNN.png 解析，NNN 即方位角）。"""
+        """按方位角白名单过滤视角（从文件名 *_cam_NNN.png 解析，NNN 即方位角）。"""
         if self.view_azimuths is None:
             return valid
         import re as _re
@@ -219,21 +241,26 @@ class ImageConditionedSparseStructureLatentViews(Dataset):
         return (xs.max()-xs.min()+1)/max(1, ys.max()-ys.min()+1)
     def __len__(self): return len(self.instances)
     def _image(self,p):
-        """读图并裁到 alpha 包围盒（按 crop_scale 放大），缩放到 image_size 后乘 alpha 去背景。"""
-        im=Image.open(p).convert('RGBA'); a=np.array(im.getchannel('A')); ys,xs=np.nonzero(a)
-        if len(xs):
-            cx=(xs.min()+xs.max())/2; cy=(ys.min()+ys.max())/2
-            scale=self.crop_scale if self.crop_scale_jitter is None else float(np.random.uniform(*self.crop_scale_jitter))
-            hs=max(xs.max()-xs.min(),ys.max()-ys.min())/2*scale
-            im=im.crop((int(cx-hs),int(cy-hs),int(cx+hs),int(cy+hs)))
-        im=im.resize((self.image_size,self.image_size),Image.Resampling.LANCZOS)
-        a=torch.from_numpy(np.array(im.getchannel(3))).float()/255
-        x=torch.from_numpy(np.array(im.convert('RGB'))).permute(2,0,1).float()/255
-        return x*a.unsqueeze(0)
+        """Apply the same foreground/crop/premultiply contract as inference."""
+        with Image.open(p) as source:
+            image=source.copy()
+        crop_scale=self.crop_scale
+        if self.crop_scale_jitter is not None:
+            crop_scale=float(np.random.uniform(*self.crop_scale_jitter))
+        image=prepare_condition_image(
+            image,
+            crop_scale=crop_scale,
+            background_remover=None,
+            max_input_size=self.preprocess_config['max_input_size'],
+            alpha_threshold=self.preprocess_config['alpha_threshold'],
+            require_informative_alpha=self.preprocess_config['require_informative_alpha'],
+        )
+        image=image.resize((self.image_size,self.image_size),Image.Resampling.LANCZOS)
+        return torch.from_numpy(np.array(image, copy=True)).permute(2,0,1).float()/255.0
     def __getitem__(self,i):
         """随机抽一个合格视角，返回 {'x_0': 该视角 latent, 'cond': 处理后的条件图}。"""
         rr,obj,od,valid=self.instances[i]
-        v=int(np.random.choice(valid))
+        v=int(valid[0]) if len(valid) == 1 else int(np.random.choice(valid))
         # 契约模式下每次取样本都重新校验帧序列哈希，防止初始化后数据被替换
         if self._contract_objects is not None:
             from .canonical_contract import file_sha256

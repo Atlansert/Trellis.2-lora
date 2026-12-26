@@ -18,6 +18,10 @@ from . import samplers, rembg
 from ..modules.sparse import SparseTensor
 from ..modules import image_feature_extractor
 from ..representations import Mesh, MeshWithVoxel
+from ..utils.image_preprocessing import (
+    normalize_image_preprocess_config,
+    prepare_condition_image,
+)
 
 
 class Trellis2ImageTo3DPipeline(Pipeline):
@@ -95,6 +99,7 @@ class Trellis2ImageTo3DPipeline(Pipeline):
             'alpha': slice(5, 6),
         }
         self._device = 'cpu'
+        self.image_preprocess_config = normalize_image_preprocess_config()
 
     @classmethod
     def from_pretrained(cls, path: str, config_file: str = "pipeline.json") -> "Trellis2ImageTo3DPipeline":
@@ -123,6 +128,7 @@ class Trellis2ImageTo3DPipeline(Pipeline):
 
         # 图像条件编码器（三条链路默认共用）
         pipeline.image_cond_model = getattr(image_feature_extractor, args['image_cond_model']['name'])(**args['image_cond_model']['args'])
+        pipeline.image_preprocess_config = normalize_image_preprocess_config(args.get('image_preprocess'))
         # 可选的 SS 专用条件编码器：留空则三条链路共用 image_cond_model。
         ss_cfg = args.get('ss_image_cond_model')
         if ss_cfg:
@@ -164,54 +170,27 @@ class Trellis2ImageTo3DPipeline(Pipeline):
                 self.rembg_model.to(device)
 
     def preprocess_image(self, input: Image.Image, crop_scale: float = 1.0) -> Image.Image:
-        """
-        Preprocess the input image.
-
-        Args:
-            crop_scale: 裁剪框边长相对物体包围盒的倍数。1.0 = 物体占满画面
-                （官方口径）；>1.0 留出边距（复刻旧 SS run 的 1.2 口径）。
-        """
-        # if has alpha channel, use it directly; otherwise, remove background
-        # 有非全不透明 alpha 就直接当蒙版用，否则跑抠图模型
-        has_alpha = False
-        if input.mode == 'RGBA':
-            alpha = np.array(input)[:, :, 3]
-            if not np.all(alpha == 255):
-                has_alpha = True
-        # 长边超过 1024 先等比缩小
-        max_size = max(input.size)
-        scale = min(1, 1024 / max_size)
-        if scale < 1:
-            input = input.resize((int(input.width * scale), int(input.height * scale)), Image.Resampling.LANCZOS)
-        if has_alpha:
-            output = input
-        else:
-            input = input.convert('RGB')
+        """Use the shared foreground/crop/premultiply contract."""
+        def remove_background(rgb_image):
+            if self.rembg_model is None:
+                return rgb_image.convert('RGBA')
             if self.low_vram:
                 self.rembg_model.to(self.device)
-            output = self.rembg_model(input)
+            output = self.rembg_model(rgb_image)
             if self.low_vram:
                 self.rembg_model.cpu()
-        output_np = np.array(output)
-        alpha = output_np[:, :, 3]
-        # 以 alpha>0.8 为前景，求包围盒后取中心方形区域（size 已按 crop_scale 放大留边）
-        bbox = np.argwhere(alpha > 0.8 * 255)
-        if bbox.size == 0:
-            # FIX 2026-12-11: fall back to full image when segmentation yields no foreground.
-            print('[preprocess_image] WARNING: empty foreground mask; using full image.', flush=True)
-            bbox = np.array([[0, 0], [alpha.shape[0] - 1, alpha.shape[1] - 1]])
-        bbox = np.min(bbox[:, 1]), np.min(bbox[:, 0]), np.max(bbox[:, 1]), np.max(bbox[:, 0])
-        center = (bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2
-        size = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
-        size = int(size * crop_scale)
-        bbox = center[0] - size // 2, center[1] - size // 2, center[0] + size // 2, center[1] + size // 2
-        output = output.crop(bbox)  # type: ignore
-        output = np.array(output).astype(np.float32) / 255
-        # RGB 乘以 alpha（预乘）：背景变黑，避免抠图残留影响条件编码
-        output = output[:, :, :3] * output[:, :, 3:4]
-        output = Image.fromarray((output * 255).astype(np.uint8))
-        return output
-        
+            return output
+
+        cfg = self.image_preprocess_config
+        remover = remove_background if self.rembg_model is not None else None
+        return prepare_condition_image(
+            input,
+            crop_scale=crop_scale,
+            background_remover=remover,
+            max_input_size=cfg['max_input_size'],
+            alpha_threshold=cfg['alpha_threshold'],
+        )
+
     def get_cond(self, image: Union[torch.Tensor, list[Image.Image]], resolution: int, include_neg_cond: bool = True) -> dict:
         """
         Get the conditioning information for the model.

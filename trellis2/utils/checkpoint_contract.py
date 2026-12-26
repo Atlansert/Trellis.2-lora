@@ -190,7 +190,8 @@ def cast_model_preserving_lora_and_complex(model, dtype):
         if isinstance(module, LoRALinear):
             for layer in (module.lora_down, module.lora_up):
                 for name, param in layer.named_parameters(recurse=False):
-                    adapters.append((layer, name, param, param.detach()))
+                    adapters.append((layer, name, param, param.detach(),
+                                     param.grad.detach() if param.grad is not None else None))
     complex_buffers = []
     for module in model.modules():
         for name, buffer in list(module._buffers.items()):
@@ -203,10 +204,15 @@ def cast_model_preserving_lora_and_complex(model, dtype):
         for module, name, buffer in complex_buffers:
             # Current module device is unchanged by a dtype-only cast.
             module._buffers[name] = buffer
-        for layer, name, original_param, data in adapters:
+        for layer, name, original_param, data, grad in adapters:
             if getattr(layer, name) is not original_param:
                 raise RuntimeError('dtype cast replaced LoRA Parameter identity; AMP/optimizer references invalid')
             original_param.data = data.to(device=original_param.device, dtype=torch.float32)
+            if grad is not None:
+                # Module.to() also casts existing gradients. Restoring only parameter
+                # storage leaves bf16 gradients attached to fp32 adapter parameters,
+                # which makes CUDA foreach AdamW fail on the next update after load().
+                original_param.grad = grad.to(device=original_param.device, dtype=torch.float32)
 
 
 # 优化器状态里的浮点张量（动量等）对齐到参数自身的 device/dtype，step 保持标量

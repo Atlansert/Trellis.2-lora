@@ -138,6 +138,12 @@ class CheckpointTests(unittest.TestCase):
   cc.cast_model_preserving_lora_and_complex(m,torch.bfloat16)
   self.assertIs(m.proj.lora_down.weight,p);self.assertTrue(torch.equal(p,value));self.assertEqual(p.dtype,torch.float32);self.assertEqual(m.proj.weight.dtype,torch.bfloat16);self.assertIs(m.other_complex,complex0);self.assertEqual(m.rope_phases.item(),1j)
  # 契约：不含 LoRA 的普通模型不应被强制转 fp32（保持目标 dtype）。
+ def test_cast_preserves_existing_adapter_gradients(self):
+  m=Model();p=m.proj.lora_up.weight
+  p.grad=torch.full_like(p,0.1234567);expected=p.grad.clone()
+  cc.cast_model_preserving_lora_and_complex(m,torch.bfloat16)
+  self.assertEqual(p.dtype,torch.float32);self.assertEqual(p.grad.dtype,torch.float32)
+  self.assertTrue(torch.equal(p.grad,expected))
  def test_nonlora_model_not_forced_fp32(self):
   m=torch.nn.Linear(3,2);cc.cast_model_preserving_lora_and_complex(m,torch.bfloat16);self.assertEqual(m.weight.dtype,torch.bfloat16)
  # 契约（核心）：真实 save→load 后 master_params 对象身份/数值/fp32 一致、复数 buffer 还原、
@@ -223,6 +229,13 @@ class CheckpointTests(unittest.TestCase):
   s=types.SimpleNamespace(dataset=object(),snapshot_batch_size=2,snapshot=lambda **kw:(_ for _ in ()).throw(RuntimeError('sample failed')))
   with self.assertRaisesRegex(RuntimeError,'sample failed'):env['final_branch'](s)
  # 契约：抽取真实 run() 的快照分支——dataset.skip_snapshot 为真时跳过，为假时恰好调用一次。
+ def test_initial_dataset_visualization_respects_skip(self):
+  run=next(n for n in klass.body if isinstance(n,ast.FunctionDef) and n.name=='run')
+  branch=next(n for n in run.body if isinstance(n,ast.If) and 'snapshot_dataset' in ast.unparse(n))
+  env={};exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.FunctionDef(name='initial_branch',args=ast.arguments(posonlyargs=[],args=[ast.arg(arg='self')],kwonlyargs=[],kw_defaults=[],defaults=[]),body=[branch],decorator_list=[])],type_ignores=[])),'live-initial-snapshot','exec'),env)
+  for skip,count in [(True,0),(False,1)]:
+   calls=[];obj=types.SimpleNamespace(is_master=True,dataset=types.SimpleNamespace(skip_snapshot=skip),snapshot_batch_size=1,snapshot_dataset=lambda **kw:calls.append(kw))
+   env['initial_branch'](obj);self.assertEqual(len(calls),count)
  def test_actual_final_run_branch_skip_and_enabled(self):
   run=next(n for n in klass.body if isinstance(n,ast.FunctionDef) and n.name=='run');branch=next(n for n in run.body if isinstance(n,ast.If) and isinstance(n.test,ast.Call) and getattr(n.test.func,'id',None)=='snapshot_allowed')
   testns={'snapshot_allowed':cc.snapshot_allowed};exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.FunctionDef(name='final_branch',args=ast.arguments(posonlyargs=[],args=[ast.arg(arg='self')],kwonlyargs=[],kw_defaults=[],defaults=[]),body=[branch],decorator_list=[])],type_ignores=[])),'live-final-snapshot','exec'),testns)

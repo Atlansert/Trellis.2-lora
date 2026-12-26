@@ -910,7 +910,7 @@ class BasicTrainer:
         Run training.
         训练主循环：启动快照 -> 逐 step（取数据/训练/打印/DDP 校验/采样/日志/存盘）-> 收尾提交最终 checkpoint。
         """
-        if self.is_master:
+        if self.is_master and not getattr(self.dataset, 'skip_snapshot', False):
             print('\nStarting training...')
             try:
                 self.snapshot_dataset(batch_size=self.snapshot_batch_size)

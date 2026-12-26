@@ -58,7 +58,14 @@
                 315
             ],
             "min_view_aspect": 0.0,
-            "canonical_latent_root": "./training_data/meshy_train_prepared_810_leftcanon/ss_latents_canon"
+            "canonical_latent_root": "./training_data/meshy_train_prepared_810_leftcanon/ss_latents_canon",
+            "view_sampling": "balanced",
+            "preprocess_config": {
+                "version": "foreground_square_v1",
+                "max_input_size": 1024,
+                "alpha_threshold": 0.8,
+                "require_informative_alpha": true
+            }
         }
     },
     "trainer": {

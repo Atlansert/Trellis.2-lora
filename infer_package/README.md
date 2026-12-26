@@ -54,11 +54,11 @@ install.sh 会依次：
 
 ## 3. 快速开始
 
-### 3.1 单张图推理（纯预训练 SS，不加 LoRA）
+### 3.1 单张图推理（默认加载旧33k SS LoRA）
 
     python scripts/inference.py --image path/to/img.png
 
-输出：infer_out/图片名.glb + infer_out/manifest.json。
+输出：infer_out/图片名.glb、infer_out/run_manifest.json（推理开始时写入）和 infer_out/manifest.json（完成状态与逐图结果）。运行记录包含 pipeline 配置、实际加载的基础权重路径、LoRA 文件哈希、预处理实现/参数、输入图哈希和采样配方。若要使用纯预训练 SS，显式传入 `--ss-weight ""`。
 
 ### 3.2 指定 SS LoRA 权重推理
 
@@ -84,6 +84,7 @@ install.sh 会依次：
 - --alpha F             LoRA alpha（默认=rank）
 - --seed N              随机种子（默认 42）
 - --device NAME         设备（默认 cuda）
+- --crop-scale F        前景方形裁剪比例（默认 1.0；需与训练配置一致）
 
 ## 4. 关于 SS LoRA 权重
 
@@ -104,7 +105,7 @@ weights/ 目录默认已放入 **ss_old33k.pt**（旧33k，自建 DINOv2+view �
 
 输入图 → BiRefNet 抠图 → 中心方形裁剪 → DINOv3 条件编码 → SS flow（12 步，可选 LoRA）→ SS decoder → 体素坐标 → shape SLat cascade 512到1536（12 步，r16 LoRA）→ tex SLat（12 步，r8 LoRA）→ VAE decoder → MeshWithVoxel → to_glb_v2（remesh + PBR 贴图）→ GLB
 
-固定配方：shape rank16 用 15k step、tex rank8 用 5k step、三阶段各 12 步、seed 42、crop_scale=1.00。与项目历史评测脚本完全一致。
+固定配方：shape rank16 用 15k step、tex rank8 用 5k step、三阶段各 12 步、seed 42、crop_scale=1.00。训练和推理共用 `foreground_square_v1`：最长边最多缩放至 1024、alpha 前景阈值 0.8、前景中心方形裁剪、RGB 按 alpha 预乘到黑底。训练渲染要求提供有效 alpha；RGB 推理输入使用 BiRefNet 生成 alpha 后进入同一裁剪流程。项目根目录的 `run_trellis.2.py` 只转发到此入口。
 
 ## 6. 显存与耗时
 

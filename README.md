@@ -124,7 +124,7 @@ The pretrained model **TRELLIS.2-4B** is available on Hugging Face. Please refer
 
 ### 1. Image to 3D Generation
 
-原版 Gradio / 最小示例入口（`app.py`、`example.py`、`app_texturing.py`、`example_texturing.py`）已从本仓库删除，示例图和除 `forest.exr` 以外的 HDRI 也已删除。图像到 3D 使用仓库内推理脚本，例如根目录 `run_trellis.2.py`。训练可视化仍读取 `assets/hdri/forest.exr`。
+图像到 3D 的正式推理入口为 `infer_package/scripts/inference.py`，统一负责模型/LoRA 加载、共享图像预处理和 `run_manifest.json` 记录。根目录 `run_trellis.2.py` 仅作为兼容启动器转发到该入口；不带参数时读取 `../single_side/` 并写入 `../single_side/trellis2_infer_out/`。旧入口的转台视频和 ratio-clip 后处理不属于统一推理链路。
 
 ### 2. PBR Texture Generation
 
