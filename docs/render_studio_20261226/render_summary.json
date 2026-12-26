@@ -1,0 +1,58 @@
+{
+  "schema": "trellis.render_batch.v1",
+  "created_at": "2026-12-26T08:10:43Z",
+  "blender": "/data/lzx/opt/blender-4.5.1-linux-x64/blender",
+  "script": "/data/lzx/publish_lora_20261216/scripts/blender/render_view_8.py",
+  "out_root": "/data/lzx/TRELLIS.2/diagnostics/render_studio_20261226/studio",
+  "glb_dir": "/data/lzx/TRELLIS.2/training_data/meshy_train_prepared_810/_glb",
+  "params": {
+    "lighting": "studio",
+    "resolution": 512,
+    "radius": 2.2,
+    "fov": 30.0,
+    "white_bg": true,
+    "samples": 32,
+    "seed": 0,
+    "hdri": "auto",
+    "hdri_rotation": 0.0,
+    "hdri_strength": null,
+    "light_energies": {
+      "key": null,
+      "fill": null,
+      "top": null,
+      "rim": null,
+      "lowfill": null
+    },
+    "write_meta": true
+  },
+  "objects_requested": 5,
+  "objects_rendered": 5,
+  "objects": {
+    "1238bb3d5caa4808": {
+      "status": "ok",
+      "seconds": 22.67,
+      "gpu": "5"
+    },
+    "4da1eb8d4d4cd526": {
+      "status": "ok",
+      "seconds": 25.89,
+      "gpu": "6"
+    },
+    "65b9f48922a7923a": {
+      "status": "ok",
+      "seconds": 23.41,
+      "gpu": "5"
+    },
+    "e3e86d91ff32feb0": {
+      "status": "ok",
+      "seconds": 23.17,
+      "gpu": "6"
+    },
+    "3121c0fa2980b42f": {
+      "status": "ok",
+      "seconds": 23.21,
+      "gpu": "5"
+    }
+  },
+  "total_seconds": 69.3
+}

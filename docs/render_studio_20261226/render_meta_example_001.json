@@ -1,0 +1,314 @@
+{
+  "schema": "trellis.render_meta.v1",
+  "created_at": "2026-12-26T08:09:55Z",
+  "script": "scripts/blender/render_view_8.py",
+  "blender_version": "4.5.1 LTS",
+  "object": "/data/lzx/TRELLIS.2/training_data/meshy_train_prepared_810/_glb/1238bb3d5caa4808.glb",
+  "output_dir": "/data/lzx/TRELLIS.2/diagnostics/render_studio_20261226/studio/1238bb3d5caa4808",
+  "resolution": 512,
+  "n_views": 8,
+  "yaws_deg": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "render_engine": "CYCLES",
+  "device": "GPU",
+  "samples": 32,
+  "denoise": true,
+  "seed": 0,
+  "bounces": {
+    "diffuse": 1,
+    "glossy": 1,
+    "transparent": 3,
+    "transmission": 3
+  },
+  "filter": {
+    "type": "BOX",
+    "width": 1
+  },
+  "color_management": {
+    "display_device": "sRGB",
+    "view_transform": "Filmic",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0
+  },
+  "lighting": {
+    "mode": "studio",
+    "world": "hdri",
+    "world_strength": 0.42,
+    "hdri_used": true,
+    "hdri_path": "/data/lzx/publish_lora_20261216/assets/hdri/studio.exr",
+    "hdri_rotation_deg": 0.0,
+    "hdri_strength": 0.42,
+    "hdri_image_size": [
+      1024,
+      512
+    ],
+    "fallback": false,
+    "lights": [
+      {
+        "name": "key",
+        "role": "key: upper-left front, large soft key",
+        "type": "AREA",
+        "shape": "RECTANGLE",
+        "energy_w": 280.0,
+        "size": 2.5999999046325684,
+        "size_y": 1.9999998807907104,
+        "loc_local": [
+          2.4200000762939453,
+          -1.7599999904632568,
+          1.715999960899353
+        ]
+      },
+      {
+        "name": "fill",
+        "role": "fill: right front, lower energy",
+        "type": "AREA",
+        "shape": "RECTANGLE",
+        "energy_w": 100.0,
+        "size": 2.5999999046325684,
+        "size_y": 1.9999998807907104,
+        "loc_local": [
+          2.0899999141693115,
+          2.309999942779541,
+          0.550000011920929
+        ]
+      },
+      {
+        "name": "top",
+        "role": "top: above, soft roof highlight",
+        "type": "AREA",
+        "shape": "RECTANGLE",
+        "energy_w": 160.0,
+        "size": 2.1999998092651367,
+        "size_y": 2.1999998092651367,
+        "loc_local": [
+          0.7699999809265137,
+          0.2199999988079071,
+          2.5299999713897705
+        ]
+      },
+      {
+        "name": "rim",
+        "role": "rim: behind-right, edge separation",
+        "type": "AREA",
+        "shape": "RECTANGLE",
+        "energy_w": 150.0,
+        "size": 1.7999999523162842,
+        "size_y": 1.7999999523162842,
+        "loc_local": [
+          -2.0899999141693115,
+          1.2100000381469727,
+          1.649999976158142
+        ]
+      },
+      {
+        "name": "lowfill",
+        "role": "low-fill: low front, reveals bogies",
+        "type": "AREA",
+        "shape": "RECTANGLE",
+        "energy_w": 60.0,
+        "size": 2.1999998092651367,
+        "size_y": 1.5999999046325684,
+        "loc_local": [
+          2.4200000762939453,
+          -0.6600000262260437,
+          -1.2100000381469727
+        ]
+      }
+    ]
+  },
+  "camera": {
+    "radius": 2.2,
+    "fov_deg": 30.0,
+    "sensor_width": 32,
+    "lens_mm": 59.713,
+    "orbit": "XY plane, pitch=0, +Z up, cam local Y aligned world Z; yaw 0..315 step 45"
+  },
+  "normalization": {
+    "scale": 0.5253505214295914,
+    "offset": [
+      2.5480985641479492e-05,
+      -0.00023771822452545166,
+      0.004422400146722794
+    ],
+    "bbox_min": [
+      -0.4999999701976776,
+      -0.07960031926631927,
+      -0.08843119442462921
+    ],
+    "bbox_max": [
+      0.4999999701976776,
+      0.07960031926631927,
+      0.08843119442462921
+    ],
+    "extents": [
+      0.9999999403953552,
+      0.15920063853263855,
+      0.17686238884925842
+    ]
+  },
+  "materials": [
+    {
+      "name": "Material_0",
+      "use_nodes": true,
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE"
+      ],
+      "principled": {
+        "Base Color": "linked<-TEX_IMAGE",
+        "Metallic": "linked<-SEPARATE_COLOR",
+        "Roughness": "linked<-SEPARATE_COLOR",
+        "Normal": "linked<-NORMAL_MAP",
+        "Alpha": 1.0
+      },
+      "textures": [
+        {
+          "node": "Image Texture",
+          "image": "Image_0",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed": true
+        },
+        {
+          "node": "Image Texture.001",
+          "image": "Image_1",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "Non-Color",
+          "packed": true
+        },
+        {
+          "node": "Image Texture.002",
+          "image": "Image_2",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed": true
+        }
+      ]
+    }
+  ],
+  "outputs": {
+    "rgba_pattern": "{idx}_cam_{yaw}.png",
+    "white_pattern": "{idx}_cam_{yaw}_white.png",
+    "transforms": "transforms.json",
+    "white_composite": "straight-alpha over white: out = rgb*alpha + 255*(1-alpha)"
+  },
+  "files": [
+    "000_cam_000.png",
+    "000_cam_000_white.png",
+    "001_cam_045.png",
+    "001_cam_045_white.png",
+    "002_cam_090.png",
+    "002_cam_090_white.png",
+    "003_cam_135.png",
+    "003_cam_135_white.png",
+    "004_cam_180.png",
+    "004_cam_180_white.png",
+    "005_cam_225.png",
+    "005_cam_225_white.png",
+    "006_cam_270.png",
+    "006_cam_270_white.png",
+    "007_cam_315.png",
+    "007_cam_315_white.png"
+  ],
+  "verify_white": [
+    {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 254272,
+      "semi_alpha_pixels": 422,
+      "white_bg_nonwhite_pixels": 0,
+      "view": "000_cam_000_white.png"
+    },
+    {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 236644,
+      "semi_alpha_pixels": 994,
+      "white_bg_nonwhite_pixels": 0,
+      "view": "001_cam_045_white.png"
+    },
+    {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 231700,
+      "semi_alpha_pixels": 1334,
+      "white_bg_nonwhite_pixels": 0,
+      "view": "002_cam_090_white.png"
+    },
+    {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 238889,
+      "semi_alpha_pixels": 957,
+      "white_bg_nonwhite_pixels": 0,
+      "view": "003_cam_135_white.png"
+    },
+    {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 256144,
+      "semi_alpha_pixels": 383,
+      "white_bg_nonwhite_pixels": 0,
+      "view": "004_cam_180_white.png"
+    },
+    {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 238877,
+      "semi_alpha_pixels": 963,
+      "white_bg_nonwhite_pixels": 0,
+      "view": "005_cam_225_white.png"
+    },
+    {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 231690,
+      "semi_alpha_pixels": 1349,
+      "white_bg_nonwhite_pixels": 0,
+      "view": "006_cam_270_white.png"
+    },
+    {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 236664,
+      "semi_alpha_pixels": 973,
+      "white_bg_nonwhite_pixels": 0,
+      "view": "007_cam_315_white.png"
+    }
+  ],
+  "timings": {
+    "per_view_sec": [
+      2.52,
+      2.38,
+      2.27,
+      2.34,
+      2.54,
+      2.36,
+      2.33,
+      2.33
+    ],
+    "render_total_sec": 19.07,
+    "total_sec": 21.78
+  }
+}
