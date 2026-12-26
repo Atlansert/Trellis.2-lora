@@ -76,6 +76,10 @@ def meta_matches(d, params):
         'samples': m.get('samples') == params['samples'],
         'radius': abs(float(m.get('camera', {}).get('radius', -1)) - params['radius']) < 1e-4,
         'fov': abs(float(m.get('camera', {}).get('fov_deg', -1)) - params['fov']) < 1e-4,
+        'hdri_used': (bool(m.get('lighting', {}).get('hdri_used')) is True) if params['lighting'] == 'studio' else True,
+        'no_fallback': (not bool(m.get('lighting', {}).get('fallback', False))) if params['lighting'] == 'studio' else True,
+        'look': m.get('color_management', {}).get('look') == params['look'],
+        'seed': m.get('seed') == params['seed'],
         'hdri_strength': (float(m['lighting']['hdri_strength']) == params['hdri_strength'])
                          if params['lighting'] == 'studio' and params['hdri_strength'] is not None
                          and m.get('lighting', {}).get('hdri_used') else True,
@@ -92,6 +96,8 @@ def meta_matches(d, params):
                          ('lowfill', params['lowfill_energy'])):
             want = float(arg) if arg is not None else defaults[key]
             checks['energy_' + key] = abs(imported.get(key, -1) - want) < 1e-3
+    if params['lighting'] == 'studio' and params['hdri'] not in ('auto', 'none', None):
+        checks['hdri_path'] = os.path.realpath(m.get('lighting', {}).get('hdri_path', '')) == os.path.realpath(params['hdri'])
     bad = [k for k, v in checks.items() if not v]
     return (len(bad) == 0), ('mismatch:' + ','.join(bad) if bad else 'ok')
 
