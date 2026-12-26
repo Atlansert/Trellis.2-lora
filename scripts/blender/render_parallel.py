@@ -56,6 +56,46 @@ def is_done(d, white_bg, meta):
     return all(os.path.isfile(os.path.join(d, f)) for f in required_files(white_bg, meta))
 
 
+def meta_matches(d, params):
+    """Validate render_meta.json against requested task parameters (resume safety)."""
+    mp = os.path.join(d, 'render_meta.json')
+    if not os.path.isfile(mp):
+        return False, 'missing-render-meta'
+    try:
+        m = json.load(open(mp))
+    except Exception as e:
+        return False, f'bad-render-meta({e})'
+    checks = {
+        'resolution': m.get('resolution') == params['resolution'],
+        'lighting': m.get('lighting', {}).get('mode') == params['lighting'],
+        'n_views': m.get('n_views') == 8,
+        'yaws': m.get('yaws_deg') == YAWS,
+        'view_transform': m.get('color_management', {}).get('view_transform') == params['view_transform'],
+        'exposure': m.get('color_management', {}).get('exposure') == params['exposure'],
+        'gamma': m.get('color_management', {}).get('gamma') == params['gamma'],
+        'samples': m.get('samples') == params['samples'],
+        'radius': abs(float(m.get('camera', {}).get('radius', -1)) - params['radius']) < 1e-4,
+        'fov': abs(float(m.get('camera', {}).get('fov_deg', -1)) - params['fov']) < 1e-4,
+        'hdri_strength': (float(m['lighting']['hdri_strength']) == params['hdri_strength'])
+                         if params['lighting'] == 'studio' and params['hdri_strength'] is not None
+                         and m.get('lighting', {}).get('hdri_used') else True,
+        'hdri_rotation': (abs(float(m['lighting']['hdri_rotation_deg']) - params['hdri_rotation']) < 1e-4)
+                         if params['lighting'] == 'studio' else True,
+        'white_bg': bool(m.get('outputs', {}).get('white_pattern')) == params['white_bg'],
+    }
+    # Studio area-light energies (None means script default; resolve from meta lights)
+    if params['lighting'] == 'studio':
+        imported = {l['name']: float(l['energy_w']) for l in m.get('lighting', {}).get('lights', [])}
+        defaults = {'key': 280.0, 'fill': 100.0, 'top': 160.0, 'rim': 150.0, 'lowfill': 60.0}
+        for key, arg in (('key', params['key_energy']), ('fill', params['fill_energy']),
+                         ('top', params['top_energy']), ('rim', params['rim_energy']),
+                         ('lowfill', params['lowfill_energy'])):
+            want = float(arg) if arg is not None else defaults[key]
+            checks['energy_' + key] = abs(imported.get(key, -1) - want) < 1e-3
+    bad = [k for k, v in checks.items() if not v]
+    return (len(bad) == 0), ('mismatch:' + ','.join(bad) if bad else 'ok')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out-root', default=LEGACY_OUT_ROOT,
@@ -83,6 +123,10 @@ def main():
     ap.add_argument('--rim-energy', type=float, default=None)
     ap.add_argument('--lowfill-energy', type=float, default=None)
     ap.add_argument('--light-size-scale', type=float, default=None)
+    ap.add_argument('--view-transform', type=str, default='Filmic')
+    ap.add_argument('--look', type=str, default='None')
+    ap.add_argument('--exposure', type=float, default=0.0)
+    ap.add_argument('--gamma', type=float, default=1.0)
     ap.add_argument('--samples', type=int, default=32)
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--overwrite', action='store_true', help='ignore completion check and re-render')
@@ -101,7 +145,8 @@ def main():
 
     white_bg = bool(a.white_bg)
     transparent = (not a.no_transparent) or white_bg
-    meta = bool(a.write_meta or a.lighting == 'studio')
+    # Always verify render_meta.json on resume, including plain mode (small file, no appearance change)
+    meta = True
 
     if a.only:
         names = [x.strip() for x in a.only.split(',') if x.strip()]
@@ -111,12 +156,23 @@ def main():
         names = sorted(os.path.splitext(f)[0] for f in os.listdir(glb_dir) if f.lower().endswith('.glb'))
     if a.limit:
         names = names[:a.limit]
-    todo = []
+    params = {'resolution': a.resolution, 'lighting': a.lighting, 'white_bg': white_bg,
+              'samples': a.samples, 'seed': a.seed, 'radius': a.radius, 'fov': a.fov,
+              'hdri': a.hdri, 'hdri_rotation': a.hdri_rotation, 'hdri_strength': a.hdri_strength,
+              'key_energy': a.key_energy, 'fill_energy': a.fill_energy, 'top_energy': a.top_energy,
+              'rim_energy': a.rim_energy, 'lowfill_energy': a.lowfill_energy,
+              'view_transform': a.view_transform, 'look': a.look, 'exposure': a.exposure, 'gamma': a.gamma}
+    todo = []; skip_meta = {}
     for n in names:
         d = os.path.join(out_root, n)
         if not a.overwrite and is_done(d, white_bg, meta):
-            continue
+            ok_m, why = meta_matches(d, params)
+            if ok_m:
+                continue
+            skip_meta[n] = why
         todo.append(n)
+    if skip_meta:
+        print('RESUME-MISMATCH (will re-render):', json.dumps(skip_meta, ensure_ascii=False), flush=True)
 
     gpus = [g for g in a.gpus.split(',') if g != '']
     slots = [gpus[i % len(gpus)] for i in range(max(1, a.workers))]
@@ -141,7 +197,9 @@ def main():
             cmd.append('--white-bg')
         if meta:
             cmd.append('--write-meta')
-        cmd += ['--hdri', a.hdri, '--hdri-rotation', str(a.hdri_rotation)]
+        cmd += ['--hdri', a.hdri, '--hdri-rotation', str(a.hdri_rotation),
+                '--view-transform', a.view_transform, '--look', a.look,
+                '--exposure', str(a.exposure), '--gamma', str(a.gamma)]
         for flag, val in (('--hdri-strength', a.hdri_strength), ('--key-energy', a.key_energy),
                           ('--fill-energy', a.fill_energy), ('--top-energy', a.top_energy),
                           ('--rim-energy', a.rim_energy), ('--lowfill-energy', a.lowfill_energy),
@@ -177,12 +235,7 @@ def main():
         'script': RSCRIPT,
         'out_root': out_root,
         'glb_dir': glb_dir,
-        'params': {'lighting': a.lighting, 'resolution': a.resolution, 'radius': a.radius, 'fov': a.fov,
-                   'white_bg': white_bg, 'samples': a.samples, 'seed': a.seed,
-                   'hdri': a.hdri, 'hdri_rotation': a.hdri_rotation, 'hdri_strength': a.hdri_strength,
-                   'light_energies': {'key': a.key_energy, 'fill': a.fill_energy, 'top': a.top_energy,
-                                      'rim': a.rim_energy, 'lowfill': a.lowfill_energy},
-                   'write_meta': meta},
+        'params': params,
         'objects_requested': len(names), 'objects_rendered': len(results),
         'objects': results, 'total_seconds': round(time.time() - t_all, 1),
     }
