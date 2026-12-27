@@ -57,7 +57,12 @@
 - `trellis2/datasets/t002_mix_ss_views.py`
 - `docs/t002_20261227/`：审计 JSON（truncated）、route_audit_ABM.png、small 汇总、本报告
 
-## 9. 待办
+## 9. 评测修正（2026-12-27 21:30）
+- 修正 `queue_full_eval.py`：只等 GPU5/6 中**任意一张**空闲即可启动（不再假设两张都空闲），并把实际空闲 GPU 列表 `--gpus` 传给 `eval_stream.py`；`eval_stream.py` 只向该列表轮询派发任务，不会误占仍在运行其他任务的 GPU。
+- 确认主要指标采用**原始 RGB 侧视推理入口**（`--input-mode rgb`，`eval_inputs_rgb` → 原始白底侧视 RGB，经部署同一 BiRefNet 生成 alpha 后进入共享预处理），而非只用缓存 RGBA；缓存 RGBA 仅作为训练入口一致性对照。输出与汇总中显式记录 `input_mode` 与 `input_path`。
+- 未重新渲染、未重新短训。
+
+## 10. 待办
 1. GPU5/6 空闲 → 全量评测（840 任务，约 3–4 h）→ 按对象配对 delta、中位数、改善比例、最大退化、失败数汇总。
 2. 若 M 稳定优于 pretrained 与 B（对象级中位 ΔF>0、多数对象改善、3 seed 一致、几何/失败无明显恶化）→ 推荐进入下一轮；否则如实报告未通过并分析原因。
 3. 更新 `agent_exchange/results/T002.md` 为 COMPLETE 或 BLOCKED。

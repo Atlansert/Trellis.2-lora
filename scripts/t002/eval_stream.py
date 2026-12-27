@@ -28,12 +28,19 @@ V=json.load(open(BASE/'diagnostics/t002_pairing_audit/validation_split_grouped.j
 VAL=sorted(V['val_ids']); SMALL=VAL[:12]
 MAN={r['no']:r for r in json.load(open(BASE/'training_data/t002_mix_conditions/manifest.json'))['records']}
 OUT=BASE/'diagnostics/t002_pairing_audit/eval_stream'; OUT.mkdir(parents=True,exist_ok=True)
-IDIR=BASE/'diagnostics/t002_pairing_audit/eval_inputs'; IDIR.mkdir(parents=True,exist_ok=True)
+IDIR_RGB=BASE/'diagnostics/t002_pairing_audit/eval_inputs_rgb'; IDIR_RGBA=BASE/'diagnostics/t002_pairing_audit/eval_inputs'
+IDIR_RGB.mkdir(parents=True,exist_ok=True); IDIR_RGBA.mkdir(parents=True,exist_ok=True)
 for no in VAL:
-    dst=IDIR/f'{no:03d}.png'; src=BASE/MAN[no]['real_rgba']
+    dst=IDIR_RGB/f'{no:03d}.png'; src=BASE/MAN[no]['side_path']
     if not dst.exists() or dst.resolve()!=src.resolve():
         if dst.exists() or dst.is_symlink(): dst.unlink()
         dst.symlink_to(src)
+    dst=IDIR_RGBA/f'{no:03d}.png'; src=BASE/MAN[no]['real_rgba']
+    if not dst.exists() or dst.resolve()!=src.resolve():
+        if dst.exists() or dst.is_symlink(): dst.unlink()
+        dst.symlink_to(src)
+INPUT_MODE='rgb'  # 'rgb' = original white-side RGB -> deployment BiRefNet at inference (primary); 'rgba' = cached RGBA
+def input_dir(): return IDIR_RGB if INPUT_MODE=='rgb' else IDIR_RGBA
 def weights(arm, step):
     if arm=='pretrained': return ''
     return str(BASE/f'results/t002_ss_{arm}_2500/ckpts/denoiser_ema0.9999_step{step:07d}.pt')
@@ -60,14 +67,16 @@ def iou(a,b):
     if a is None or b is None: return 0.0
     return float((a&b).sum()/max(1,(a|b).sum()))
 def job(args):
-    arm,step,seed,no,gpu,keep=args
-    d=OUT/'gen'/arm/f's{step}'/f'seed{seed}'/f'{no:03d}'; d.mkdir(parents=True,exist_ok=True)
+    arm,step,seed,no,gpu,keep,mode=args
+    d=OUT/'gen'/arm/f's{step}'/f'seed{seed}'/f'{no:03d}' if mode=='rgba' else OUT/'gen_rgb'/arm/f's{step}'/f'seed{seed}'/f'{no:03d}'
+    d.mkdir(parents=True,exist_ok=True)
     glb=d/f'{no:03d}.glb'; rp=d/'geo'/'results'/'first.json'; rowp=d/'row.json'
     if rowp.is_file():
         try: return json.loads(rowp.read_text())
         except Exception: pass
     if not (glb.is_file() and glb.stat().st_size>1_000_000):
-        cmd=[PY,str(INFER),'--image',str(IDIR/f'{no:03d}.png'),'--output-dir',str(d),
+        inp = (IDIR_RGB if mode=='rgb' else IDIR_RGBA)/f'{no:03d}.png'
+        cmd=[PY,str(INFER),'--image',str(inp),'--output-dir',str(d),
              '--ss-weight',weights(arm,step),'--shape-weight','','--seed',str(seed),'--device','cuda']
         env=dict(os.environ); env['CUDA_VISIBLE_DEVICES']=str(gpu)
         env['PYTORCH_CUDA_ALLOC_CONF']='expandable_segments:True'; env['OMP_NUM_THREADS']='4'
@@ -115,7 +124,7 @@ def job(args):
         ious=[v['silhouette_iou'] for v in s['views'] if v.get('status')=='ok']
         # 2D input silhouette consistency on side view
         gen_side=norm_mask(gd/'generated_side.png'); inp=norm_mask(BASE/MAN[no]['side_path'])
-        row={'arm':arm,'step':step,'seed':seed,'no':no,'F':float(g['fscore']),'CRel':float(g['chamfer_relative']),
+        row={'arm':arm,'step':step,'seed':seed,'no':no,'input_mode':mode,'input_path':str((IDIR_RGB if mode=='rgb' else IDIR_RGBA)/f'{no:03d}.png'),'F':float(g['fscore']),'CRel':float(g['chamfer_relative']),
              'IoU':float(np.mean(ious)) if ious else 0.0,
              'input_sil_iou':iou(gen_side,inp),'flipped_iou':iou(gen_side,np.fliplr(inp)),
              'aspect_gen':float(gex.max()/max(1e-6,gex.min())),'aspect_ref':float(ex.max()/max(1e-6,ex.min())),
@@ -130,11 +139,14 @@ def job(args):
     else:
         if glb.is_file(): glb.unlink()
     return row
-def run(stage, arms_steps, nos, seeds, workers=8, keep=False):
-    jobs=[(arm,step,seed,no,[5,6][i%2],keep) for i,(arm,step,seed,no) in enumerate(
+def run(stage, arms_steps, nos, seeds, workers=8, keep=False, gpus=None, mode='rgb'):
+    gpus = list(gpus) if gpus else [5,6]
+    global INPUT_MODE
+    INPUT_MODE = mode
+    jobs=[(arm,step,seed,no,gpus[i%len(gpus)],keep,mode) for i,(arm,step,seed,no) in enumerate(
         [(a,st,s,n) for (a,st) in arms_steps for s in seeds for n in nos])]
     rows=[]; lock=threading.Lock()
-    print(f'[{stage}] jobs={len(jobs)} workers={workers}',flush=True)
+    print(f'[{stage}] jobs={len(jobs)} workers={workers} gpus={gpus} input_mode={mode}',flush=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futs={pool.submit(job,j):j for j in jobs}
         for k,f in enumerate(as_completed(futs),1):
@@ -146,6 +158,8 @@ def run(stage, arms_steps, nos, seeds, workers=8, keep=False):
     # summarize
     errs=[r for r in rows if 'error' in r]; ok=[r for r in rows if 'error' not in r]
     summary={'stage':stage,'arms_steps':arms_steps,'seeds':seeds,'val_count':len(nos),'val_ids_sha256':V['val_ids_sha256'],
+             'gpus':gpus,'input_mode':mode,
+             'input_note':'rgb = original white-side RGB -> deployment BiRefNet at inference (primary); rgba = cached RGBA',
              'rows':ok,'errors':errs,'finished_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
     per={}
     for a,st in arms_steps:
@@ -178,9 +192,12 @@ def run(stage, arms_steps, nos, seeds, workers=8, keep=False):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--stage',choices=['small1250','full'],required=True)
     ap.add_argument('--workers',type=int,default=8)
+    ap.add_argument('--gpus',type=str,default='5,6',help='comma-separated free GPU ids; jobs dispatch only to these')
+    ap.add_argument('--input-mode',choices=['rgb','rgba'],default='rgb',help='rgb=original white-side RGB via BiRefNet at inference (primary); rgba=cached RGBA')
     a=ap.parse_args()
+    gpus=[int(x) for x in a.gpus.split(',') if x.strip()!='']
     if a.stage=='small1250':
-        run('small1250',[('A',1250),('B',1250),('M',1250)],SMALL,[42],a.workers,keep=True)
+        run('small1250',[('A',1250),('B',1250),('M',1250)],SMALL,[42],a.workers,keep=True,gpus=gpus,mode=a.input_mode)
     else:
         # selected checkpoint: 2500 for all arms (see small comparison); pretrained + A/B/M
-        run('full',[('pretrained',0),('A',2500),('B',2500),('M',2500)],VAL,SEEDS,a.workers,keep=False)
+        run('full',[('pretrained',0),('A',2500),('B',2500),('M',2500)],VAL,SEEDS,a.workers,keep=False,gpus=gpus,mode=a.input_mode)
