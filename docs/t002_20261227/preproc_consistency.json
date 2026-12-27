@@ -1,0 +1,125 @@
+{
+  "schema": "t002.preproc_consistency.v1",
+  "samples": [
+    {
+      "no": 1,
+      "orig_size": [
+        1928,
+        390
+      ],
+      "cached_size": [
+        1928,
+        390
+      ],
+      "bbox": [
+        291,
+        70,
+        1666,
+        314
+      ],
+      "crop_side": 1375,
+      "scale_to_1024": 0.5311,
+      "fg_frac": 0.3881,
+      "train_cond_sha16": "d985b63ab5d88fd9",
+      "infer_cond_sha16": "d478c1f3af817b71",
+      "mae": 0.00076,
+      "maxdiff": 0.3569
+    },
+    {
+      "no": 3,
+      "orig_size": [
+        1928,
+        390
+      ],
+      "cached_size": [
+        1928,
+        390
+      ],
+      "bbox": [
+        358,
+        70,
+        1596,
+        313
+      ],
+      "crop_side": 1238,
+      "scale_to_1024": 0.5311,
+      "fg_frac": 0.3415,
+      "train_cond_sha16": "f678fd0f03cb1391",
+      "infer_cond_sha16": "45cc8a4ecab2ce40",
+      "mae": 0.00058,
+      "maxdiff": 0.2431
+    },
+    {
+      "no": 5,
+      "orig_size": [
+        1928,
+        390
+      ],
+      "cached_size": [
+        1928,
+        390
+      ],
+      "bbox": [
+        284,
+        70,
+        1670,
+        313
+      ],
+      "crop_side": 1386,
+      "scale_to_1024": 0.5311,
+      "fg_frac": 0.3779,
+      "train_cond_sha16": "2f66c34e1e882d4d",
+      "infer_cond_sha16": "97ffccb033bfa42c",
+      "mae": 0.00872,
+      "maxdiff": 0.5843
+    },
+    {
+      "no": 6,
+      "orig_size": [
+        1928,
+        390
+      ],
+      "cached_size": [
+        1928,
+        390
+      ],
+      "bbox": [
+        267,
+        71,
+        1689,
+        314
+      ],
+      "crop_side": 1422,
+      "scale_to_1024": 0.5311,
+      "fg_frac": 0.3751,
+      "train_cond_sha16": "a08bfc45c65c1641",
+      "infer_cond_sha16": "1ac2a2e5b19f7cf4",
+      "mae": 0.00061,
+      "maxdiff": 0.2667
+    },
+    {
+      "no": 9,
+      "orig_size": [
+        1928,
+        390
+      ],
+      "cached_size": [
+        1928,
+        390
+      ],
+      "bbox": [
+        364,
+        71,
+        1590,
+        314
+      ],
+      "crop_side": 1226,
+      "scale_to_1024": 0.5311,
+      "fg_frac": 0.3214,
+      "train_cond_sha16": "e6cff97a32f61d31",
+      "infer_cond_sha16": "4a377cdc8392ef15",
+      "mae": 0.00102,
+      "maxdiff": 0.4392
+    }
+  ]
+}

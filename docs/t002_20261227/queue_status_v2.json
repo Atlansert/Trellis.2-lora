@@ -1,0 +1,30 @@
+{
+  "state": "eval_failed",
+  "started_at": "2026-12-27T06:37:42Z",
+  "arms": [
+    {
+      "arm": "A",
+      "rc": 0,
+      "output": "/data/lzx/TRELLIS.2/results/t002_ss_A_2500",
+      "log": "/data/lzx/TRELLIS.2/logs/t002_train_A.log"
+    },
+    {
+      "arm": "B",
+      "rc": 0,
+      "output": "/data/lzx/TRELLIS.2/results/t002_ss_B_2500",
+      "log": "/data/lzx/TRELLIS.2/logs/t002_train_B.log"
+    },
+    {
+      "arm": "M",
+      "rc": 0,
+      "output": "/data/lzx/TRELLIS.2/results/t002_ss_M_2500",
+      "log": "/data/lzx/TRELLIS.2/logs/t002_train_M.log"
+    }
+  ],
+  "eval": [],
+  "val_ids_sha256": "f99c370d10e18a3d4816215c8cacff118d6aec9ea6fcfb5076a291764558c46d",
+  "gpu": 5,
+  "smoke10_rc": 0,
+  "eval_rc": 1,
+  "finished_at": "2026-12-27T09:08:12Z"
+}

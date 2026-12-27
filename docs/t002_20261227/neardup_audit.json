@@ -1,0 +1,18 @@
+{
+  "schema": "t002.split_neardup_audit.v1",
+  "val_ids_sha256": "f99c370d10e18a3d4816215c8cacff118d6aec9ea6fcfb5076a291764558c46d",
+  "val_count": 60,
+  "thumbs_l2_thresholds": {
+    "0.55": 0,
+    "1.0": 1,
+    "2.0": 7243,
+    "3.0": 84727,
+    "5.0": 265061
+  },
+  "silhouette_iou_thresholds": {
+    "0.95": 36057,
+    "0.98": 6967,
+    "0.99": 1312
+  },
+  "note": "car type/model labels are not available for 001..810 in project metadata; validation split is random-object (not car-family-held-out)."
+}
