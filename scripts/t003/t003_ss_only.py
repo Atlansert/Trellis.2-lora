@@ -19,6 +19,7 @@ import torch
 BASE = Path('/data/lzx/TRELLIS.2')
 PKG = BASE / 'infer_package'
 sys.path.insert(0, str(PKG)); sys.path.insert(0, str(PKG / 'scripts')); sys.path.insert(0, str(BASE))
+os.chdir(PKG)  # relative model paths in pipeline.json (models/dinov3, checkpoints/...) resolve from infer_package
 from trellis2.pipelines import Trellis2ImageTo3DPipeline
 from trellis2.modules.lora import apply_lora_to_linear_layers, LoRALinear
 from trellis2.utils.image_preprocessing import prepare_condition_image
@@ -192,6 +193,48 @@ def main():
     recipe = resolve_shape_recipe(PKG, '')
     pipe = Trellis2ImageTo3DPipeline.from_pretrained(str(PKG / 'checkpoints'))
     pipe.to(torch.device(a.device if a.device == 'cpu' else f'cuda:{a.gpu}'))
+    if a.device == 'cpu' and getattr(pipe, 'image_cond_model', None) is not None:
+        # DinoV3FeatureExtractor.__call__ hardcodes .cuda(); CPU smoke uses same math on CPU
+        from trellis2.modules.image_feature_extractor import DinoV3FeatureExtractor
+        class _CpuDino(DinoV3FeatureExtractor):
+            def to(self, *a, **k): self.model.to('cpu'); return self
+            def cpu(self, *a, **k): self.model.to('cpu'); return self
+            def cuda(self, *a, **k): return self
+            @torch.no_grad()
+            def __call__(self, image):
+                if isinstance(image, torch.Tensor):
+                    t = image
+                elif isinstance(image, list):
+                    from PIL import Image as _I
+                    ims = [i.resize((self.image_size, self.image_size), _I.LANCZOS) for i in image]
+                    ims = [np.array(i.convert('RGB')).astype(np.float32) / 255 for i in ims]
+                    t = torch.stack([torch.from_numpy(x).permute(2, 0, 1).float() for x in ims])
+                else:
+                    raise ValueError(type(image))
+                t = self.transform(t)
+                return self.extract_features(t)
+        pipe.image_cond_model = _CpuDino(pipe.image_cond_model.model_name, image_size=pipe.image_cond_model.image_size)
+    if a.device == 'cpu' and pipe.rembg_model is not None:
+        # BiRefNet.__call__ hardcodes .to('cuda'); for CPU smoke provide same math on CPU
+        class _CpuRembg:
+            def __init__(self, inner):
+                self.inner = inner
+            def to(self, *a, **k): return self
+            def cpu(self, *a, **k): return self
+            def cuda(self, *a, **k): return self
+            def __call__(self, image):
+                import torch as T
+                from torchvision import transforms as _tv
+                size = image.size
+                x = self.inner.transform_image(image).unsqueeze(0).to('cpu')
+                with T.no_grad():
+                    preds = self.inner.model.to('cpu')(x)[-1].sigmoid().cpu()
+                pred = preds[0].squeeze()
+                pil = _tv.ToPILImage()(pred)
+                mask = pil.resize(size)
+                out = image.copy(); out.putalpha(mask)
+                return out
+        pipe.rembg_model = _CpuRembg(pipe.rembg_model)
     pipe._shape_normalization = recipe['normalization']
     pipe.low_vram = True
     ss_model = pipe.models['sparse_structure_flow_model']
@@ -199,7 +242,6 @@ def main():
     # build task list: (cond, no, seed, mode)
     tasks = []
     for cond in CONDITIONS:
-        if a.only and cond not in a.only.split(','): continue
         for no in OBJ_IDS:
             for seed in SEEDS:
                 tasks.append((cond, no, seed, 'rgb'))
@@ -215,6 +257,9 @@ def main():
     for cond in FAULT_CONDS:
         for no in FAULT_IDS:
             tasks.append((cond, no, 42, 'rgb'))
+    if a.only:
+        allowed = set(a.only.split(','))
+        tasks = [t for t in tasks if t[0] in allowed or (t[0].endswith('_000') and t[0].rsplit('_', 1)[0] in allowed)]
     if a.smoke:
         tasks = [t for t in tasks if t[0] in ('clean', 'M2500_100', 'M2500_000') and t[1] in (VAL_IDS[0],) and t[2] == 42]
     todo = [t for t in tasks if not run_done(*t)][:a.max_runs]
