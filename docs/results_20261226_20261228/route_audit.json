@@ -1,0 +1,170 @@
+{
+  "schema": "t002.route_audit.v1",
+  "arms": {
+    "A": "training_data/meshy_train_prepared_810_leftcanon/renders_cond (plain)",
+    "B": "training_data/meshy_studio512_c (C studio -20%)",
+    "M": "50% real_rgba + 25% C side_270 + 25% C other"
+  },
+  "rows": [
+    {
+      "no": 1,
+      "yaw": 270,
+      "A": {
+        "src_sha16": "87e6ea7cab3fa2ae",
+        "cond_sha16": "9a19a75a9e64852f"
+      },
+      "B": {
+        "src_sha16": "60ef7a62cb8283c7",
+        "cond_sha16": "cc04fa2f5c0af320"
+      },
+      "M": {
+        "src_sha16": "60ef7a62cb8283c7",
+        "cond_sha16": "cc04fa2f5c0af320"
+      }
+    },
+    {
+      "no": 1,
+      "yaw": 45,
+      "A": {
+        "src_sha16": "f8d83e9f7b867d2d",
+        "cond_sha16": "95d667d4e15e0477"
+      },
+      "B": {
+        "src_sha16": "5b96b2d04a559a2b",
+        "cond_sha16": "fba4de52dfa641f4"
+      },
+      "M": {
+        "src_sha16": "5b96b2d04a559a2b",
+        "cond_sha16": "fba4de52dfa641f4"
+      }
+    },
+    {
+      "no": 3,
+      "yaw": 270,
+      "A": {
+        "src_sha16": "36d9857806a152f0",
+        "cond_sha16": "6064b3dc1e67d5b6"
+      },
+      "B": {
+        "src_sha16": "da4ffaafbc3aae40",
+        "cond_sha16": "c75489f9d7b6aa1f"
+      },
+      "M": {
+        "src_sha16": "da4ffaafbc3aae40",
+        "cond_sha16": "c75489f9d7b6aa1f"
+      }
+    },
+    {
+      "no": 3,
+      "yaw": 45,
+      "A": {
+        "src_sha16": "b8672df9568505d9",
+        "cond_sha16": "454ca33c098b7f84"
+      },
+      "B": {
+        "src_sha16": "bc683590a76d5a3e",
+        "cond_sha16": "5015ef9f89fa8876"
+      },
+      "M": {
+        "src_sha16": "bc683590a76d5a3e",
+        "cond_sha16": "5015ef9f89fa8876"
+      }
+    },
+    {
+      "no": 5,
+      "yaw": 270,
+      "A": {
+        "src_sha16": "ba28c5b43c01b2b6",
+        "cond_sha16": "6067ce0eadf22401"
+      },
+      "B": {
+        "src_sha16": "49ba7eb0ef8ec2fc",
+        "cond_sha16": "d85fe03bfad883f9"
+      },
+      "M": {
+        "src_sha16": "49ba7eb0ef8ec2fc",
+        "cond_sha16": "d85fe03bfad883f9"
+      }
+    },
+    {
+      "no": 5,
+      "yaw": 45,
+      "A": {
+        "src_sha16": "a6472425aec633e7",
+        "cond_sha16": "54ad0e509ad228a6"
+      },
+      "B": {
+        "src_sha16": "dbfcb046715cc6be",
+        "cond_sha16": "b2535672c723e60f"
+      },
+      "M": {
+        "src_sha16": "dbfcb046715cc6be",
+        "cond_sha16": "b2535672c723e60f"
+      }
+    },
+    {
+      "no": 6,
+      "yaw": 270,
+      "A": {
+        "src_sha16": "44de8beeda0b274c",
+        "cond_sha16": "a7a61e4dd54aee71"
+      },
+      "B": {
+        "src_sha16": "f378b1e75624816b",
+        "cond_sha16": "4ddbc61697c0210c"
+      },
+      "M": {
+        "src_sha16": "f378b1e75624816b",
+        "cond_sha16": "4ddbc61697c0210c"
+      }
+    },
+    {
+      "no": 6,
+      "yaw": 45,
+      "A": {
+        "src_sha16": "f4cf8bf10113c5c6",
+        "cond_sha16": "9bb00e5b090d6771"
+      },
+      "B": {
+        "src_sha16": "968b0ab1ca13dc7e",
+        "cond_sha16": "80e7cc36c69b8620"
+      },
+      "M": {
+        "src_sha16": "968b0ab1ca13dc7e",
+        "cond_sha16": "80e7cc36c69b8620"
+      }
+    },
+    {
+      "no": 9,
+      "yaw": 270,
+      "A": {
+        "src_sha16": "9faabec9717c6f49",
+        "cond_sha16": "90245b9e29add8df"
+      },
+      "B": {
+        "src_sha16": "8bb2577227a0d7fe",
+        "cond_sha16": "8aae72e637e28ceb"
+      },
+      "M": {
+        "src_sha16": "8bb2577227a0d7fe",
+        "cond_sha16": "8aae72e637e28ceb"
+      }
+    },
+    {
+      "no": 9,
+      "yaw": 45,
+      "A": {
+        "src_sha16": "093b34db8b95da3f",
+        "cond_sha16": "4f70f1ada6331dc5"
+      },
+      "B": {
+        "src_sha16": "071dbd6a9bd51b39",
+        "cond_sha16": "8393860704f5fa25"
+      },
+      "M": {
+        "src_sha16": "071dbd6a9bd51b39",
+        "cond_sha16": "8393860704f5fa25"
+      }
+    }
+  ]
+}

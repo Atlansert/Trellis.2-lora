@@ -1,0 +1,42 @@
+[
+  {
+    "no": 1,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "fg": 291828,
+    "orig_rgb_preserved": true,
+    "cond_sha16": "d985b63ab5d88fd9"
+  },
+  {
+    "no": 3,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "fg": 256804,
+    "orig_rgb_preserved": true,
+    "cond_sha16": "f678fd0f03cb1391"
+  },
+  {
+    "no": 5,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "fg": 284182,
+    "orig_rgb_preserved": true,
+    "cond_sha16": "2f66c34e1e882d4d"
+  },
+  {
+    "no": 6,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "fg": 282049,
+    "orig_rgb_preserved": true,
+    "cond_sha16": "a08bfc45c65c1641"
+  },
+  {
+    "no": 9,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "fg": 241630,
+    "orig_rgb_preserved": true,
+    "cond_sha16": "e6cff97a32f61d31"
+  }
+]

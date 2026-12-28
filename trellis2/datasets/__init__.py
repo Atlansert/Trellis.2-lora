@@ -18,6 +18,7 @@ __attributes = {
     'TextConditionedSparseStructureLatent': 'sparse_structure_latent',
     'ImageConditionedSparseStructureLatent': 'sparse_structure_latent',
     'ImageConditionedSparseStructureLatentViews': 'sparse_structure_latent_views',
+    'ImageConditionedT002MixSSViews': 't002_mix_ss_views',
     
     'SLat': 'structured_latent',
     'ImageConditionedSLat': 'structured_latent',
