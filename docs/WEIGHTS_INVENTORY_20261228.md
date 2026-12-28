@@ -1,5 +1,7 @@
 # 权重文件清单（2026-12-28）
 
+> **2026-12-28 清理更新**：已按用户批准删除「旧 meshy」与「旧官方 LoRA」共 9 个目录（约 406G）：`meshy_train_810_leftcanon_ss_lora8_30k`、`meshy_train_810_ss_lora8_20k`、`meshy_train_canon8_dinov3_lora8_20k_v2`、`meshy_train_canon8_dinov3_lora8_20k`、`meshy_train_side2_dinov3_lora8_lr3e5_2500`、`official_lora_ss_r32_30k`、`official_lora_ss_r64_30k`、`official_lora_ss_r64_40k`、`official_lora_ss_r96_40k`。DINOv2 错配线按用户要求保留。详见 `diagnostics/cleanup_20261228/deletion_manifest.json`。
+
 用于清理决策。所有路径相对 `/data/lzx/TRELLIS.2/`；`results/` 是符号链接到 `/data/TRELLIS.2/results`。
 每个 `results/<run>/` 含：`config.json`、`command.txt`、`log.txt`、`ckpts/denoiser_ema0.9999_step*.pt`（EMA 权重）、`ckpts/denoiser_step*.pt`（非 EMA）、`ckpts/misc_step*.pt`（优化器等）、`complete_step*.json`、`samples/`、`tb_logs/`。
 
