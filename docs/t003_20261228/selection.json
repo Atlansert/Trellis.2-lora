@@ -1,0 +1,41 @@
+{
+  "seed": 20261228,
+  "val_ids": [
+    7,
+    13,
+    19,
+    36,
+    57,
+    82,
+    91,
+    111,
+    237,
+    265,
+    399,
+    540
+  ],
+  "val_count": 12,
+  "val_ids_sha256": "7497469248da0940bd8620050d14f122df0af6b7ea16f4ff7fa72eeb46ecb64c",
+  "train_ids": [
+    95,
+    100,
+    365,
+    411,
+    722,
+    805
+  ],
+  "train_ids_sha256": "74115dec3b0a5de7832b54fdb1cb4286105ce87f3ef6d3b935ab3308e2d40a93",
+  "method": "val: round-robin across all 6 near-dup groups (shuffled group order, deterministic seed 20261228) -> spans all groups; train: uniform without replacement excluding 494/695/800",
+  "domain_diag_ids": [
+    7,
+    13,
+    19,
+    36,
+    57,
+    82
+  ],
+  "fault_ids": [
+    769,
+    576
+  ]
+}

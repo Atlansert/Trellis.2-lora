@@ -1,0 +1,413 @@
+{
+  "t002_artifacts": {
+    "A": {
+      "config_sha16": "51caa53929e3506a",
+      "ckpts": [
+        {
+          "name": "denoiser_ema0.9999_step0001250.pt",
+          "size": 2638329127,
+          "sha16": "2d1ecc2d1451a1cf"
+        },
+        {
+          "name": "denoiser_ema0.9999_step0002500.pt",
+          "size": 2638329127,
+          "sha16": "83463989a2493089"
+        }
+      ],
+      "log_lines": 2500,
+      "trainer": {
+        "max_steps": 2500,
+        "lr": 3e-05,
+        "p_uncond": 0.1,
+        "batch": 4,
+        "batch_split": 2
+      },
+      "dataset": {
+        "name": "ImageConditionedT002MixSSViews",
+        "arm": "A",
+        "split": "train",
+        "render_root": "./training_data/meshy_train_prepared_810_leftcanon/renders_cond",
+        "seed": 42
+      },
+      "lora": {
+        "enabled": true,
+        "models": [
+          "denoiser"
+        ],
+        "rank": 8,
+        "alpha": 8.0,
+        "dropout": 0.0,
+        "targets": [
+          "self_attn.to_qkv",
+          "self_attn.to_out",
+          "cross_attn.to_q",
+          "cross_attn.to_kv",
+          "cross_attn.to_out"
+        ]
+      }
+    },
+    "B": {
+      "config_sha16": "f0c57b969f80232f",
+      "ckpts": [
+        {
+          "name": "denoiser_ema0.9999_step0001250.pt",
+          "size": 2638329127,
+          "sha16": "f6367867a4496eb2"
+        },
+        {
+          "name": "denoiser_ema0.9999_step0002500.pt",
+          "size": 2638329127,
+          "sha16": "cebd6b96b6945ed3"
+        }
+      ],
+      "log_lines": 2500,
+      "trainer": {
+        "max_steps": 2500,
+        "lr": 3e-05,
+        "p_uncond": 0.1,
+        "batch": 4,
+        "batch_split": 2
+      },
+      "dataset": {
+        "name": "ImageConditionedT002MixSSViews",
+        "arm": "B",
+        "split": "train",
+        "render_root": "./training_data/meshy_studio512_c",
+        "seed": 42
+      },
+      "lora": {
+        "enabled": true,
+        "models": [
+          "denoiser"
+        ],
+        "rank": 8,
+        "alpha": 8.0,
+        "dropout": 0.0,
+        "targets": [
+          "self_attn.to_qkv",
+          "self_attn.to_out",
+          "cross_attn.to_q",
+          "cross_attn.to_kv",
+          "cross_attn.to_out"
+        ]
+      }
+    },
+    "M": {
+      "config_sha16": "2b43ef7b2f0f359b",
+      "ckpts": [
+        {
+          "name": "denoiser_ema0.9999_step0001250.pt",
+          "size": 2638329127,
+          "sha16": "e61fcc13c11e3178"
+        },
+        {
+          "name": "denoiser_ema0.9999_step0002500.pt",
+          "size": 2638329127,
+          "sha16": "df462ace984cb393"
+        }
+      ],
+      "log_lines": 2500,
+      "trainer": {
+        "max_steps": 2500,
+        "lr": 3e-05,
+        "p_uncond": 0.1,
+        "batch": 4,
+        "batch_split": 2
+      },
+      "dataset": {
+        "name": "ImageConditionedT002MixSSViews",
+        "arm": "M",
+        "split": "train",
+        "render_root": "./training_data/meshy_studio512_c",
+        "seed": 42
+      },
+      "lora": {
+        "enabled": true,
+        "models": [
+          "denoiser"
+        ],
+        "rank": 8,
+        "alpha": 8.0,
+        "dropout": 0.0,
+        "targets": [
+          "self_attn.to_qkv",
+          "self_attn.to_out",
+          "cross_attn.to_q",
+          "cross_attn.to_kv",
+          "cross_attn.to_out"
+        ]
+      }
+    }
+  },
+  "t002_audit_files": {
+    "validation_split_grouped.json": {
+      "exists": true,
+      "sha16": "3532ce522fff99fb"
+    },
+    "pairing_audit.json": {
+      "exists": true,
+      "sha16": "8d554206d72d7116"
+    },
+    "stage1_integrity.json": {
+      "exists": true,
+      "sha16": "af8f2a32572f455a"
+    }
+  },
+  "t002_mix_manifest": {
+    "exists": true,
+    "sha16": "9e6ed5a641458f2e"
+  },
+  "eval_infer_stats": {
+    "n_records": 1752,
+    "ss_coords_min": 438,
+    "ss_coords_max": 1362,
+    "ss_coords_mean": 796.8,
+    "sec_mean": 166.7,
+    "sec_median": 159.1,
+    "shape_resolutions": [
+      1536
+    ]
+  },
+  "paired_bootstrap": {
+    "A": {
+      "median": -0.005255495448301034,
+      "mean": -0.004235866007527353,
+      "ci95_median": [
+        -0.013566350234780644,
+        0.005227609061248861
+      ],
+      "improved_frac": 0.44285714285714284,
+      "n": 70,
+      "max_reg": -0.14913109102439737,
+      "max_gain": 0.14671365327136815,
+      "per_seed_mean_delta": [
+        0.002991687899051646,
+        -0.0017843676226026053,
+        0.0010074352668698041
+      ]
+    },
+    "B": {
+      "median": -0.0011535929016558144,
+      "mean": 0.0006863618766460942,
+      "ci95_median": [
+        -0.013450687339231104,
+        0.007572475158399095
+      ],
+      "improved_frac": 0.4857142857142857,
+      "n": 70,
+      "max_reg": -0.23305071818433953,
+      "max_gain": 0.26373935462584097,
+      "per_seed_mean_delta": [
+        -0.001356408431093332,
+        -0.005048594446944952,
+        0.0074555149780877435
+      ]
+    },
+    "M": {
+      "median": -0.009074862274752099,
+      "mean": -0.01086765308944059,
+      "ci95_median": [
+        -0.01955641842975861,
+        0.0032214105253881575
+      ],
+      "improved_frac": 0.42857142857142855,
+      "n": 70,
+      "max_reg": -0.24662518516601967,
+      "max_gain": 0.14532979581247163,
+      "per_seed_mean_delta": [
+        -0.004135880534364616,
+        0.0016181508253499835,
+        -0.013596252012179183
+      ]
+    }
+  },
+  "M_vs_B": {
+    "median": -0.002918958784429271,
+    "mean": -0.011554014966086684,
+    "ci95_median": [
+      -0.010640589936935674,
+      0.004951770825325941
+    ],
+    "improved_frac": 0.4857142857142857,
+    "n": 70
+  },
+  "extremes": {
+    "A": {
+      "worst3": [
+        [
+          -0.1491,
+          576
+        ],
+        [
+          -0.1259,
+          798
+        ],
+        [
+          -0.1243,
+          309
+        ]
+      ],
+      "best3": [
+        [
+          0.1118,
+          523
+        ],
+        [
+          0.1389,
+          773
+        ],
+        [
+          0.1467,
+          234
+        ]
+      ]
+    },
+    "B": {
+      "worst3": [
+        [
+          -0.2331,
+          769
+        ],
+        [
+          -0.1122,
+          734
+        ],
+        [
+          -0.0906,
+          798
+        ]
+      ],
+      "best3": [
+        [
+          0.1435,
+          234
+        ],
+        [
+          0.223,
+          408
+        ],
+        [
+          0.2637,
+          773
+        ]
+      ]
+    },
+    "M": {
+      "worst3": [
+        [
+          -0.2466,
+          769
+        ],
+        [
+          -0.1411,
+          372
+        ],
+        [
+          -0.134,
+          576
+        ]
+      ],
+      "best3": [
+        [
+          0.0898,
+          533
+        ],
+        [
+          0.1201,
+          82
+        ],
+        [
+          0.1453,
+          234
+        ]
+      ]
+    }
+  },
+  "ss_loader_audit": {
+    "legacy_pt_contains_base": true,
+    "n_keys": 940,
+    "n_lora_keys": 300,
+    "n_base_keys": 640,
+    "base_tensors_identical_to_clean_pretrained": true,
+    "max_abs_diff_vs_clean": 0.0,
+    "clean_pretrained_file": "checkpoints/ckpts/ss_flow_img_dit_1_3B_64_bf16.safetensors",
+    "loader": "infer_package/scripts/inference.py: load_legacy_ss -> apply_lora_to_linear_layers(alpha) + validate_lora + checked_load",
+    "scale_formula": "LoRALinear.scale = alpha / rank",
+    "alpha_override": "CLI --alpha maps to LoRALinear.scale; rank=8 -> alpha 2/4/8 => scale 0.25/0.5/1.0",
+    "finding": "validate_lora rejects alpha<=0 (raises ValueError), so CLI --alpha 0 cannot be used for parity; parity must use a dedicated path (LoRA layers present with zero lora_up / base-only load)"
+  },
+  "entrypoint_audit": {
+    "input": "original white-side RGB -> BiRefNet (models/rmbg) -> foreground_square_v1 (alpha 0.8, max 1024, crop 1.0, premultiply black)",
+    "dino": "DINOv3 models/dinov3, image_size 512 (SS cond) / 1024 (shape/tex)",
+    "ss": "SS flow 16^3 latent, 32 grid, 12 steps, sampler FlowEulerGuidanceIntervalSampler guidance 7.5/rescale 0.7",
+    "decoder": "ss_dec_conv3d_16l8_fp16: latent (8,16,16,16) -> channels [512,128,32] with 2 upsamples -> 64^3 -> >0 -> max_pool3d to 32^3",
+    "shape": "pretrained shape cascade 512->1536 (explicit --shape-weight \"\"), 12 steps",
+    "texture": "fixed infer_package/adapters/tex_r8_s5000.safetensors, 12 steps",
+    "export": "to_glb_v2 remesh=True band=2 project=0.95 cleanup=True decimation 1e6 taubin 18, texture 4096",
+    "no_default_old_adapters": "T003 must pass --ss-weight explicitly and --shape-weight \"\" (verified T002 eval commands used --shape-weight \"\" and explicit --ss-weight)"
+  },
+  "reference_occupancy_plan": {
+    "source": "canonical SS latent mean (8,16,16,16) per object (training_data/meshy_train_prepared_810_leftcanon/ss_latents_canon/<sha>.npz)",
+    "decode": "same ss_dec_conv3d_16l8_fp16 decoder > 0 then max_pool3d to 32^3 (same as sample_sparse_structure)",
+    "needs": "fp16 conv3d decoder: run on GPU when available (CPU fp16 conv3d may be unsupported); decoder weights local infer_package/checkpoints/ss_dec_conv3d_16l8_fp16.safetensors",
+    "axis": "raw axes (depth, length, up) = (index0, index1, index2); canonical latent length axis = index1",
+    "metrics": "IoU/precision/recall, occupied count relative error, connected components, max component fraction; canonical-frame raw + pre-declared rigid-rotation aligned (no per-axis scaling)"
+  },
+  "resources": {
+    "gpu5_6": "busy with VLLM/Ray workers at 2026-12-28 18:25 CST (~88 GB, 100% util, PID 1320404/1320405/1322673/1322714); GPU0-4/7 occupied by services; no free GPU now",
+    "disk_free": "619G free (91% used)",
+    "throughput_from_t002": {
+      "full_pipeline_sec_median": 159.1,
+      "ss_coords_mean": 796.8,
+      "shape_resolution": [
+        1536
+      ]
+    },
+    "budget": {
+      "stage2_ss_only": "486 main (9 model conditions x 18 objects x 3 seeds) + 6 parity + 18 domain (C studio RGBA, 6 val x 3 conditions x seed42) + 4 fault (769/576 clean vs M@1.0 seed42) = 514 SS-only runs (cap 514)",
+      "stage3_mesh": "12 val x 3 seeds x 3 arms (clean, A2500, M candidate) = 108 + 6 train x 3 seeds x 2 (clean, M candidate) = 36 => 144 full mesh runs (cap 144)",
+      "time_est": "SS-only: model load ~60-90 s/process; batched SS-only sampling+decode ~3-8 s/run -> 514 runs ~40-90 min on 1 GPU; mesh: ~150 s/run -> 144 runs ~6 h on 1 GPU or ~3 h on 2 GPUs (reuse saved SS coords where possible)"
+    },
+    "selection": {
+      "seed": 20261228,
+      "val_ids": [
+        7,
+        13,
+        19,
+        36,
+        57,
+        82,
+        91,
+        111,
+        237,
+        265,
+        399,
+        540
+      ],
+      "val_count": 12,
+      "val_ids_sha256": "7497469248da0940bd8620050d14f122df0af6b7ea16f4ff7fa72eeb46ecb64c",
+      "train_ids": [
+        95,
+        100,
+        365,
+        411,
+        722,
+        805
+      ],
+      "train_ids_sha256": "74115dec3b0a5de7832b54fdb1cb4286105ce87f3ef6d3b935ab3308e2d40a93",
+      "method": "val: round-robin across all 6 near-dup groups (shuffled group order, deterministic seed 20261228) -> spans all groups; train: uniform without replacement excluding 494/695/800",
+      "domain_diag_ids": [
+        7,
+        13,
+        19,
+        36,
+        57,
+        82
+      ],
+      "fault_ids": [
+        769,
+        576
+      ]
+    }
+  }
+}
