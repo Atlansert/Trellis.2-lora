@@ -70,7 +70,10 @@ def job(args):
     arm,step,seed,no,gpu,keep,mode=args
     d=OUT/'gen'/arm/f's{step}'/f'seed{seed}'/f'{no:03d}' if mode=='rgba' else OUT/'gen_rgb'/arm/f's{step}'/f'seed{seed}'/f'{no:03d}'
     d.mkdir(parents=True,exist_ok=True)
-    glb=d/f'{no:03d}.glb'; rp=d/'geo'/'results'/'first.json'; rowp=d/'row.json'
+    # inference.py resolves the input symlink, so the output GLB is named <resolved-stem>.glb (e.g. 618_side.glb)
+    glbs=[g for g in sorted(d.glob('*.glb')) if g.stat().st_size>1_000_000]
+    glb=glbs[0] if glbs else d/f'{no:03d}.glb'
+    rp=d/'geo'/'results'/'first.json'; rowp=d/'row.json'
     if rowp.is_file():
         try: return json.loads(rowp.read_text())
         except Exception: pass
@@ -84,6 +87,8 @@ def job(args):
         with lf.open('w') as f:
             f.write('CMD: '+' '.join(cmd)+'\n'); f.flush()
             p=subprocess.run(cmd,cwd=str(BASE),env=env,stdout=f,stderr=subprocess.STDOUT)
+        glbs=[g for g in sorted(d.glob('*.glb')) if g.stat().st_size>1_000_000]
+        glb=glbs[0] if glbs else d/f'{no:03d}.glb'
         if p.returncode!=0 or not glb.is_file() or glb.stat().st_size<1_000_000:
             return {'arm':arm,'step':step,'seed':seed,'no':no,'error':f'infer_fail(rc={p.returncode})'}
     # geometry eval
