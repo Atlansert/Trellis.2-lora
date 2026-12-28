@@ -40,7 +40,7 @@ DOMAIN_IDS = SEL['domain_diag_ids']
 FAULT_IDS = SEL['fault_ids']
 SEEDS = [42, 123, 2026]
 MAN = {r['no']: r for r in json.load(open(BASE / 'training_data/t002_mix_conditions/manifest.json'))['records']}
-CKPT = {a: BASE / f'results/t002_ss_{a}_2500/ckpts/denoiser_ema0.9999_step{s:07d}.pt'
+CKPT = {(a, s): BASE / f'results/t002_ss_{a}_2500/ckpts/denoiser_ema0.9999_step{s:07d}.pt'
         for a in ['A', 'B', 'M'] for s in [1250, 2500]}
 # condition name -> (ckpt key or None, scale)
 CONDITIONS = {

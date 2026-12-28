@@ -9,7 +9,7 @@ BASE = Path('/data/lzx/TRELLIS.2'); PY = '/home/test/miniconda3/envs/trellis2/bi
 LOG = BASE / 'logs/t003_ss_queue.log'
 UUID = {5: 'GPU-b865f7aa-edd9-73ee-5459-c403bf566099', 6: 'GPU-ffcceefb-f88c-e5d7-719b-9c72c7785301'}
 G1 = 'clean,A2500,B2500'
-G2 = 'M1250_025,M1250_050,M1250_100,M2500_025,M2500_050,M2500_100'
+G2 = 'M1250_025,M1250_050,M1250_100,M2500_025,M2500_050,M2500_100,M1250_000,M2500_000'
 
 def log(m):
     with LOG.open('a') as f: f.write(time.strftime('%F %T') + ' ' + str(m) + '\n')
