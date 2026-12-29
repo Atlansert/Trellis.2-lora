@@ -355,10 +355,11 @@ def main():
         m = metrics(occ, ref, no, mode)
         k = run_key(cond, no, seed, mode)
         np.savez_compressed(COORD_DIR / (k + '.npz'), coords=coords, occ=occ)
-        if cond in CONDITIONS:
+        if cond.endswith('_000'):
+            ckey, sc = ('M', 1250 if '1250' in cond else 2500), 0.0
+            ckpt_str = str(CKPT[ckey])
+        elif cond in CONDITIONS:
             ckey, sc = CONDITIONS[cond]; ckpt_str = str(CKPT[ckey]) if ckey else None
-        elif cond.endswith('_000'):
-            ckey, sc = ('M', 1250 if '1250' in cond else 2500); ckpt_str = str(CKPT[ckey])
         else:
             ckey, sc, ckpt_str = None, 0.0, None
         meta = {'condition': cond, 'object': no, 'seed': seed, 'input_mode': mode,
