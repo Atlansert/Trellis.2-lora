@@ -303,8 +303,11 @@ def main():
             key, scale = CONDITIONS[cond]
         ckpt = CKPT[key]
         st = torch.load(ckpt, map_location='cpu', weights_only=True, mmap=True)
-        # strict adapter validation (150 layers, keys/targets/shapes) against declared rank/alpha
-        validate_lora(ss_model, lora_info['replaced'], st, 8, 8.0 * scale if scale > 0 else 8.0, 0.0)
+        # reset runtime alpha/scale to the training values before strict adapter validation
+        for m_ in ss_model.modules():
+            if isinstance(m_, LoRALinear):
+                m_.alpha = 8.0; m_.scale = 1.0
+        validate_lora(ss_model, lora_info['replaced'], st, 8, 8.0, 0.0)  # declared training rank/alpha
         lora_state = {k: v for k, v in st.items() if 'lora_' in k}
         sd = ss_model.state_dict()
         missing = [k for k in lora_state if k not in sd]
@@ -313,6 +316,7 @@ def main():
         n = 0
         for m in ss_model.modules():
             if isinstance(m, LoRALinear):
+                m.alpha = 8.0 * scale if scale > 0 else 8.0
                 m.scale = float(scale) if scale > 0 else 0.0
                 n += 1
         if scale == 0.0:
