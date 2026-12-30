@@ -1,0 +1,22 @@
+{
+  "expected_keys": 512,
+  "found_keys": 512,
+  "missing": [],
+  "extra": [],
+  "coord_issues": [],
+  "coord_issue_count": 0,
+  "code_hash_counts": {
+    "47867177ec792194": 177,
+    "2b45b412e2b71c5e": 225,
+    "437982c6714432a4": 108,
+    "08da5080181bcc49": 1,
+    "3fe689901a30882a": 1
+  },
+  "scale_or_weight_issues": [],
+  "scale_or_weight_issue_count": 0,
+  "t002_ss_coords_matches": {
+    "match": 144,
+    "total": 144,
+    "mismatch": []
+  }
+}

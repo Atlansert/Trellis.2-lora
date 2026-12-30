@@ -1,0 +1,61 @@
+{
+  "pairs": [
+    {
+      "object": 7,
+      "condition": "M1250_000",
+      "seed": 42,
+      "exact_equal_coords": true,
+      "exact_equal_sorted": true,
+      "n_coords_a": 886,
+      "n_coords_b": 886,
+      "symdiff_rows": 0,
+      "sha256_a": "65bb6b9190885fec489e5305e07301e0fa21e3141dd9b5b69a3d48022d434e58",
+      "sha256_b": "65bb6b9190885fec489e5305e07301e0fa21e3141dd9b5b69a3d48022d434e58",
+      "occ_exact_equal": true,
+      "occ_symdiff": 0
+    },
+    {
+      "object": 7,
+      "condition": "M2500_000",
+      "seed": 42,
+      "exact_equal_coords": true,
+      "exact_equal_sorted": true,
+      "n_coords_a": 886,
+      "n_coords_b": 886,
+      "symdiff_rows": 0,
+      "sha256_a": "65bb6b9190885fec489e5305e07301e0fa21e3141dd9b5b69a3d48022d434e58",
+      "sha256_b": "65bb6b9190885fec489e5305e07301e0fa21e3141dd9b5b69a3d48022d434e58",
+      "occ_exact_equal": true,
+      "occ_symdiff": 0
+    },
+    {
+      "object": 13,
+      "condition": "M1250_000",
+      "seed": 42,
+      "exact_equal_coords": true,
+      "exact_equal_sorted": true,
+      "n_coords_a": 964,
+      "n_coords_b": 964,
+      "symdiff_rows": 0,
+      "sha256_a": "47560d457bc0ea023be9559236b4d16d8b65e246236281f6d6a37303a0d655d2",
+      "sha256_b": "47560d457bc0ea023be9559236b4d16d8b65e246236281f6d6a37303a0d655d2",
+      "occ_exact_equal": true,
+      "occ_symdiff": 0
+    },
+    {
+      "object": 13,
+      "condition": "M2500_000",
+      "seed": 42,
+      "exact_equal_coords": true,
+      "exact_equal_sorted": true,
+      "n_coords_a": 964,
+      "n_coords_b": 964,
+      "symdiff_rows": 0,
+      "sha256_a": "47560d457bc0ea023be9559236b4d16d8b65e246236281f6d6a37303a0d655d2",
+      "sha256_b": "47560d457bc0ea023be9559236b4d16d8b65e246236281f6d6a37303a0d655d2",
+      "occ_exact_equal": true,
+      "occ_symdiff": 0
+    }
+  ],
+  "all_pass": true
+}
