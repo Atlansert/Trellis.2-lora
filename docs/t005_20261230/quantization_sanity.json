@@ -1,0 +1,253 @@
+{
+  "schema": "t005.quantization_sanity.v1",
+  "note": "Synthetic axis-aligned boxes voxelized with the same open3d within_bounds algorithm; true L/H and W/H are dims[1]/dims[2], dims[0]/dims[2]. Shows 32^3 quantization error.",
+  "boxes": [
+    {
+      "dims": [
+        10,
+        52,
+        12
+      ],
+      "true_L_over_H": 4.333333333333333,
+      "true_W_over_H": 0.8333333333333334,
+      "res32": {
+        "ext": [
+          8,
+          32,
+          8
+        ],
+        "L_over_H": 4.0,
+        "W_over_H": 1.0
+      },
+      "res64": {
+        "ext": [
+          14,
+          64,
+          16
+        ],
+        "L_over_H": 4.0,
+        "W_over_H": 0.875
+      }
+    },
+    {
+      "dims": [
+        10,
+        60,
+        10
+      ],
+      "true_L_over_H": 6.0,
+      "true_W_over_H": 1.0,
+      "res32": {
+        "ext": [
+          6,
+          32,
+          6
+        ],
+        "L_over_H": 5.333333333333333,
+        "W_over_H": 1.0
+      },
+      "res64": {
+        "ext": [
+          12,
+          64,
+          12
+        ],
+        "L_over_H": 5.333333333333333,
+        "W_over_H": 1.0
+      }
+    },
+    {
+      "dims": [
+        14,
+        52,
+        16
+      ],
+      "true_L_over_H": 3.25,
+      "true_W_over_H": 0.875,
+      "res32": {
+        "ext": [
+          10,
+          32,
+          10
+        ],
+        "L_over_H": 3.2,
+        "W_over_H": 1.0
+      },
+      "res64": {
+        "ext": [
+          18,
+          64,
+          20
+        ],
+        "L_over_H": 3.2,
+        "W_over_H": 0.9
+      }
+    },
+    {
+      "dims": [
+        6,
+        60,
+        8
+      ],
+      "true_L_over_H": 7.5,
+      "true_W_over_H": 0.75,
+      "res32": {
+        "ext": [
+          4,
+          32,
+          6
+        ],
+        "L_over_H": 5.333333333333333,
+        "W_over_H": 0.6666666666666666
+      },
+      "res64": {
+        "ext": [
+          8,
+          64,
+          10
+        ],
+        "L_over_H": 6.4,
+        "W_over_H": 0.8
+      }
+    },
+    {
+      "dims": [
+        10,
+        40,
+        20
+      ],
+      "true_L_over_H": 2.0,
+      "true_W_over_H": 0.5,
+      "res32": {
+        "ext": [
+          8,
+          32,
+          16
+        ],
+        "L_over_H": 2.0,
+        "W_over_H": 0.5
+      },
+      "res64": {
+        "ext": [
+          16,
+          64,
+          32
+        ],
+        "L_over_H": 2.0,
+        "W_over_H": 0.5
+      }
+    },
+    {
+      "dims": [
+        12,
+        58,
+        12
+      ],
+      "true_L_over_H": 4.833333333333333,
+      "true_W_over_H": 1.0,
+      "res32": {
+        "ext": [
+          8,
+          32,
+          8
+        ],
+        "L_over_H": 4.0,
+        "W_over_H": 1.0
+      },
+      "res64": {
+        "ext": [
+          14,
+          64,
+          14
+        ],
+        "L_over_H": 4.571428571428571,
+        "W_over_H": 1.0
+      }
+    }
+  ],
+  "observed_val12": {
+    "ext32": [
+      [
+        6,
+        32,
+        6
+      ],
+      [
+        6,
+        32,
+        6
+      ],
+      [
+        6,
+        32,
+        6
+      ],
+      [
+        6,
+        32,
+        6
+      ],
+      [
+        8,
+        32,
+        8
+      ],
+      [
+        6,
+        32,
+        6
+      ],
+      [
+        6,
+        32,
+        6
+      ],
+      [
+        6,
+        32,
+        6
+      ],
+      [
+        6,
+        32,
+        6
+      ],
+      [
+        6,
+        32,
+        6
+      ],
+      [
+        6,
+        32,
+        6
+      ],
+      [
+        6,
+        32,
+        6
+      ]
+    ],
+    "H_voxels": [
+      6,
+      8
+    ],
+    "W_voxels": [
+      6,
+      8
+    ],
+    "one_voxel_rel_change_H": [
+      0.16666666666666666,
+      0.125
+    ],
+    "one_voxel_rel_change_W": [
+      0.16666666666666666,
+      0.125
+    ],
+    "mean_vertex_L_over_H": 5.888057511247772,
+    "mean_E64_L_over_H": 5.447619047619049,
+    "mean_E32_L_over_H": 5.222222222222222,
+    "mean_vertex_W_over_H": 0.9334688423567371,
+    "mean_E32_W_over_H": 1.0
+  }
+}
