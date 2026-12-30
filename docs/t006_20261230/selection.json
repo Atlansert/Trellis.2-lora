@@ -1,0 +1,59 @@
+{
+  "seed": 20261230,
+  "pilot_ids": [
+    19,
+    57,
+    82,
+    111,
+    265,
+    399
+  ],
+  "pilot_count": 6,
+  "pilot_sha256": "27ebebc926113fce2de0690168b7be8f450db97c336983a39575ff0317acf389",
+  "pilot_strata": {
+    "-1": [
+      13,
+      19
+    ],
+    "5": [
+      36,
+      82
+    ],
+    "8": [
+      111,
+      237
+    ],
+    "13": [
+      91,
+      265
+    ],
+    "16": [
+      7,
+      399
+    ],
+    "18": [
+      57,
+      540
+    ]
+  },
+  "confirmation_ids": [
+    115,
+    207,
+    304,
+    309,
+    363,
+    499,
+    533,
+    583,
+    648,
+    692,
+    703,
+    767
+  ],
+  "confirmation_count": 12,
+  "confirmation_sha256": "352a9159e91444c038891770d31b1ba225e587e4d5780a6289803c9c00d6c85b",
+  "confirmation_pool_size": 56,
+  "excluded_from_confirmation_pool": "T003 fault ids 769/576 (kept as fault-localization only)",
+  "method": "pilot: one per near-dup stratum of T003 val12 (6 strata; no-group as own stratum), rng seed 20261230; confirmation: from remaining 58 T002 val objects minus T003 fault ids, balanced by near-dup group (alloc -1:5, 5:4, 8:2, 13:1)",
+  "note": "816-820 closed; selection fixed before any inference"
+}
