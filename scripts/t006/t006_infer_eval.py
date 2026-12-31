@@ -19,7 +19,7 @@ PY = '/home/test/miniconda3/envs/trellis2/bin/python'
 INFER = PKG / 'scripts/inference.py'
 DEMO = BASE / '三维模型质量评测Demo/评测程序'
 sys.path.insert(0, str(DEMO)); import evaluate_3d_simple as ev
-BLENDER = '/tmp/blender-4.5.1-linux-x64/blender'
+BLENDER = '/data/lzx/opt/blender-4.5.1-linux-x64/blender'
 VIEWS = ['side', 'top', 'oblique']
 OUT = BASE / 'diagnostics/t006_native1024'
 (OUT / 'runs').mkdir(parents=True, exist_ok=True)
@@ -76,25 +76,33 @@ def job(args):
     d = OUT / 'runs' / run_key(ptype, cond, no, seed); d.mkdir(parents=True, exist_ok=True)
     rowp = d / 'row.json'
     if rowp.is_file():
-        try: return json.loads(rowp.read_text())
+        try:
+            prev = json.loads(rowp.read_text())
+            if 'error' not in prev: return prev
         except Exception: pass
-    glb = d / f'{no:03d}.glb'
+    # inference resolves the input symlink, so output GLB is <resolved-stem>.glb (e.g. 019_side.glb)
+    glbs = [g for g in sorted(d.glob('*.glb')) if g.stat().st_size > 1_000_000]
+    glb = glbs[0] if glbs else d / f'{no:03d}.glb'
     ssdir = d / 'ss'
     # infer
-    cmd = [PY, str(INFER), '--image', str(IDIR / f'{no:03d}.png'), '--output-dir', str(d),
-           '--ss-weight', WEIGHTS[cond], '--shape-weight', '', '--seed', str(seed),
-           '--device', 'cuda', '--pipeline-type', ptype, '--save-ss-dir', str(ssdir)]
-    env = dict(os.environ); env['CUDA_VISIBLE_DEVICES'] = str(gpu)
-    env['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'; env['OMP_NUM_THREADS'] = '4'
-    lf = d / 'infer.log'
-    t0 = time.time()
-    with lf.open('w') as f:
-        f.write('CMD: ' + ' '.join(cmd) + '\n'); f.flush()
-        p = subprocess.run(cmd, cwd=str(BASE), env=env, stdout=f, stderr=subprocess.STDOUT)
-    infer_sec = round(time.time() - t0, 1)
-    if p.returncode != 0 or not glb.is_file() or glb.stat().st_size < 1_000_000:
+    infer_sec = 0.0; p_rc = None
+    if not (glb.is_file() and glb.stat().st_size > 1_000_000):
+        cmd = [PY, str(INFER), '--image', str(IDIR / f'{no:03d}.png'), '--output-dir', str(d),
+               '--ss-weight', WEIGHTS[cond], '--shape-weight', '', '--seed', str(seed),
+               '--device', 'cuda', '--pipeline-type', ptype, '--save-ss-dir', str(ssdir)]
+        env = dict(os.environ); env['CUDA_VISIBLE_DEVICES'] = str(gpu)
+        env['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'; env['OMP_NUM_THREADS'] = '4'
+        lf = d / 'infer.log'
+        t0 = time.time()
+        with lf.open('w') as f:
+            f.write('CMD: ' + ' '.join(cmd) + '\n'); f.flush()
+            p = subprocess.run(cmd, cwd=str(BASE), env=env, stdout=f, stderr=subprocess.STDOUT)
+        infer_sec = round(time.time() - t0, 1); p_rc = p.returncode
+        glbs = [g for g in sorted(d.glob('*.glb')) if g.stat().st_size > 1_000_000]
+        glb = glbs[0] if glbs else d / f'{no:03d}.glb'
+    if not (glb.is_file() and glb.stat().st_size > 1_000_000):
         row = {'pipeline_type': ptype, 'condition': cond, 'object': no, 'seed': seed,
-               'error': f'infer_fail(rc={p.returncode})', 'infer_sec': infer_sec}
+               'error': f'infer_fail(rc={p_rc})', 'infer_sec': infer_sec}
         rowp.write_text(json.dumps(row, ensure_ascii=False) + '\n')
         return row
     # manifest details
@@ -175,7 +183,7 @@ def run(jobs, workers, keep=False):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--gpu', type=int, default=5)
-    ap.add_argument('--mode', choices=['pilot_smoke', 'pilot', 'lora', 'confirm'], required=True)
+    ap.add_argument('--mode', choices=['pilot_smoke', 'pilot', 'lora', 'confirm', 'parity1536', 'confirm_lora1024'], required=True)
     ap.add_argument('--workers', type=int, default=1)
     ap.add_argument('--keep', action='store_true')
     a = ap.parse_args()
@@ -186,6 +194,10 @@ if __name__ == '__main__':
         jobs = [(pt, 'clean', no, s, a.gpu, a.keep) for pt in ['1024', '1024_cascade'] for no in SEL['pilot_ids'] for s in [42, 123]]
     elif a.mode == 'lora':
         jobs = [('1024', 'M2500_100', no, s, a.gpu, a.keep) for no in SEL['pilot_ids'] for s in [42, 123]]
+    elif a.mode == 'parity1536':
+        jobs = [('1536_cascade', 'clean', no, 42, a.gpu, a.keep) for no in [SEL['pilot_ids'][0], SEL['pilot_ids'][1]]]
+    elif a.mode == 'confirm_lora1024':
+        jobs = [('1024', 'M2500_100', no, s, a.gpu, a.keep) for no in SEL['confirmation_ids'] for s in [42, 123]]
     else:
         jobs = [('1024', 'clean', no, s, a.gpu, a.keep) for no in SEL['confirmation_ids'] for s in [42, 123]]
     rows = run(jobs, a.workers, a.keep)

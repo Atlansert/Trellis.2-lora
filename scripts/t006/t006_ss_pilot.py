@@ -156,7 +156,7 @@ def main():
         if metap.is_file():
             print(f'[{i}/{len(jobs)}] skip {run_key(cond,no,seed)}', flush=True); continue
         set_cond(cond)
-        ip = MAN[no]['side_path']
+        ip = BASE / MAN[no]['side_path']
         with Image.open(ip) as src: img = src.copy()
         pre = pipe.preprocess_image(img, crop_scale=1.0)
         torch.manual_seed(seed); np.random.seed(seed)
@@ -180,7 +180,7 @@ def main():
         refp = BASE / f'diagnostics/t005_geometry_chain/arrays/{no:03d}.npz'
         ref = np.load(refp)
         D64 = ref['D64']; D32 = ref['D32']
-        pm = np.array(Image.open(MAN[no]['real_rgba']))[..., 3] > 204
+        pm = np.array(Image.open(BASE / MAN[no]['real_rgba']))[..., 3] > 204
         rec = {'condition': cond, 'object': no, 'seed': seed, 'input_path': str(ip), 'input_sha16': sha16(ip),
                'ss_weight': str(CKPT[CONDS[cond]]) if CONDS[cond] else None,
                'noise_sha256': noise_sha, 'ss_steps': SS_STEPS,

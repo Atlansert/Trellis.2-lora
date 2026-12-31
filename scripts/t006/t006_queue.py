@@ -13,7 +13,10 @@ from pathlib import Path
 BASE = Path('/data/lzx/TRELLIS.2'); PY = '/home/test/miniconda3/envs/trellis2/bin/python'
 LOG = BASE / 'logs/t006_queue.log'
 OUT = BASE / 'diagnostics/t006_native1024'
-UUID = {5: 'GPU-b865f7aa-edd9-73ee-5459-c403bf566099', 6: 'GPU-ffcceefb-f88c-e5d7-719b-9c72c7785301'}
+UUID = {0: 'GPU-66cbef0a-1a6b-a383-85be-c0f071da5b2e', 1: 'GPU-738ab627-a461-9fe5-e3d3-ab4f41c2c47b',
+        4: 'GPU-2e3e95e9-2ed8-e3ce-19f2-eb20f019bc78', 5: 'GPU-b865f7aa-edd9-73ee-5459-c403bf566099',
+        6: 'GPU-ffcceefb-f88c-e5d7-719b-9c72c7785301'}
+CANDIDATES = [4]  # user pinned GPU 4
 
 
 def log(m):
@@ -40,11 +43,11 @@ def run(cmd, tag):
 
 
 def main():
-    log('WAIT for any of GPU5/6 idle (heavy=0, free>120GB, util<10, 3 stable polls)')
-    streak = {5: 0, 6: 0}; free = []
+    log('WAIT for any idle GPU among '+str(CANDIDATES)+' (heavy=0, free>120GB, util<10, 3 stable polls)')
+    streak = {i: 0 for i in CANDIDATES}; free = []
     while True:
         free = []
-        for i in (5, 6):
+        for i in CANDIDATES:
             h, fr, util = state(i)
             streak[i] = streak[i] + 1 if (h == 0 and fr > 120000 and util < 10) else 0
             if streak[i] >= 3: free.append(i)

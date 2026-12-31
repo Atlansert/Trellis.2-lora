@@ -1,0 +1,356 @@
+{
+  "schema": "t006.pilot_summary.v1",
+  "objects": [
+    19,
+    57,
+    82,
+    111,
+    265,
+    399
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "pilot_sha256": "27ebebc926113fce2de0690168b7be8f450db97c336983a39575ff0317acf389",
+  "n_runs": {
+    "1024": 12,
+    "1024_cascade": 12,
+    "1536_t002_hist": 12,
+    "1536_parity_new_entry": 2
+  },
+  "note": "1536 baseline from T002 pretrained (same object/seed); new-entry 1536 parity 2 runs (obj 19/57 seed42).",
+  "paths": {
+    "1024": {
+      "mean_F": 0.4778377312180273,
+      "mean_CRel": 0.014057097214847962,
+      "mean_IoU3": 0.7851825364719657,
+      "mean_sil": 0.8724628492946306,
+      "mean_aspect_gen": 5.972004307913319,
+      "mean_aspect_ref": 6.35395294099848,
+      "mean_abs_LH_err": 0.43254529520074797,
+      "infer_sec_mean": 214.05000000000004,
+      "infer_sec_median": 201.0,
+      "ss_resolution": [
+        64
+      ],
+      "shape_resolution": [
+        1024
+      ],
+      "ss_coords_mean": 4551.5,
+      "shape_tokens_mean": 4551.5
+    },
+    "1024_cascade": {
+      "mean_F": 0.5198588355312853,
+      "mean_CRel": 0.013432737737185603,
+      "mean_IoU3": 0.8069406785292568,
+      "mean_sil": 0.889508434143849,
+      "mean_aspect_gen": 6.080377574909428,
+      "mean_aspect_ref": 6.35395294099848,
+      "mean_abs_LH_err": 0.45385934795795596,
+      "infer_sec_mean": 201.125,
+      "infer_sec_median": 211.5,
+      "ss_resolution": [
+        32
+      ],
+      "shape_resolution": [
+        1024
+      ],
+      "ss_coords_mean": 888.9166666666666,
+      "shape_tokens_mean": 888.9166666666666
+    },
+    "1536_cascade_t002": {
+      "mean_F": 0.49109314419501965,
+      "mean_CRel": 0.014046404396266166,
+      "mean_IoU3": 0.7920544346553985,
+      "mean_sil": 0.8363990706845663,
+      "mean_aspect_gen": 6.081538820312413,
+      "mean_aspect_ref": 6.35395294099848,
+      "source": "T002 eval_stream pretrained rows"
+    }
+  },
+  "per_object_median": {
+    "19": {
+      "F": {
+        "1024": 0.5670625328539268,
+        "1024_cascade": 0.638685009368462
+      },
+      "F_1536": 0.6660067267544585,
+      "sil": {
+        "1024": 0.797104792693702,
+        "1024_cascade": 0.8778601439773062
+      },
+      "sil_1536": 0.8131110602034946,
+      "photo_L_over_H": 6.457142857142857,
+      "seed_F": {
+        "1024": [
+          0.6671556408438221,
+          0.46696942486403153
+        ],
+        "1024_cascade": [
+          0.6393034057835238,
+          0.6380666129534002
+        ]
+      }
+    },
+    "57": {
+      "F": {
+        "1024": 0.15976754826117295,
+        "1024_cascade": 0.22032682519558217
+      },
+      "F_1536": 0.15233225523514368,
+      "sil": {
+        "1024": 0.8469918699186991,
+        "1024_cascade": 0.9026482199629668
+      },
+      "sil_1536": 0.768639943363971,
+      "photo_L_over_H": 5.204081632653061,
+      "seed_F": {
+        "1024": [
+          0.20312448434753694,
+          0.11641061217480897
+        ],
+        "1024_cascade": [
+          0.18265113886060347,
+          0.25800251153056086
+        ]
+      }
+    },
+    "82": {
+      "F": {
+        "1024": 0.49936689139245566,
+        "1024_cascade": 0.5305207323120138
+      },
+      "F_1536": 0.514093744502576,
+      "sil": {
+        "1024": 0.8986887115165336,
+        "1024_cascade": 0.9002550490628731
+      },
+      "sil_1536": 0.8056660432097104,
+      "photo_L_over_H": 6.404081632653061,
+      "seed_F": {
+        "1024": [
+          0.6411228713005497,
+          0.35761091148436164
+        ],
+        "1024_cascade": [
+          0.5843797067660531,
+          0.4766617578579744
+        ]
+      }
+    },
+    "111": {
+      "F": {
+        "1024": 0.387800718900802,
+        "1024_cascade": 0.2991949694061399
+      },
+      "F_1536": 0.29461742609692654,
+      "sil": {
+        "1024": 0.8841516205557717,
+        "1024_cascade": 0.851690028885555
+      },
+      "sil_1536": 0.8362813246450458,
+      "photo_L_over_H": 5.449612403100775,
+      "seed_F": {
+        "1024": [
+          0.3955697123770644,
+          0.38003172542453956
+        ],
+        "1024_cascade": [
+          0.2690230540854524,
+          0.32936688472682735
+        ]
+      }
+    },
+    "265": {
+      "F": {
+        "1024": 0.6093561976542325,
+        "1024_cascade": 0.6745915812029508
+      },
+      "F_1536": 0.5978088089159976,
+      "sil": {
+        "1024": 0.9062297848254259,
+        "1024_cascade": 0.9103367081633005
+      },
+      "sil_1536": 0.9296346321852595,
+      "photo_L_over_H": 5.610655737704918,
+      "seed_F": {
+        "1024": [
+          0.6217350501137551,
+          0.5969773451947101
+        ],
+        "1024_cascade": [
+          0.620220055087845,
+          0.7289631073180566
+        ]
+      }
+    },
+    "399": {
+      "F": {
+        "1024": 0.643672498245574,
+        "1024_cascade": 0.7558338957025627
+      },
+      "F_1536": 0.7216999036650155,
+      "sil": {
+        "1024": 0.9016103162576506,
+        "1024_cascade": 0.8942604548110922
+      },
+      "sil_1536": 0.8650614204999171,
+      "photo_L_over_H": 5.544715447154472,
+      "seed_F": {
+        "1024": [
+          0.5664158550556054,
+          0.7209291414355427
+        ],
+        "1024_cascade": [
+          0.7596344265013621,
+          0.7520333649037632
+        ]
+      }
+    }
+  },
+  "paired": {
+    "1024_vs_1024cascade": {
+      "n": 12,
+      "dF_mean": -0.04202110431325786,
+      "dF_median": -0.014794614221155189,
+      "dF_improved": 6,
+      "dSil_mean": -0.01704558484921846,
+      "dSil_median": 0.0022062223178840323,
+      "dSil_improved": 7
+    },
+    "1024_vs_1536": {
+      "n": 12,
+      "dF_mean": -0.013255412976992315,
+      "dF_median": 0.013091991442981635,
+      "dF_improved": 7,
+      "dSil_mean": 0.03606377861006415,
+      "dSil_median": 0.005645694343744456,
+      "dSil_improved": 6
+    },
+    "1024cascade_vs_1536": {
+      "n": 12,
+      "dF_mean": 0.028765691336265553,
+      "dF_median": 0.021675448199761138,
+      "dF_improved": 9,
+      "dSil_mean": 0.053109363459282605,
+      "dSil_median": 0.043532274319153186,
+      "dSil_improved": 7
+    }
+  },
+  "per_object_median_paired": {
+    "1024_vs_1024cascade": {
+      "per_object_dF": [
+        -0.0716,
+        -0.0606,
+        -0.0312,
+        0.0886,
+        -0.0652,
+        -0.1122
+      ],
+      "median_dF": -0.06289733024156374,
+      "improved_F": 1,
+      "per_object_dSil": [
+        -0.0808,
+        -0.0557,
+        -0.0016,
+        0.0325,
+        -0.0041,
+        0.0073
+      ],
+      "median_dSil": -0.0028366304421070243,
+      "improved_sil": 2
+    },
+    "1024_vs_1536": {
+      "per_object_dF": [
+        -0.0989,
+        0.0074,
+        -0.0147,
+        0.0932,
+        0.0115,
+        -0.078
+      ],
+      "median_dF": -0.0036457800420455627,
+      "improved_F": 3,
+      "per_object_dSil": [
+        -0.016,
+        0.0784,
+        0.093,
+        0.0479,
+        -0.0234,
+        0.0365
+      ],
+      "median_dSil": 0.04220959583422973,
+      "improved_sil": 4
+    },
+    "1024cascade_vs_1536": {
+      "per_object_dF": [
+        -0.0273,
+        0.068,
+        0.0164,
+        0.0046,
+        0.0768,
+        0.0341
+      ],
+      "median_dF": 0.025280489923492466,
+      "improved_F": 5,
+      "per_object_dSil": [
+        0.0647,
+        0.134,
+        0.0946,
+        0.0154,
+        -0.0193,
+        0.0292
+      ],
+      "median_dSil": 0.046974059042493355,
+      "improved_sil": 5
+    }
+  },
+  "gate_assessment": {
+    "pilot_gate_native1024_vs_1024cascade": {
+      "criterion": "pilot native-1024 must show real silhouette/ratio or final-geometry gain over 1024_cascade before confirmation",
+      "dF_per_object_median": -0.06289733024156374,
+      "dF_improved_objects": 1,
+      "dSil_per_object_median": -0.0028366304421070243,
+      "dSil_improved_objects": 2,
+      "verdict": "FAIL - native 1024 is worse than 1024_cascade on final F (median -0.063, 1/6) and not better on silhouette (median -0.003, 2/6)"
+    },
+    "confirmation_gate_vs_1536": {
+      "status": "NOT_RUN - pilot gate failed; confirmation 24 and optional LoRA 12 not authorized to start"
+    },
+    "reference_1024cascade_vs_1536_pilot_signal": {
+      "note": "pilot observation only (6 objects x 2 seeds); 1024_cascade default switch is NOT authorized by T006 gate (which covers native 1024 only) and requires new approval",
+      "per_object_dF": [
+        -0.0273,
+        0.068,
+        0.0164,
+        0.0046,
+        0.0768,
+        0.0341
+      ],
+      "median_dF": 0.025280489923492466,
+      "improved_F": 5,
+      "per_object_dSil": [
+        0.0647,
+        0.134,
+        0.0946,
+        0.0154,
+        -0.0193,
+        0.0292
+      ],
+      "median_dSil": 0.046974059042493355,
+      "improved_sil": 5
+    },
+    "default_decision": "KEEP 1536_cascade as default; no change to inference entry default",
+    "budget_used": {
+      "ss_only_pilot": 48,
+      "full_mesh_pilot": 24,
+      "full_mesh_1536_parity": 2,
+      "full_mesh_total": 26,
+      "within_caps": {
+        "ss_only": 48,
+        "full_mesh": 64
+      }
+    }
+  }
+}
