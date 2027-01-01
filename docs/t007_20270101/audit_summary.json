@@ -1,0 +1,1276 @@
+{
+  "schema": "t007.cascade_cpu_audit.v1",
+  "objects": [
+    19,
+    57,
+    82,
+    111,
+    265,
+    399
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "n_formal_paired_conditions": 36,
+  "n_duplicate_parity_rows": 2,
+  "n_total_rows": 38,
+  "unified_recipe": {
+    "mask_source": "cached deployment RGBA for reference (tests=alpha>127 main, alpha>204 sensitivity); generated side PNG alpha>127 main / >204 sensitivity",
+    "geometry": "tight bbox, preserve aspect, long side -> 244 px, center on 256x256, Pillow bilinear, then >127",
+    "main_iou": "max(original, horizontal-flip) IoU of unified 256 masks",
+    "diagnostic_iou_96": "T006 80px/96 canvas recipe re-computed on same masks (not main)",
+    "L_over_H": "pixel bbox height ratio; L_over_H_abs_err = |gen-ref|; L_over_H_rel_err = (gen-ref)/ref",
+    "proxy_F": "reused from T002/T006 row.json (50k points, tolerance 0.01, repeat 2, 24-rotation rigid align, uniform scale)"
+  },
+  "pipeline_names": {
+    "1536_cascade_hist": "T002 historical clean 1536 cascade",
+    "1024_cascade": "T006 clean 1024 cascade",
+    "1024": "T006 clean 1024 direct (SS 64^3, shape direct 1024)",
+    "1536_cascade_fresh": "T006 new-entry 1536 parity (2 rows, not part of formal pairing)"
+  },
+  "weights_confirmed": "clean pretrained SS (--ss-weight \"\") + pretrained Shape (--shape-weight \"\") + fixed tex_r8_s5000; same as T002/T006; legacy adapters not used and results not extrapolated to them",
+  "paired": {
+    "1024_cascade_vs_1536_hist": {
+      "F": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            -0.027322
+          ],
+          [
+            "57",
+            0.067995
+          ],
+          [
+            "82",
+            0.016427
+          ],
+          [
+            "111",
+            0.004578
+          ],
+          [
+            "265",
+            0.076783
+          ],
+          [
+            "399",
+            0.034134
+          ]
+        ],
+        "median_delta": 0.025280489923492466,
+        "mean_delta": 0.028765691336265567,
+        "improved_objects": 5,
+        "ci95_median": [
+          -0.011372087038391598,
+          0.07238867112369583
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.034134,
+          "57": 0.016427,
+          "82": 0.034134,
+          "111": 0.034134,
+          "265": 0.016427,
+          "399": 0.016427
+        },
+        "loo_median_range": [
+          0.016427,
+          0.034134
+        ]
+      },
+      "iou_main": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            -0.007842
+          ],
+          [
+            "57",
+            0.068165
+          ],
+          [
+            "82",
+            0.038824
+          ],
+          [
+            "111",
+            0.016191
+          ],
+          [
+            "265",
+            0.011817
+          ],
+          [
+            "399",
+            0.010337
+          ]
+        ],
+        "median_delta": 0.014003764668626684,
+        "mean_delta": 0.022915376250395896,
+        "improved_objects": 5,
+        "ci95_median": [
+          0.0012477849874190095,
+          0.05349457909514199
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.016191,
+          "57": 0.011817,
+          "82": 0.011817,
+          "111": 0.011817,
+          "265": 0.016191,
+          "399": 0.016191
+        },
+        "loo_median_range": [
+          0.011817,
+          0.016191
+        ]
+      },
+      "iou_127": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            0.088399
+          ],
+          [
+            "57",
+            0.073056
+          ],
+          [
+            "82",
+            0.080937
+          ],
+          [
+            "111",
+            0.022524
+          ],
+          [
+            "265",
+            0.011817
+          ],
+          [
+            "399",
+            0.010337
+          ]
+        ],
+        "median_delta": 0.0477898209683601,
+        "mean_delta": 0.04784515529505826,
+        "improved_objects": 6,
+        "ci95_median": [
+          0.011077221688071015,
+          0.08466842322874368
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.022524,
+          "57": 0.022524,
+          "82": 0.022524,
+          "111": 0.073056,
+          "265": 0.073056,
+          "399": 0.073056
+        },
+        "loo_median_range": [
+          0.022524,
+          0.073056
+        ]
+      },
+      "iou_204": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            0.09294
+          ],
+          [
+            "57",
+            0.078653
+          ],
+          [
+            "82",
+            0.096575
+          ],
+          [
+            "111",
+            0.023942
+          ],
+          [
+            "265",
+            0.025581
+          ],
+          [
+            "399",
+            0.015578
+          ]
+        ],
+        "median_delta": 0.05211670105330357,
+        "mean_delta": 0.055544628120468155,
+        "improved_objects": 6,
+        "ci95_median": [
+          0.01975980723325793,
+          0.09475737607484297
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.025581,
+          "57": 0.025581,
+          "82": 0.025581,
+          "111": 0.078653,
+          "265": 0.078653,
+          "399": 0.078653
+        },
+        "loo_median_range": [
+          0.025581,
+          0.078653
+        ]
+      },
+      "iou_96": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            0.089435
+          ],
+          [
+            "57",
+            0.044441
+          ],
+          [
+            "82",
+            0.082477
+          ],
+          [
+            "111",
+            0.009316
+          ],
+          [
+            "265",
+            0.005928
+          ],
+          [
+            "399",
+            -0.012738
+          ]
+        ],
+        "median_delta": 0.02687863949124636,
+        "mean_delta": 0.036476350138491064,
+        "improved_objects": 5,
+        "ci95_median": [
+          -0.003405216997626137,
+          0.08595562792185296
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.009316,
+          "57": 0.009316,
+          "82": 0.009316,
+          "111": 0.044441,
+          "265": 0.044441,
+          "399": 0.044441
+        },
+        "loo_median_range": [
+          0.009316,
+          0.044441
+        ]
+      },
+      "L_over_H_abs_err": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            -0.058407
+          ],
+          [
+            "57",
+            -0.620504
+          ],
+          [
+            "82",
+            0.117679
+          ],
+          [
+            "111",
+            0.149407
+          ],
+          [
+            "265",
+            -0.01615
+          ],
+          [
+            "399",
+            -0.024617
+          ]
+        ],
+        "median_delta": -0.020383607688673866,
+        "mean_delta": -0.07543214876494149,
+        "improved_objects": 4,
+        "ci95_median": [
+          -0.3394556955688308,
+          0.1335428569626802
+        ],
+        "loo_median_by_dropped_object": {
+          "19": -0.01615,
+          "57": -0.01615,
+          "82": -0.024617,
+          "111": -0.024617,
+          "265": -0.024617,
+          "399": -0.01615
+        },
+        "loo_median_range": [
+          -0.024617,
+          -0.01615
+        ]
+      },
+      "seed_level_paired_descriptive": [
+        {
+          "object": 19,
+          "seed": 42,
+          "dF": 0.013958,
+          "diou_main": -0.0144
+        },
+        {
+          "object": 19,
+          "seed": 123,
+          "dF": -0.068602,
+          "diou_main": -0.001283
+        },
+        {
+          "object": 57,
+          "seed": 42,
+          "dF": 0.001088,
+          "diou_main": -0.018442
+        },
+        {
+          "object": 57,
+          "seed": 123,
+          "dF": 0.134901,
+          "diou_main": 0.154772
+        },
+        {
+          "object": 82,
+          "seed": 42,
+          "dF": -0.026816,
+          "diou_main": -0.022036
+        },
+        {
+          "object": 82,
+          "seed": 123,
+          "dF": 0.05967,
+          "diou_main": 0.099685
+        },
+        {
+          "object": 111,
+          "seed": 42,
+          "dF": -0.00707,
+          "diou_main": 0.012177
+        },
+        {
+          "object": 111,
+          "seed": 123,
+          "dF": 0.016225,
+          "diou_main": 0.020204
+        },
+        {
+          "object": 265,
+          "seed": 42,
+          "dF": 0.027126,
+          "diou_main": 0.007526
+        },
+        {
+          "object": 265,
+          "seed": 123,
+          "dF": 0.12644,
+          "diou_main": 0.016108
+        },
+        {
+          "object": 399,
+          "seed": 42,
+          "dF": 0.032541,
+          "diou_main": 0.004404
+        },
+        {
+          "object": 399,
+          "seed": 123,
+          "dF": 0.035727,
+          "diou_main": 0.01627
+        }
+      ]
+    },
+    "1024_direct_vs_1536_hist": {
+      "F": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            -0.098944
+          ],
+          [
+            "57",
+            0.007435
+          ],
+          [
+            "82",
+            -0.014727
+          ],
+          [
+            "111",
+            0.093183
+          ],
+          [
+            "265",
+            0.011547
+          ],
+          [
+            "399",
+            -0.078027
+          ]
+        ],
+        "median_delta": -0.0036457800420455627,
+        "mean_delta": -0.01325541297699231,
+        "improved_objects": 3,
+        "ci95_median": [
+          -0.08848579965998654,
+          0.052365340771055174
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.007435,
+          "57": -0.014727,
+          "82": 0.007435,
+          "111": -0.014727,
+          "265": -0.014727,
+          "399": 0.007435
+        },
+        "loo_median_range": [
+          -0.014727,
+          0.007435
+        ]
+      },
+      "iou_main": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            -0.058269
+          ],
+          [
+            "57",
+            -0.005213
+          ],
+          [
+            "82",
+            0.061332
+          ],
+          [
+            "111",
+            0.042831
+          ],
+          [
+            "265",
+            -0.005193
+          ],
+          [
+            "399",
+            0.009724
+          ]
+        ],
+        "median_delta": 0.002265931121674447,
+        "mean_delta": 0.007535581225152373,
+        "improved_objects": 3,
+        "ci95_median": [
+          -0.03174083856039389,
+          0.052081651114176564
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.009724,
+          "57": 0.009724,
+          "82": -0.005193,
+          "111": -0.005193,
+          "265": 0.009724,
+          "399": -0.005193
+        },
+        "loo_median_range": [
+          -0.005193,
+          0.009724
+        ]
+      },
+      "iou_127": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            0.007518
+          ],
+          [
+            "57",
+            0.018785
+          ],
+          [
+            "82",
+            0.103445
+          ],
+          [
+            "111",
+            0.030754
+          ],
+          [
+            "265",
+            -0.005193
+          ],
+          [
+            "399",
+            0.009724
+          ]
+        ],
+        "median_delta": 0.014254534674057795,
+        "mean_delta": 0.027505509110590447,
+        "improved_objects": 5,
+        "ci95_median": [
+          0.0011626336553399175,
+          0.06709935900237363
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.018785,
+          "57": 0.009724,
+          "82": 0.009724,
+          "111": 0.009724,
+          "265": 0.018785,
+          "399": 0.018785
+        },
+        "loo_median_range": [
+          0.009724,
+          0.018785
+        ]
+      },
+      "iou_204": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            0.022585
+          ],
+          [
+            "57",
+            0.016273
+          ],
+          [
+            "82",
+            0.120479
+          ],
+          [
+            "111",
+            0.028251
+          ],
+          [
+            "265",
+            0.035019
+          ],
+          [
+            "399",
+            0.008499
+          ]
+        ],
+        "median_delta": 0.025417650638899336,
+        "mean_delta": 0.038517577562662664,
+        "improved_objects": 6,
+        "ci95_median": [
+          0.01238577263145213,
+          0.07774930941763653
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.028251,
+          "57": 0.028251,
+          "82": 0.022585,
+          "111": 0.022585,
+          "265": 0.022585,
+          "399": 0.028251
+        },
+        "loo_median_range": [
+          0.022585,
+          0.028251
+        ]
+      },
+      "iou_96": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            0.008546
+          ],
+          [
+            "57",
+            -0.011096
+          ],
+          [
+            "82",
+            0.080914
+          ],
+          [
+            "111",
+            0.041778
+          ],
+          [
+            "265",
+            0.000834
+          ],
+          [
+            "399",
+            -0.003413
+          ]
+        ],
+        "median_delta": 0.00469006215897505,
+        "mean_delta": 0.019593675222025615,
+        "improved_objects": 4,
+        "ci95_median": [
+          -0.007254621436680653,
+          0.06134558494378245
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.000834,
+          "57": 0.008546,
+          "82": 0.000834,
+          "111": 0.000834,
+          "265": 0.008546,
+          "399": 0.008546
+        },
+        "loo_median_range": [
+          0.000834,
+          0.008546
+        ]
+      },
+      "L_over_H_abs_err": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            0.002704
+          ],
+          [
+            "57",
+            0.02068
+          ],
+          [
+            "82",
+            -0.177969
+          ],
+          [
+            "111",
+            -0.330377
+          ],
+          [
+            "265",
+            -0.025765
+          ],
+          [
+            "399",
+            -0.069749
+          ]
+        ],
+        "median_delta": -0.04775745467727943,
+        "mean_delta": -0.09674620152214948,
+        "improved_objects": 4,
+        "ci95_median": [
+          -0.25417324789186213,
+          0.011692098002693108
+        ],
+        "loo_median_by_dropped_object": {
+          "19": -0.069749,
+          "57": -0.069749,
+          "82": -0.025765,
+          "111": -0.025765,
+          "265": -0.069749,
+          "399": -0.025765
+        },
+        "loo_median_range": [
+          -0.069749,
+          -0.025765
+        ]
+      },
+      "seed_level_paired_descriptive": [
+        {
+          "object": 19,
+          "seed": 42,
+          "dF": 0.041811,
+          "diou_main": 0.020187
+        },
+        {
+          "object": 19,
+          "seed": 123,
+          "dF": -0.239699,
+          "diou_main": -0.136725
+        },
+        {
+          "object": 57,
+          "seed": 42,
+          "dF": 0.021561,
+          "diou_main": 0.0045
+        },
+        {
+          "object": 57,
+          "seed": 123,
+          "dF": -0.006691,
+          "diou_main": -0.014926
+        },
+        {
+          "object": 82,
+          "seed": 42,
+          "dF": 0.029927,
+          "diou_main": -0.015323
+        },
+        {
+          "object": 82,
+          "seed": 123,
+          "dF": -0.059381,
+          "diou_main": 0.137987
+        },
+        {
+          "object": 111,
+          "seed": 42,
+          "dF": 0.119477,
+          "diou_main": -0.123196
+        },
+        {
+          "object": 111,
+          "seed": 123,
+          "dF": 0.06689,
+          "diou_main": 0.208859
+        },
+        {
+          "object": 265,
+          "seed": 42,
+          "dF": 0.028641,
+          "diou_main": -0.011994
+        },
+        {
+          "object": 265,
+          "seed": 123,
+          "dF": -0.005546,
+          "diou_main": 0.001609
+        },
+        {
+          "object": 399,
+          "seed": 42,
+          "dF": -0.160677,
+          "diou_main": 0.013612
+        },
+        {
+          "object": 399,
+          "seed": 123,
+          "dF": 0.004623,
+          "diou_main": 0.005837
+        }
+      ]
+    },
+    "1024_direct_vs_1024_cascade": {
+      "F": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            -0.071622
+          ],
+          [
+            "57",
+            -0.060559
+          ],
+          [
+            "82",
+            -0.031154
+          ],
+          [
+            "111",
+            0.088606
+          ],
+          [
+            "265",
+            -0.065235
+          ],
+          [
+            "399",
+            -0.112161
+          ]
+        ],
+        "median_delta": -0.06289733024156374,
+        "mean_delta": -0.042021104313257875,
+        "improved_objects": 1,
+        "ci95_median": [
+          -0.09189193698576187,
+          0.02872595428755198
+        ],
+        "loo_median_by_dropped_object": {
+          "19": -0.060559,
+          "57": -0.065235,
+          "82": -0.065235,
+          "111": -0.065235,
+          "265": -0.060559,
+          "399": -0.060559
+        },
+        "loo_median_range": [
+          -0.065235,
+          -0.060559
+        ]
+      },
+      "iou_main": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            -0.050427
+          ],
+          [
+            "57",
+            -0.073378
+          ],
+          [
+            "82",
+            0.022508
+          ],
+          [
+            "111",
+            0.026641
+          ],
+          [
+            "265",
+            -0.01701
+          ],
+          [
+            "399",
+            -0.000613
+          ]
+        ],
+        "median_delta": -0.008811290566396568,
+        "mean_delta": -0.015379795025243522,
+        "improved_objects": 2,
+        "ci95_median": [
+          -0.06190236204445654,
+          0.02457426753512254
+        ],
+        "loo_median_by_dropped_object": {
+          "19": -0.000613,
+          "57": -0.000613,
+          "82": -0.01701,
+          "111": -0.01701,
+          "265": -0.000613,
+          "399": -0.01701
+        },
+        "loo_median_range": [
+          -0.01701,
+          -0.000613
+        ]
+      },
+      "iou_127": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            -0.080882
+          ],
+          [
+            "57",
+            -0.054271
+          ],
+          [
+            "82",
+            0.022508
+          ],
+          [
+            "111",
+            0.00823
+          ],
+          [
+            "265",
+            -0.01701
+          ],
+          [
+            "399",
+            -0.000613
+          ]
+        ],
+        "median_delta": -0.008811290566396568,
+        "mean_delta": -0.02033964618446782,
+        "improved_objects": 2,
+        "ci95_median": [
+          -0.06757643426450022,
+          0.01536878627749333
+        ],
+        "loo_median_by_dropped_object": {
+          "19": -0.000613,
+          "57": -0.000613,
+          "82": -0.01701,
+          "111": -0.01701,
+          "265": -0.000613,
+          "399": -0.01701
+        },
+        "loo_median_range": [
+          -0.01701,
+          -0.000613
+        ]
+      },
+      "iou_204": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            -0.070355
+          ],
+          [
+            "57",
+            -0.06238
+          ],
+          [
+            "82",
+            0.023904
+          ],
+          [
+            "111",
+            0.004309
+          ],
+          [
+            "265",
+            0.009439
+          ],
+          [
+            "399",
+            -0.007079
+          ]
+        ],
+        "median_delta": -0.0013850025812154332,
+        "mean_delta": -0.017027050557805495,
+        "improved_objects": 3,
+        "ci95_median": [
+          -0.0663674453722144,
+          0.016671296280013348
+        ],
+        "loo_median_by_dropped_object": {
+          "19": 0.004309,
+          "57": 0.004309,
+          "82": -0.007079,
+          "111": -0.007079,
+          "265": -0.007079,
+          "399": 0.004309
+        },
+        "loo_median_range": [
+          -0.007079,
+          0.004309
+        ]
+      },
+      "iou_96": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            -0.080889
+          ],
+          [
+            "57",
+            -0.055538
+          ],
+          [
+            "82",
+            -0.001563
+          ],
+          [
+            "111",
+            0.032462
+          ],
+          [
+            "265",
+            -0.005094
+          ],
+          [
+            "399",
+            0.009325
+          ]
+        ],
+        "median_delta": -0.003328404873812696,
+        "mean_delta": -0.016882674916465445,
+        "improved_objects": 2,
+        "ci95_median": [
+          -0.06821310684197407,
+          0.02089348696639043
+        ],
+        "loo_median_by_dropped_object": {
+          "19": -0.001563,
+          "57": -0.001563,
+          "82": -0.005094,
+          "111": -0.005094,
+          "265": -0.001563,
+          "399": -0.005094
+        },
+        "loo_median_range": [
+          -0.005094,
+          -0.001563
+        ]
+      },
+      "L_over_H_abs_err": {
+        "n_objects": 6,
+        "per_object_delta": [
+          [
+            "19",
+            0.061111
+          ],
+          [
+            "57",
+            0.641184
+          ],
+          [
+            "82",
+            -0.295648
+          ],
+          [
+            "111",
+            -0.479784
+          ],
+          [
+            "265",
+            -0.009615
+          ],
+          [
+            "399",
+            -0.045132
+          ]
+        ],
+        "median_delta": -0.027373846988605566,
+        "mean_delta": -0.02131405275720799,
+        "improved_objects": 4,
+        "ci95_median": [
+          -0.38771610485454233,
+          0.3511477935715239
+        ],
+        "loo_median_by_dropped_object": {
+          "19": -0.045132,
+          "57": -0.045132,
+          "82": -0.009615,
+          "111": -0.009615,
+          "265": -0.045132,
+          "399": -0.009615
+        },
+        "loo_median_range": [
+          -0.045132,
+          -0.009615
+        ]
+      },
+      "seed_level_paired_descriptive": [
+        {
+          "object": 19,
+          "seed": 42,
+          "dF": 0.027852,
+          "diou_main": 0.034588
+        },
+        {
+          "object": 19,
+          "seed": 123,
+          "dF": -0.171097,
+          "diou_main": -0.135442
+        },
+        {
+          "object": 57,
+          "seed": 42,
+          "dF": 0.020473,
+          "diou_main": 0.022942
+        },
+        {
+          "object": 57,
+          "seed": 123,
+          "dF": -0.141592,
+          "diou_main": -0.169698
+        },
+        {
+          "object": 82,
+          "seed": 42,
+          "dF": 0.056743,
+          "diou_main": 0.006714
+        },
+        {
+          "object": 82,
+          "seed": 123,
+          "dF": -0.119051,
+          "diou_main": 0.038302
+        },
+        {
+          "object": 111,
+          "seed": 42,
+          "dF": 0.126547,
+          "diou_main": -0.135373
+        },
+        {
+          "object": 111,
+          "seed": 123,
+          "dF": 0.050665,
+          "diou_main": 0.188655
+        },
+        {
+          "object": 265,
+          "seed": 42,
+          "dF": 0.001515,
+          "diou_main": -0.01952
+        },
+        {
+          "object": 265,
+          "seed": 123,
+          "dF": -0.131986,
+          "diou_main": -0.014499
+        },
+        {
+          "object": 399,
+          "seed": 42,
+          "dF": -0.193219,
+          "diou_main": 0.009207
+        },
+        {
+          "object": 399,
+          "seed": 123,
+          "dF": -0.031104,
+          "diou_main": -0.010433
+        }
+      ]
+    }
+  },
+  "fresh_vs_hist_1536": {
+    "objects": {
+      "19": {
+        "F": {
+          "hist": 0.6253450279794072,
+          "fresh": 0.6239753245088298,
+          "delta": -0.0013697034705774103
+        },
+        "iou_main": {
+          "hist": 0.9146623496762257,
+          "fresh": 0.9134604274985557,
+          "delta": -0.0012019221776700117
+        },
+        "iou_127": {
+          "hist": 0.9146623496762257,
+          "fresh": 0.9134604274985557,
+          "delta": -0.0012019221776700117
+        },
+        "iou_204": {
+          "hist": 0.906099518459069,
+          "fresh": 0.9138170055452866,
+          "delta": 0.007717487086217556
+        },
+        "iou_96": {
+          "hist": 0.8481012658227848,
+          "fresh": 0.8497354497354498,
+          "delta": 0.0016341839126650104
+        },
+        "L_over_H_abs_err": {
+          "hist": 0.6890243902439028,
+          "fresh": 0.6786077235772359,
+          "delta": -0.010416666666666963
+        },
+        "input_sil_iou_orig": {
+          "hist": 0.8809991904706834,
+          "fresh": 0.8476190476190476,
+          "delta": -0.03338014285163582
+        }
+      },
+      "57": {
+        "F": {
+          "hist": 0.18156300795527844,
+          "fresh": 0.15830375857002935,
+          "delta": -0.023259249385249092
+        },
+        "iou_main": {
+          "hist": 0.8359398052522868,
+          "fresh": 0.8360881542699724,
+          "delta": 0.0001483490176855673
+        },
+        "iou_127": {
+          "hist": 0.7977463160936146,
+          "fresh": 0.8360881542699724,
+          "delta": 0.038341838176357834
+        },
+        "iou_204": {
+          "hist": 0.8048898806636267,
+          "fresh": 0.8410008866121564,
+          "delta": 0.036111005948529784
+        },
+        "iou_96": {
+          "hist": 0.8720602069614299,
+          "fresh": 0.9105769230769231,
+          "delta": 0.03851671611549312
+        },
+        "L_over_H_abs_err": {
+          "hist": 1.0759276437847864,
+          "fresh": 1.0645640074211498,
+          "delta": -0.011363636363636687
+        },
+        "input_sil_iou_orig": {
+          "hist": 0.7908148435229144,
+          "fresh": 0.9113680154142582,
+          "delta": 0.12055317189134374
+        }
+      }
+    },
+    "note": "fresh 1536 (T006 new entry, same object/seed/inference config) vs T002 historical 1536; under the unified recipe masks the silhouette difference nearly vanishes (obj57 iou_main delta +0.0001) whereas the old T002 metric differed (0.7908 vs 0.9114), showing the old T002 silhouette metric used minRGB<245 on the white-bg photo instead of the deployment alpha mask."
+  },
+  "comparability_checks": {
+    "artifact_manifest_rows": 38,
+    "missing_side_png": 0,
+    "missing_row_json": 0,
+    "missing_manifest_json": 0,
+    "empty_generated_masks": 0,
+    "empty_reference_masks": 0,
+    "input_sha_match": "verified programmatically: T002 run_manifest inputs sha256 == T006 manifest inputs sha256 for same object (e.g. obj19 959d2482fbe48582...)",
+    "t002_old_metric_vs_unified": "T002 eval_stream norm_mask used generated alpha>204 and photo minRGB<245 (white-bg RGB), 256^2 with 5% margin; T006 t006_infer_eval used gen alpha>127 and cached RGBA alpha>204 on 96^2/80px. T007 unified uses alpha>127 both on 256^2/244px + flip max. This explains most of the old T006 silhouette delta.",
+    "t006_96_recipe_diagnostic": "reported as iou_96; direction consistent with main (5/6 improved, median +0.0269)"
+  },
+  "gate": {
+    "criterion": "obj-median proxy F >= +0.01 OR real silhouette IoU >= +0.02, with >=4/6 objects improved in consistent direction, other main metric median >= -0.005, ratio/completeness not systematically worse, sensitivity/LOO not dominated by one object/algorithm",
+    "F_median": 0.025280489923492466,
+    "F_improved": 5,
+    "iou_main_median": 0.014003764668626684,
+    "iou_main_improved": 5,
+    "iou_127_median": 0.0477898209683601,
+    "iou_204_median": 0.05211670105330357,
+    "iou_96_median": 0.02687863949124636,
+    "L_over_H_abs_err_median": -0.020383607688673866,
+    "L_over_H_improved_objects": 4,
+    "object_direction": [
+      {
+        "object": 19,
+        "group": -1,
+        "dF": -0.027322,
+        "diou_main": -0.007842
+      },
+      {
+        "object": 57,
+        "group": 18,
+        "dF": 0.067995,
+        "diou_main": 0.068165
+      },
+      {
+        "object": 82,
+        "group": 5,
+        "dF": 0.016427,
+        "diou_main": 0.038824
+      },
+      {
+        "object": 111,
+        "group": 8,
+        "dF": 0.004578,
+        "diou_main": 0.016191
+      },
+      {
+        "object": 265,
+        "group": 13,
+        "dF": 0.076783,
+        "diou_main": 0.011817
+      },
+      {
+        "object": 399,
+        "group": 16,
+        "dF": 0.034134,
+        "diou_main": 0.010337
+      }
+    ],
+    "passes_F_criterion": true,
+    "passes_iou_criterion": false,
+    "other_main_metric_ok": true,
+    "ratio_completeness_ok": true,
+    "loo_robust_F": true,
+    "loo_robust_iou_main": true,
+    "sensitivity_consistent": true,
+    "verdict": "RECOMMEND entering independent confirmation (24 clean 1024_cascade runs on locked 12 objects x 2 seeds) with new approval; do NOT switch default yet",
+    "note": "F criterion satisfied (median +0.0253, 5/6); real silhouette criterion met on raw iou_127 (+0.0478, 6/6) but not on flip-max iou_main (+0.0140, 5/6). LOO all positive for both; bootstrap CI for F crosses 0 (N=6), so confirmation is required. Default stays 1536_cascade."
+  }
+}
