@@ -1,0 +1,49 @@
+logical_id,mode,object,seed,status,side_png_sha16,glb_sha16,F,iou_main
+new_1024c_115_s42,1024_cascade,115,42,success,c218a7f5e74f093d,d092eed8304b13ff,0.468903,0.952157
+base_1536_115_s42,1536_cascade_hist,115,42,success,a15ba8ffa66918b5,NA(deleted by T002 streaming eval),0.451249,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_115_s123,1024_cascade,115,123,success,88a9ed3ed7ece48d,dc3a1c1393ebc9eb,0.517808,0.957095
+base_1536_115_s123,1536_cascade_hist,115,123,success,b4cd8b1e44634936,NA(deleted by T002 streaming eval),0.482828,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_207_s42,1024_cascade,207,42,success,4418360830c3c4d1,b423b80a2e05ae09,0.406627,0.748009
+base_1536_207_s42,1536_cascade_hist,207,42,success,3d06ec3c5224f570,NA(deleted by T002 streaming eval),0.48116,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_207_s123,1024_cascade,207,123,success,b66d364f1ef5f486,b681d28bc2d1b871,0.374302,0.748344
+base_1536_207_s123,1536_cascade_hist,207,123,success,4afa75081b2d48ed,NA(deleted by T002 streaming eval),0.385713,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_304_s42,1024_cascade,304,42,success,f27ae8fc323c442d,645291ac372a3bd5,0.265945,0.763638
+base_1536_304_s42,1536_cascade_hist,304,42,success,65cb583f5b4d2e26,NA(deleted by T002 streaming eval),0.312663,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_304_s123,1024_cascade,304,123,success,92eb7bf94dc53168,d63ac94704b3bc08,0.374489,0.6678
+base_1536_304_s123,1536_cascade_hist,304,123,success,031db6f4bb337dff,NA(deleted by T002 streaming eval),0.334002,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_309_s42,1024_cascade,309,42,success,2a4aa6b3d5748f0d,45f40cb984439b4a,0.433883,0.802036
+base_1536_309_s42,1536_cascade_hist,309,42,success,f4efbe135780aa62,NA(deleted by T002 streaming eval),0.397671,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_309_s123,1024_cascade,309,123,success,1219cc7f4ea02957,5a7c9298dffb0d13,0.573427,0.802421
+base_1536_309_s123,1536_cascade_hist,309,123,success,89d632bb031ef33a,NA(deleted by T002 streaming eval),0.546551,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_363_s42,1024_cascade,363,42,success,fb3ee128fb69be1c,b90e4cff1e7ea237,0.472663,0.940584
+base_1536_363_s42,1536_cascade_hist,363,42,success,9d3451e2401a6e33,NA(deleted by T002 streaming eval),0.434117,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_363_s123,1024_cascade,363,123,success,20a6bb765a577421,8046b8d4cf851243,0.435401,0.789129
+base_1536_363_s123,1536_cascade_hist,363,123,success,2cdaa048bfdb7937,NA(deleted by T002 streaming eval),0.423535,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_499_s42,1024_cascade,499,42,success,7f178b51138e5bef,d6c67870efe96b4f,0.465347,0.954855
+base_1536_499_s42,1536_cascade_hist,499,42,success,40090a449af27d23,NA(deleted by T002 streaming eval),0.376635,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_499_s123,1024_cascade,499,123,success,4caa9b686d786734,b2aa5b13dd94d0e7,0.297505,0.961942
+base_1536_499_s123,1536_cascade_hist,499,123,success,f59ba7eb8b12cbe0,NA(deleted by T002 streaming eval),0.293314,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_533_s42,1024_cascade,533,42,success,de51a747d5b7dc29,c15c101fd47db015,0.690481,0.92767
+base_1536_533_s42,1536_cascade_hist,533,42,success,249b81bb7a587405,NA(deleted by T002 streaming eval),0.628395,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_533_s123,1024_cascade,533,123,success,794bdabac95787ad,21e695c35129b1ec,0.528356,0.943384
+base_1536_533_s123,1536_cascade_hist,533,123,success,a4460d29baf6a576,NA(deleted by T002 streaming eval),0.533287,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_583_s42,1024_cascade,583,42,success,3d04ddbeb134455f,1be96aa37d6446da,0.422741,0.799321
+base_1536_583_s42,1536_cascade_hist,583,42,success,29f5c4ec0237465a,NA(deleted by T002 streaming eval),0.404061,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_583_s123,1024_cascade,583,123,success,e1e1ef4df23236c1,3b700b4bcb33c042,0.722509,0.95808
+base_1536_583_s123,1536_cascade_hist,583,123,success,161477f98425b88f,NA(deleted by T002 streaming eval),0.728808,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_648_s42,1024_cascade,648,42,success,a19573eaac419601,c07b1bd5478b80de,0.570248,0.926926
+base_1536_648_s42,1536_cascade_hist,648,42,success,b776e8a84d1bbf84,NA(deleted by T002 streaming eval),0.566206,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_648_s123,1024_cascade,648,123,success,662b089d7cefbbdc,8e34cd91cfc5870c,0.654952,0.939615
+base_1536_648_s123,1536_cascade_hist,648,123,success,2464bec9013f69c5,NA(deleted by T002 streaming eval),0.523588,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_692_s42,1024_cascade,692,42,success,de998a6530832708,70687d656eea9e41,0.393627,0.957743
+base_1536_692_s42,1536_cascade_hist,692,42,success,b38662f75cd9787c,NA(deleted by T002 streaming eval),0.42449,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_692_s123,1024_cascade,692,123,success,387b35982737a103,1f9d8e6ba37bcb4c,0.340312,0.963679
+base_1536_692_s123,1536_cascade_hist,692,123,success,4c32a17c3ab1405f,NA(deleted by T002 streaming eval),0.398061,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_703_s42,1024_cascade,703,42,success,ee49b3ff7dcb6c92,c3d89c6dffab3e92,0.645775,0.957284
+base_1536_703_s42,1536_cascade_hist,703,42,success,bcc84c20538aaf76,NA(deleted by T002 streaming eval),0.678284,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_703_s123,1024_cascade,703,123,success,60e7c8c7b925493a,afeb4c82244fc840,0.658555,0.831509
+base_1536_703_s123,1536_cascade_hist,703,123,success,dbc2e278d5e8ae07,NA(deleted by T002 streaming eval),0.56544,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_767_s42,1024_cascade,767,42,success,3270c09c6b7bf4c5,52999b2650124f45,0.656893,0.917968
+base_1536_767_s42,1536_cascade_hist,767,42,success,1d7d77b626732ba5,NA(deleted by T002 streaming eval),0.700863,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)
+new_1024c_767_s123,1024_cascade,767,123,success,276e4448a7d15dd4,69b755c491878943,0.688373,0.955378
+base_1536_767_s123,1536_cascade_hist,767,123,success,de48cc713aa4e01c,NA(deleted by T002 streaming eval),0.630518,NA(T002 row not stored; recomputed unified in unified_side_metrics.csv)

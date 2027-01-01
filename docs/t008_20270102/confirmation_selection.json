@@ -1,0 +1,38 @@
+{
+  "objects": [
+    115,
+    207,
+    304,
+    309,
+    363,
+    499,
+    533,
+    583,
+    648,
+    692,
+    703,
+    767
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "confirmation_sha256": "352a9159e91444c038891770d31b1ba225e587e4d5780a6289803c9c00d6c85b",
+  "source": "docs/t006_20261230/selection.json @ T006 commit 68d2167 (locked before pilot inference)",
+  "groups": {
+    "115": -1,
+    "207": 5,
+    "304": 5,
+    "309": 13,
+    "363": 5,
+    "499": -1,
+    "533": 8,
+    "583": -1,
+    "648": 5,
+    "692": 8,
+    "703": -1,
+    "767": -1
+  },
+  "n_pairs": 24,
+  "note": "T008 confirmation set; pilot 6 and fault ids 769/576 excluded; 816-820 closed"
+}
