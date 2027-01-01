@@ -40,6 +40,18 @@ SHAPE_RANK, SHAPE_ALPHA = 16, 16.0
 TEX_RANK, TEX_ALPHA = 8, 8.0
 INFERENCE_SCHEMA = "trellis.inference-run.v2"
 PIPELINE_TYPE = "1536_cascade (shape 512->1536; custom infer_one recipe)"
+SUPPORTED_PIPELINE_TYPES = ("1024", "1024_cascade", "1536_cascade")
+DEFAULT_PIPELINE_TYPE = "1536_cascade"
+
+
+def pipeline_type_label(pipeline_type: str) -> str:
+    if pipeline_type == "1024":
+        return "1024 (native: SS 64^3 + shape direct 1024)"
+    if pipeline_type == "1024_cascade":
+        return "1024_cascade (SS 32^3 + shape 512->1024)"
+    if pipeline_type == "1536_cascade":
+        return "1536_cascade (SS 32^3 + shape 512->1536)"
+    raise ValueError(f"unsupported pipeline_type {pipeline_type!r}")
 
 
 def sha256_file(path: Path) -> str:
@@ -141,7 +153,7 @@ def build_run_manifest(args, paths, ss_record, ss_rank, ss_alpha, pipe):
         "pipeline": {
             "root": str(PKG.resolve()),
             "config": describe_file(pipeline_config),
-            "pipeline_type": PIPELINE_TYPE,
+            "pipeline_type": args.pipeline_type_label if hasattr(args, 'pipeline_type_label') else PIPELINE_TYPE,
             "base_components": {
                 name: {
                     "configured_reference": model_args.get("models", {}).get(name),
@@ -171,7 +183,7 @@ def build_run_manifest(args, paths, ss_record, ss_rank, ss_alpha, pipe):
             "loaded": ss_record is not None,
         },
         "recipe": {
-            "pipeline_type": PIPELINE_TYPE,
+            "pipeline_type": getattr(args, 'pipeline_type_label', PIPELINE_TYPE),
             "seed": args.seed,
             "ss_steps": SS_STEPS,
             "shape_steps": SHAPE_STEPS,
@@ -302,20 +314,80 @@ def build_pipeline(device="cuda", shape_recipe=None):
     return p
 
 
-def infer_one(p, image_path, out_path, seed=42, ss_weight=None, ss_rank=None, ss_alpha=None, crop_scale=1.0):
+
+
+
+def _sample_ss_with_native(p, ss_cond, ss_res, save_dir=None):
+    """Run the SS flow once; return coords at `ss_res` and optionally save native 64^3 logits/occ/coords.
+
+    The deployment branch (`sample_sparse_structure`) decodes the native 64^3 SS latent,
+    thresholds >0 and max-pools to 32^3.  Here we do the same but from a single sampling pass so
+    64^3 and 32^3 views are consistent and the raw latent/logits can be kept for diagnostics.
+    """
+    flow_model = p.models['sparse_structure_flow_model']
+    reso = flow_model.resolution
+    noise = torch.randn(1, flow_model.in_channels, reso, reso, reso).to(p.device)
+    sampler_params = {**p.sparse_structure_sampler_params, **{'steps': SS_STEPS}}
+    if p.low_vram:
+        flow_model.to(p.device)
+    z_s = p.sparse_structure_sampler.sample(flow_model, noise, **ss_cond, **sampler_params,
+                                            verbose=True, tqdm_desc="Sampling sparse structure").samples
+    if p.low_vram:
+        flow_model.cpu()
+    decoder = p.models['sparse_structure_decoder']
+    if p.low_vram:
+        decoder.to(p.device)
+    logits = decoder(z_s).float()
+    if p.low_vram:
+        decoder.cpu()
+    occ64 = logits > 0
+    if save_dir is not None:
+        save_dir = Path(save_dir); save_dir.mkdir(parents=True, exist_ok=True)
+        np.save(save_dir / 'ss_logits64.npy', logits[0, 0].detach().cpu().numpy().astype(np.float16))
+        np.save(save_dir / 'ss_occ64.npy', occ64[0, 0].detach().cpu().numpy().astype(bool))
+        np.save(save_dir / 'ss_latent.npy', z_s.detach().float().cpu().numpy())
+        (save_dir / 'ss_noise_sha256.txt').write_text(
+            hashlib.sha256(noise.detach().cpu().numpy().tobytes()).hexdigest() + '\n')
+    if ss_res == 64:
+        decoded = occ64
+    else:
+        ratio = occ64.shape[-1] // ss_res
+        decoded = torch.nn.functional.max_pool3d(occ64.float(), ratio, ratio, 0) > 0.5 if ratio > 1 else occ64
+    coords = torch.argwhere(decoded)[:, [0, 2, 3, 4]].int()
+    return coords, occ64, logits
+
+
+def infer_one(p, image_path, out_path, seed=42, ss_weight=None, ss_rank=None, ss_alpha=None, crop_scale=1.0,
+              pipeline_type=DEFAULT_PIPELINE_TYPE, save_ss_dir=None):
+    if pipeline_type not in SUPPORTED_PIPELINE_TYPES:
+        raise ValueError(f'unsupported pipeline_type {pipeline_type!r}')
     with Image.open(image_path) as source:
         image = source.copy()
     pre = p.preprocess_image(image, crop_scale=crop_scale)
     torch.manual_seed(seed); np.random.seed(seed)
     p.shape_slat_normalization = getattr(p, "_shape_normalization", NORM["shape"])
+    ss_res = 64 if pipeline_type == "1024" else 32
     with torch.inference_mode():
         cond_512 = p.get_cond([pre], 512)
         cond_1024 = p.get_cond([pre], 1024)
-        coords = p.sample_sparse_structure(p.get_ss_cond([pre]), 32, 1, {"steps": SS_STEPS})
-        shape_slat, res = p.sample_shape_slat_cascade(
-            cond_512, cond_1024,
-            p.models["shape_slat_flow_model_512"], p.models["shape_slat_flow_model_1024"],
-            512, 1536, coords, {"steps": SHAPE_STEPS}, 49152)
+        coords, occ64, logits = _sample_ss_with_native(p, p.get_ss_cond([pre]), ss_res, save_ss_dir)
+        p._last_ss_coords64 = int(occ64.sum())
+        p._last_ss_resolution = ss_res
+        shape_tokens = int(coords.shape[0])
+        if pipeline_type == "1024":
+            shape_slat = p.sample_shape_slat(cond_1024, p.models["shape_slat_flow_model_1024"],
+                                             coords, {"steps": SHAPE_STEPS})
+            res = 1024
+        elif pipeline_type == "1024_cascade":
+            shape_slat, res = p.sample_shape_slat_cascade(
+                cond_512, cond_1024,
+                p.models["shape_slat_flow_model_512"], p.models["shape_slat_flow_model_1024"],
+                512, 1024, coords, {"steps": SHAPE_STEPS}, 49152)
+        else:
+            shape_slat, res = p.sample_shape_slat_cascade(
+                cond_512, cond_1024,
+                p.models["shape_slat_flow_model_512"], p.models["shape_slat_flow_model_1024"],
+                512, 1536, coords, {"steps": SHAPE_STEPS}, 49152)
         p._last_shape_resolution = int(res)
         p.shape_slat_normalization = {"mean": NORM["tex"]["mean"], "std": NORM["tex"]["std"]}
         torch.manual_seed(seed); np.random.seed(seed)
@@ -330,7 +402,9 @@ def infer_one(p, image_path, out_path, seed=42, ss_weight=None, ss_rank=None, ss
                  decimation_target=1000000, taubin_iters=18, taubin_lam=0.5,
                  taubin_mu=-0.53, implicit_t=2.0, verbose=False)
     glb.export(str(out_path))
-    return int(coords.shape[0]), out_path.stat().st_size
+    return int(coords.shape[0]), out_path.stat().st_size, {'pipeline_type': pipeline_type,
+            'ss_resolution': ss_res, 'shape_resolution': int(res), 'ss_coords': int(coords.shape[0]),
+            'shape_token_count': shape_tokens, 'ss_coords64': int(occ64.sum())}
 
 
 def _caller_path(value):
@@ -357,6 +431,11 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--crop-scale", type=float, default=1.0,
                     help="foreground square crop scale; must match the training recipe (default: 1.0)")
+    ap.add_argument("--pipeline-type", default=DEFAULT_PIPELINE_TYPE,
+                    choices=list(SUPPORTED_PIPELINE_TYPES),
+                    help="inference pipeline: 1024 (native SS 64^3 + direct shape 1024), 1024_cascade, or 1536_cascade (default)")
+    ap.add_argument("--save-ss-dir", default=None,
+                    help="optional dir to save native SS latent/logits/occ64/noise hash for diagnostics")
     args = ap.parse_args()
     if not args.image and not args.input_dir:
         ap.error("provide --image or --input-dir")
@@ -402,6 +481,9 @@ def main():
         print("SS: pure pretrained (no LoRA)", flush=True)
 
     args.image_preprocess = dict(getattr(pipe, "image_preprocess_config", {}))
+    args.pipeline_type_label = pipeline_type_label(args.pipeline_type)
+    if args.save_ss_dir:
+        args.save_ss_dir = str(_caller_path(args.save_ss_dir))
     run_manifest = build_run_manifest(args, paths, ss_record, ss_rank, ss_alpha, pipe)
     (out_dir / "run_manifest.json").write_text(
         json.dumps(run_manifest, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -412,10 +494,16 @@ def main():
         t0 = time.time()
         op = out_dir / (ip.stem + ".glb")
         try:
-            ncoord, nbytes = infer_one(pipe, ip, op, args.seed, crop_scale=args.crop_scale)
+            ncoord, nbytes, details = infer_one(pipe, ip, op, args.seed, crop_scale=args.crop_scale,
+                                                pipeline_type=args.pipeline_type,
+                                                save_ss_dir=args.save_ss_dir)
             row = dict(image=str(ip), glb=str(op), bytes=nbytes, ss_coords=ncoord,
                        sec=round(time.time() - t0, 1), status="success",
-                       pipeline_type="1536_cascade", shape_resolution=getattr(pipe,"_last_shape_resolution",None))
+                       pipeline_type=details['pipeline_type'],
+                       ss_resolution=details['ss_resolution'],
+                       shape_resolution=details['shape_resolution'],
+                       shape_token_count=details['shape_token_count'],
+                       ss_coords64=details['ss_coords64'])
         except Exception as e:
             row = dict(image=str(ip), status="failed", error=repr(e))
             print("FAILED", ip, repr(e), flush=True)
