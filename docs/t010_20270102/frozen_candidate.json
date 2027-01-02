@@ -1,0 +1,5 @@
+{
+  "candidate": "NONE",
+  "status": "NO_CANDIDATE_PASSED",
+  "reason": "logits saturated (t<=1 deletes 0 voxels; t>=2 deletes <=4/5133); small-island pruning deletes 0 voxels (FP are body-connected); drop_low_0.1 and photo-mask constraint lose recall or fail to reduce FP; no candidate meets frozen gate (3D IoU >=+0.02, precision >=+0.03, recall drop <=0.02, real-silhouette >=-0.005)"
+}

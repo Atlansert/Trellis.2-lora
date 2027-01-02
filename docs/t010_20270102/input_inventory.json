@@ -1,0 +1,199 @@
+{
+  "t009_keys": 8,
+  "t009_rows": 32,
+  "t009_smoke_debug": [
+    "4 pure python/tensor errors at 19/42 before GLB export; no mesh produced"
+  ],
+  "t006_dedup": [
+    {
+      "object": 19,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "c410a1cb97ddb055"
+    },
+    {
+      "object": 57,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "cef05205a0aadae2"
+    },
+    {
+      "object": 82,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "9141421335f622fe"
+    },
+    {
+      "object": 111,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "e1657110d2d288ce"
+    },
+    {
+      "object": 265,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "5e957416817fdac7"
+    },
+    {
+      "object": 399,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "ec3d3ea3a99bf3f6"
+    },
+    {
+      "object": 19,
+      "seed": 123,
+      "t006_match": true,
+      "pred_occ64_sha16": "32cd4348d0ed24e2"
+    },
+    {
+      "object": 111,
+      "seed": 123,
+      "t006_match": true,
+      "pred_occ64_sha16": "b25aad4ae0267057"
+    }
+  ],
+  "extra_seed123": [
+    {
+      "object": 57,
+      "seed": 123,
+      "occ64_sha16": "ead71bf7f969f8ea",
+      "logits_sha16": "31c08eb2c18f5e5e"
+    },
+    {
+      "object": 82,
+      "seed": 123,
+      "occ64_sha16": "c77fe73a621e5b9f",
+      "logits_sha16": "38e4beab2f2a0df5"
+    },
+    {
+      "object": 265,
+      "seed": 123,
+      "occ64_sha16": "528cbf94f085dea1",
+      "logits_sha16": "1985f4a8c7850c4a"
+    },
+    {
+      "object": 399,
+      "seed": 123,
+      "occ64_sha16": "214f0ed4faefdc48",
+      "logits_sha16": "4f48b756f7fa674f"
+    }
+  ],
+  "t003_extension": [],
+  "logits": {
+    "019__s42": {
+      "dtype": "float16",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "min": -203.75,
+      "max": 182.125,
+      "frac_gt0": 0.01546478271484375,
+      "frac_0_to_0p5": 0.0,
+      "frac_0p5_to_2": 3.814697265625e-06,
+      "frac_2_to_4": 0.0
+    },
+    "057__s42": {
+      "dtype": "float16",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "min": -201.125,
+      "max": 180.25,
+      "frac_gt0": 0.01920318603515625,
+      "frac_0_to_0p5": 0.0,
+      "frac_0p5_to_2": 3.814697265625e-06,
+      "frac_2_to_4": 3.814697265625e-06
+    },
+    "082__s42": {
+      "dtype": "float16",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "min": -202.625,
+      "max": 174.375,
+      "frac_gt0": 0.0150604248046875,
+      "frac_0_to_0p5": 1.1444091796875e-05,
+      "frac_0p5_to_2": 7.62939453125e-06,
+      "frac_2_to_4": 7.62939453125e-06
+    },
+    "111__s42": {
+      "dtype": "float16",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "min": -195.0,
+      "max": 181.125,
+      "frac_gt0": 0.022052764892578125,
+      "frac_0_to_0p5": 0.0,
+      "frac_0p5_to_2": 7.62939453125e-06,
+      "frac_2_to_4": 0.0
+    },
+    "265__s42": {
+      "dtype": "float16",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "min": -202.0,
+      "max": 170.75,
+      "frac_gt0": 0.01958465576171875,
+      "frac_0_to_0p5": 0.0,
+      "frac_0p5_to_2": 1.1444091796875e-05,
+      "frac_2_to_4": 3.814697265625e-06
+    },
+    "399__s42": {
+      "dtype": "float16",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "min": -202.0,
+      "max": 172.375,
+      "frac_gt0": 0.01958465576171875,
+      "frac_0_to_0p5": 7.62939453125e-06,
+      "frac_0p5_to_2": 7.62939453125e-06,
+      "frac_2_to_4": 1.52587890625e-05
+    },
+    "019__s123": {
+      "dtype": "float16",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "min": -197.5,
+      "max": 161.875,
+      "frac_gt0": 0.010791778564453125,
+      "frac_0_to_0p5": 0.0,
+      "frac_0p5_to_2": 1.1444091796875e-05,
+      "frac_2_to_4": 0.0
+    },
+    "111__s123": {
+      "dtype": "float16",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "min": -197.375,
+      "max": 167.75,
+      "frac_gt0": 0.017486572265625,
+      "frac_0_to_0p5": 0.0,
+      "frac_0p5_to_2": 3.814697265625e-06,
+      "frac_2_to_4": 7.62939453125e-06
+    }
+  },
+  "files": {}
+}
