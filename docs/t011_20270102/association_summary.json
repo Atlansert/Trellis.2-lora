@@ -1,0 +1,49 @@
+{
+  "n_t9_rows": 16,
+  "n_t002_rows": 840,
+  "analyses": [
+    {
+      "name": "real-vs-proxy silhouette loss vs oracle F gain (n=6)",
+      "spearman": -0.2,
+      "p": 0.704,
+      "x": [
+        0.0365,
+        0.0202,
+        0.0085,
+        0.0366,
+        0.0425,
+        0.0216
+      ],
+      "dF": [
+        0.2022,
+        0.5037,
+        0.0865,
+        0.438,
+        0.0104,
+        0.1967
+      ],
+      "note": "descriptive, n=6, not causal"
+    },
+    {
+      "name": "real-vs-proxy silhouette loss vs oracle real-side IoU gain (n=6)",
+      "spearman": -0.08571428571428573,
+      "p": 0.8717434402332361,
+      "dIoU": [
+        0.005,
+        0.1222,
+        0.0381,
+        0.0164,
+        0.0404,
+        0.0001
+      ],
+      "note": "descriptive, n=6"
+    },
+    {
+      "name": "E64 reference-photo IoU vs T002 pretrained F (70 val objects, cache-only)",
+      "n": 210,
+      "spearman": -0.04660003582907475,
+      "p": 0.5018173764214646,
+      "note": "no causal claim; proxy F is against Meshy, not real 3D GT"
+    }
+  ]
+}

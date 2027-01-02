@@ -1,0 +1,93 @@
+{
+  "schema": "t011.audit_summary.v1",
+  "cpu_only": true,
+  "new_gpu": 0,
+  "new_training": 0,
+  "coverage": {
+    "metadata": 810,
+    "manifest": 809,
+    "pair_quality_measured": 809,
+    "ss_supervision_measured": 809,
+    "calibration_objects": [
+      3,
+      34,
+      50,
+      85,
+      110,
+      121,
+      161,
+      180,
+      187,
+      203,
+      214,
+      233,
+      245,
+      260,
+      261,
+      278,
+      296,
+      297,
+      300,
+      316,
+      343,
+      397,
+      412,
+      435,
+      439,
+      468,
+      485,
+      487,
+      512,
+      560,
+      592,
+      594,
+      600,
+      640,
+      669,
+      712,
+      739,
+      789
+    ]
+  },
+  "tiers_all": {
+    "HIGH": 767,
+    "REVIEW": 42
+  },
+  "tiers_train": {
+    "HIGH": 705,
+    "REVIEW": 34
+  },
+  "real_vs_proxy": {
+    "train_iou_main_mean": 0.962783581633133,
+    "val_iou_main_mean": 0.9610696563760686,
+    "train_LH_rel_err_med_abs": 0.019946420761043845
+  },
+  "supervision": {
+    "E64_S64_iou_mean": 0.9998387025995863,
+    "E64_photo_iou_mean": 0.8942006635992522,
+    "E32_photo_iou_mean": 0.8063552303724086,
+    "E64_LH_err_med": 0.4666666666666668,
+    "E32_LH_err_med": 0.6829931972789121
+  },
+  "T010_recheck": {
+    "uniform_scale_095_100_105_mean_iou": [
+      0.3745966129771019,
+      0.3974811107720089,
+      0.380771510567836
+    ],
+    "extra_seed123_iou": [
+      0.1688,
+      0.2882,
+      0.4216,
+      0.5403
+    ],
+    "note": "uniform global scale and 4 extra seeds do not explain the P64-vs-R64 gap"
+  },
+  "hypotheses": {
+    "H1_real_vs_proxy_conflict": "PARTIAL SUPPORT: real vs cached same-yaw proxy side IoU mean 0.963 (high), but L/H rel error median ~2% and tail >25% exists; overall proxy is close on silhouette, so H1 is not the dominant global explanation, but LOW tail needs review.",
+    "H2_SS64_supervision_systematic_difference": "SUPPORTED: E64/S64 agree (IoU 0.9998), so target provenance is consistent, BUT E64 photo side IoU 0.895 and E32 0.807 with L/H abs error median 0.475->0.682 show the supervision representation itself loses real-photo contour accuracy and short-axis ratio; predicted SS64 further deviates (T010 IoU 0.3975 vs reference).",
+    "H3_condition_view_crop_weight": "NOT MEASURED DIRECTLY: training loader probabilities A/B/M known (real/render mixing); full 739 real+cached RGBA verified consistent with deployment preprocessing; no new DINO forward run (would need GPU).",
+    "H4_generation_model_error": "SUPPORTED CO-EXISTING: T009 shows reference SS support gives +0.027 real IoU / +0.199 F under same Shape path, so predicted support quality is a major factor; not solely data."
+  },
+  "recommendation": "Prioritize SS64 supervision/condition alignment (H2/H4): train/evaluate with higher consistency between real photo and SS64 target, filter explicit LOW conflicts, and verify in T012 (NOT AUTHORIZED HERE) with same-base paired SS64 training. Do not delete REVIEW/LOW wholesale; prefer confidence weighting and explicit fixes. Default stays 1536_cascade, 816-820 closed."
+}

@@ -1,0 +1,170 @@
+{
+  "total_metadata": 810,
+  "manifest_records": 809,
+  "splits": {
+    "train": 739,
+    "val": 70,
+    "excluded_from_manifest": 1
+  },
+  "near_dup_edges": 1312,
+  "multi_groups": 30,
+  "excluded": [
+    {
+      "no": 107,
+      "sha16": "5b19a877fc3e61fe",
+      "reason": "manifest exclusion (yaw mismatch per T002 pairing audit)"
+    }
+  ],
+  "groups": {
+    "0": {
+      "members": 129,
+      "train": 129,
+      "val": 0
+    },
+    "1": {
+      "members": 104,
+      "train": 104,
+      "val": 0
+    },
+    "2": {
+      "members": 62,
+      "train": 62,
+      "val": 0
+    },
+    "3": {
+      "members": 14,
+      "train": 14,
+      "val": 0
+    },
+    "4": {
+      "members": 12,
+      "train": 12,
+      "val": 0
+    },
+    "5": {
+      "members": 8,
+      "train": 0,
+      "val": 8
+    },
+    "6": {
+      "members": 8,
+      "train": 8,
+      "val": 0
+    },
+    "7": {
+      "members": 5,
+      "train": 5,
+      "val": 0
+    },
+    "8": {
+      "members": 4,
+      "train": 0,
+      "val": 4
+    },
+    "9": {
+      "members": 3,
+      "train": 3,
+      "val": 0
+    },
+    "10": {
+      "members": 3,
+      "train": 3,
+      "val": 0
+    },
+    "11": {
+      "members": 3,
+      "train": 3,
+      "val": 0
+    },
+    "12": {
+      "members": 3,
+      "train": 3,
+      "val": 0
+    },
+    "13": {
+      "members": 3,
+      "train": 0,
+      "val": 3
+    },
+    "14": {
+      "members": 3,
+      "train": 3,
+      "val": 0
+    },
+    "15": {
+      "members": 3,
+      "train": 3,
+      "val": 0
+    },
+    "16": {
+      "members": 2,
+      "train": 0,
+      "val": 2
+    },
+    "17": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "18": {
+      "members": 2,
+      "train": 0,
+      "val": 2
+    },
+    "19": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "20": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "21": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "22": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "23": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "24": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "25": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "26": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "27": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "28": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    },
+    "29": {
+      "members": 2,
+      "train": 2,
+      "val": 0
+    }
+  }
+}
