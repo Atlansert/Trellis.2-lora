@@ -1,0 +1,14 @@
+{
+  "code_hash16": "d1758a8f7d2e4998",
+  "inference_py_sha16": "8696a94ce7dcd961",
+  "weights": {
+    "ss_weight": null,
+    "shape_weight": null,
+    "texture": "/data/lzx/TRELLIS.2/infer_package/adapters/tex_r8_s5000.safetensors"
+  },
+  "steps": {
+    "ss": 12,
+    "shape": 12,
+    "tex": 12
+  }
+}

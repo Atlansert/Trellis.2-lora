@@ -1,0 +1,99 @@
+{
+  "schema": "t009.plan.v1",
+  "objects": [
+    19,
+    57,
+    82,
+    111,
+    265,
+    399
+  ],
+  "seed_map": {
+    "19": [
+      42,
+      123
+    ],
+    "57": [
+      42
+    ],
+    "82": [
+      42
+    ],
+    "111": [
+      42,
+      123
+    ],
+    "265": [
+      42
+    ],
+    "399": [
+      42
+    ]
+  },
+  "keys": [
+    {
+      "object": 19,
+      "seed": 42,
+      "group": -1
+    },
+    {
+      "object": 19,
+      "seed": 123,
+      "group": -1
+    },
+    {
+      "object": 57,
+      "seed": 42,
+      "group": 18
+    },
+    {
+      "object": 82,
+      "seed": 42,
+      "group": 5
+    },
+    {
+      "object": 111,
+      "seed": 42,
+      "group": 8
+    },
+    {
+      "object": 111,
+      "seed": 123,
+      "group": 8
+    },
+    {
+      "object": 265,
+      "seed": 42,
+      "group": 13
+    },
+    {
+      "object": 399,
+      "seed": 42,
+      "group": 16
+    }
+  ],
+  "n_keys": 8,
+  "n_target_runs": 32,
+  "arms": [
+    "P64-D",
+    "R64-D",
+    "P32-C",
+    "R32-C"
+  ],
+  "arm_def": {
+    "P64-D": "predicted native occ64 -> shape 1024 direct (SS res 64, shape target 1024)",
+    "R64-D": "reference occ64 (T005 D64) -> shape 1024 direct",
+    "P32-C": "predicted occ64 maxpool2->32 -> shape 512->1024 cascade",
+    "R32-C": "reference occ64 maxpool2->32 -> shape 512->1024 cascade"
+  },
+  "budget": {
+    "new_ss_predictions_max": 8,
+    "full_mesh_generation_attempts_max": 32,
+    "smoke": "object 19 seed42 all 4 arms (counted in 32)"
+  },
+  "weights": "clean pretrained SS (--ss-weight \"\") + pretrained Shape (--shape-weight \"\") + fixed tex_r8_s5000; no LoRA",
+  "input": "original white-side RGB (archive_20261226/front-side-split/<no>/<no>_side.png) via deployment BiRefNet + foreground_square_v1/crop1.0",
+  "reference_source": "diagnostics/t005_geometry_chain/arrays/<no>.npz D64 (canonical SS latent -> frozen decoder >0 at 64^3); T005 verified E64==D64 20/20",
+  "code_base": "T006 inference.py (68d2167) + T007 unified evaluator (c82ef69)",
+  "gpu": 4
+}
