@@ -19,7 +19,9 @@
 
 ## 当前交接
 
-- [T012：原生 SS64 训练契约与针对性新机制预检](tasks/T012.md)。用户于1月2日15:13批准：CPU-only；先核实历史训练是否已是16³ latent→64³ occupancy，检查条件分辨率、几何感知目标及拟议对照预算，不重复既有短训、不新增GPU、不训练、不换默认。回执 `results/T012.md`。
+- [T013：512 vs 1024 SS 图像条件分辨率对照](tasks/T013.md)。用户于1月2日17:43批准路线1：最多48次新增SS-only采样（含smoke/失败），12固定验证对象×2 seed×2有效DINO输入尺寸，clean native64权重不变；不训练、不生成Shape/texture/网格、不重渲染、不换默认。回执 `results/T013.md`。
+
+- [T012：原生 SS64 训练契约与针对性新机制预检](tasks/T012.md)。[工作报告](https://github.com/Atlansert/Trellis.2-lora/blob/39acb0a050616fe667e90810f986be8827de4aee/docs/t012_20270102_PREFLIGHT.md)已审查：历史训练已是16³ latent→64³ occupancy；正式回执和逐项证据待补传，未执行新训练。T013先做条件分辨率单变量先导。
 
 - [T011：训练数据配对与 SS64 监督质量审计](tasks/T011.md)。[回执](results/T011.md)已核查，809组侧视/参考测量，739训练（705 HIGH、34 REVIEW，覆盖全部25个训练多成员近重复组），真实代理/SS64/SS32侧轮廓约0.963/0.894/0.806。默认不变。
 
