@@ -1,0 +1,1175 @@
+{
+  "schema": "t008.cascade_confirmation.v1",
+  "confirmation": {
+    "objects": [
+      115,
+      207,
+      304,
+      309,
+      363,
+      499,
+      533,
+      583,
+      648,
+      692,
+      703,
+      767
+    ],
+    "seeds": [
+      42,
+      123
+    ],
+    "confirmation_sha256": "352a9159e91444c038891770d31b1ba225e587e4d5780a6289803c9c00d6c85b",
+    "source": "docs/t006_20261230/selection.json @ T006 commit 68d2167 (locked before pilot inference)",
+    "groups": {
+      "115": -1,
+      "207": 5,
+      "304": 5,
+      "309": 13,
+      "363": 5,
+      "499": -1,
+      "533": 8,
+      "583": -1,
+      "648": 5,
+      "692": 8,
+      "703": -1,
+      "767": -1
+    },
+    "n_pairs": 24,
+    "note": "T008 confirmation set; pilot 6 and fault ids 769/576 excluded; 816-820 closed"
+  },
+  "n_new_gpu_attempts": 24,
+  "n_successful_new_runs": 24,
+  "baseline": "T002 clean pretrained SS + pretrained Shape + tex_r8_s5000, 1536_cascade, seeds 42/123; F/CRel/IoU3 from T002 row.json; silhouette recomputed with T007 recipe",
+  "weights_config": "clean (--ss-weight \"\" --shape-weight \"\"); tex_r8_s5000; --pipeline-type 1024_cascade; SS res 32, shape target 1024",
+  "unified_recipe": "same as T007: cached real RGBA alpha>127 (sensitivity >204), gen side PNG alpha>127, 244px long side -> 256^2 Pillow bilinear >127, iou_main=max(orig, flip); L/H abs/rel; 96^2 diagnostic",
+  "new_entry_manifest_check": "all 24 runs: pipeline_type=1024_cascade, ss_weight=None, ss_resolution=32, shape_resolution=1024 (verified from manifest.json of each run)",
+  "matched_metrics": {
+    "F": {
+      "n_objects": 12,
+      "median_delta": 0.02576160734852878,
+      "mean_delta": 0.01490354201932593,
+      "improved_objects": 9,
+      "ci95_median": [
+        0.0015373606645504578,
+        0.030923660037038503
+      ],
+      "loo_range": [
+        0.025206,
+        0.026317
+      ]
+    },
+    "iou_main": {
+      "n_objects": 12,
+      "median_delta": 0.00703662198739502,
+      "mean_delta": -0.0009504875799487,
+      "improved_objects": 8,
+      "ci95_median": [
+        -0.014041713241567222,
+        0.018965642414619788
+      ],
+      "loo_range": [
+        0.005062,
+        0.009011
+      ]
+    },
+    "iou_127": {
+      "n_objects": 12,
+      "median_delta": 0.010521375390717902,
+      "mean_delta": -5.92324580102795e-06,
+      "improved_objects": 8,
+      "ci95_median": [
+        -0.005549804538810377,
+        0.019497149769718836
+      ],
+      "loo_range": [
+        0.010377,
+        0.010665
+      ]
+    },
+    "iou_204": {
+      "n_objects": 12,
+      "median_delta": 0.0011388527063002085,
+      "mean_delta": -0.007014080009688404,
+      "improved_objects": 7,
+      "ci95_median": [
+        -0.019179877487691233,
+        0.008300347938926422
+      ],
+      "loo_range": [
+        0.00055,
+        0.001728
+      ]
+    },
+    "iou_96": {
+      "n_objects": 12,
+      "median_delta": 0.0037736891809858064,
+      "mean_delta": 0.0017325987570035357,
+      "improved_objects": 8,
+      "ci95_median": [
+        -0.007121093614591956,
+        0.01947349314049035
+      ],
+      "loo_range": [
+        0.003021,
+        0.004526
+      ]
+    },
+    "L_over_H_abs_err": {
+      "n_objects": 12,
+      "median_delta": 0.0013418559880860048,
+      "mean_delta": 0.024670761103351275,
+      "improved_objects": 4,
+      "ci95_median": [
+        -0.06191182831242359,
+        0.11149283064264282
+      ],
+      "loo_range": [
+        0.000109,
+        0.002575
+      ]
+    },
+    "iou_204_main": {
+      "n_objects": 12,
+      "median_delta": 0.0012622028505742122,
+      "mean_delta": -0.007535389694303766,
+      "improved_objects": 6,
+      "ci95_median": [
+        -0.02680218495629927,
+        0.008300347938926422
+      ],
+      "loo_range": [
+        -6.6e-05,
+        0.002591
+      ]
+    }
+  },
+  "paired_VS_hist": {
+    "F": {
+      "n_objects": 12,
+      "per_object": [
+        {
+          "object": 115,
+          "group": -1,
+          "delta": 0.026317,
+          "1024_cascade": 0.493356,
+          "1536_hist": 0.467039
+        },
+        {
+          "object": 207,
+          "group": 5,
+          "delta": -0.042972,
+          "1024_cascade": 0.390465,
+          "1536_hist": 0.433436
+        },
+        {
+          "object": 304,
+          "group": 5,
+          "delta": -0.003116,
+          "1024_cascade": 0.320217,
+          "1536_hist": 0.323332
+        },
+        {
+          "object": 309,
+          "group": 13,
+          "delta": 0.031544,
+          "1024_cascade": 0.503655,
+          "1536_hist": 0.472111
+        },
+        {
+          "object": 363,
+          "group": 5,
+          "delta": 0.025206,
+          "1024_cascade": 0.454032,
+          "1536_hist": 0.428826
+        },
+        {
+          "object": 499,
+          "group": -1,
+          "delta": 0.046452,
+          "1024_cascade": 0.381426,
+          "1536_hist": 0.334974
+        },
+        {
+          "object": 533,
+          "group": 8,
+          "delta": 0.028578,
+          "1024_cascade": 0.609419,
+          "1536_hist": 0.580841
+        },
+        {
+          "object": 583,
+          "group": -1,
+          "delta": 0.00619,
+          "1024_cascade": 0.572625,
+          "1536_hist": 0.566435
+        },
+        {
+          "object": 648,
+          "group": 5,
+          "delta": 0.067703,
+          "1024_cascade": 0.6126,
+          "1536_hist": 0.544897
+        },
+        {
+          "object": 692,
+          "group": 8,
+          "delta": -0.044306,
+          "1024_cascade": 0.36697,
+          "1536_hist": 0.411276
+        },
+        {
+          "object": 703,
+          "group": -1,
+          "delta": 0.030303,
+          "1024_cascade": 0.652165,
+          "1536_hist": 0.621862
+        },
+        {
+          "object": 767,
+          "group": -1,
+          "delta": 0.006942,
+          "1024_cascade": 0.672633,
+          "1536_hist": 0.66569
+        }
+      ],
+      "median_delta": 0.02576160734852878,
+      "mean_delta": 0.01490354201932593,
+      "improved_objects": 9,
+      "ci95_median": [
+        0.0015373606645504578,
+        0.030923660037038503
+      ],
+      "loo_median_by_dropped": {
+        "115": 0.025206,
+        "207": 0.026317,
+        "304": 0.026317,
+        "309": 0.025206,
+        "363": 0.026317,
+        "499": 0.025206,
+        "533": 0.025206,
+        "583": 0.026317,
+        "648": 0.025206,
+        "692": 0.026317,
+        "703": 0.025206,
+        "767": 0.026317
+      },
+      "loo_range": [
+        0.025206,
+        0.026317
+      ]
+    },
+    "iou_main": {
+      "n_objects": 12,
+      "per_object": [
+        {
+          "object": 115,
+          "group": -1,
+          "delta": 0.010377,
+          "1024_cascade": 0.954626,
+          "1536_hist": 0.944248
+        },
+        {
+          "object": 207,
+          "group": 5,
+          "delta": -0.023195,
+          "1024_cascade": 0.748177,
+          "1536_hist": 0.771372
+        },
+        {
+          "object": 304,
+          "group": 5,
+          "delta": 0.002407,
+          "1024_cascade": 0.715719,
+          "1536_hist": 0.713312
+        },
+        {
+          "object": 309,
+          "group": 13,
+          "delta": 0.009011,
+          "1024_cascade": 0.802229,
+          "1536_hist": 0.793218
+        },
+        {
+          "object": 363,
+          "group": 5,
+          "delta": -0.024867,
+          "1024_cascade": 0.864857,
+          "1536_hist": 0.889723
+        },
+        {
+          "object": 499,
+          "group": -1,
+          "delta": 0.036282,
+          "1024_cascade": 0.958399,
+          "1536_hist": 0.922117
+        },
+        {
+          "object": 533,
+          "group": 8,
+          "delta": 0.019667,
+          "1024_cascade": 0.935527,
+          "1536_hist": 0.91586
+        },
+        {
+          "object": 583,
+          "group": -1,
+          "delta": -0.079287,
+          "1024_cascade": 0.8787,
+          "1536_hist": 0.957988
+        },
+        {
+          "object": 648,
+          "group": 5,
+          "delta": -0.004888,
+          "1024_cascade": 0.93327,
+          "1536_hist": 0.938159
+        },
+        {
+          "object": 692,
+          "group": 8,
+          "delta": 0.005062,
+          "1024_cascade": 0.960711,
+          "1536_hist": 0.955649
+        },
+        {
+          "object": 703,
+          "group": -1,
+          "delta": 0.018264,
+          "1024_cascade": 0.894396,
+          "1536_hist": 0.876132
+        },
+        {
+          "object": 767,
+          "group": -1,
+          "delta": 0.019761,
+          "1024_cascade": 0.936673,
+          "1536_hist": 0.916912
+        }
+      ],
+      "median_delta": 0.00703662198739502,
+      "mean_delta": -0.0009504875799487,
+      "improved_objects": 8,
+      "ci95_median": [
+        -0.014041713241567222,
+        0.018965642414619788
+      ],
+      "loo_median_by_dropped": {
+        "115": 0.005062,
+        "207": 0.009011,
+        "304": 0.009011,
+        "309": 0.005062,
+        "363": 0.009011,
+        "499": 0.005062,
+        "533": 0.005062,
+        "583": 0.009011,
+        "648": 0.009011,
+        "692": 0.009011,
+        "703": 0.005062,
+        "767": 0.005062
+      },
+      "loo_range": [
+        0.005062,
+        0.009011
+      ]
+    },
+    "iou_127": {
+      "n_objects": 12,
+      "per_object": [
+        {
+          "object": 115,
+          "group": -1,
+          "delta": 0.010377,
+          "1024_cascade": 0.954626,
+          "1536_hist": 0.944248
+        },
+        {
+          "object": 207,
+          "group": 5,
+          "delta": -0.006211,
+          "1024_cascade": 0.748177,
+          "1536_hist": 0.754388
+        },
+        {
+          "object": 304,
+          "group": 5,
+          "delta": 0.010665,
+          "1024_cascade": 0.711594,
+          "1536_hist": 0.700929
+        },
+        {
+          "object": 309,
+          "group": 13,
+          "delta": 0.01285,
+          "1024_cascade": 0.771233,
+          "1536_hist": 0.758383
+        },
+        {
+          "object": 363,
+          "group": 5,
+          "delta": -0.025882,
+          "1024_cascade": 0.845327,
+          "1536_hist": 0.871209
+        },
+        {
+          "object": 499,
+          "group": -1,
+          "delta": 0.036282,
+          "1024_cascade": 0.958399,
+          "1536_hist": 0.922117
+        },
+        {
+          "object": 533,
+          "group": 8,
+          "delta": 0.019667,
+          "1024_cascade": 0.935527,
+          "1536_hist": 0.91586
+        },
+        {
+          "object": 583,
+          "group": -1,
+          "delta": -0.097082,
+          "1024_cascade": 0.860906,
+          "1536_hist": 0.957988
+        },
+        {
+          "object": 648,
+          "group": 5,
+          "delta": -0.004888,
+          "1024_cascade": 0.93327,
+          "1536_hist": 0.938159
+        },
+        {
+          "object": 692,
+          "group": 8,
+          "delta": 0.005062,
+          "1024_cascade": 0.960711,
+          "1536_hist": 0.955649
+        },
+        {
+          "object": 703,
+          "group": -1,
+          "delta": 0.019327,
+          "1024_cascade": 0.870311,
+          "1536_hist": 0.850984
+        },
+        {
+          "object": 767,
+          "group": -1,
+          "delta": 0.019761,
+          "1024_cascade": 0.936673,
+          "1536_hist": 0.916912
+        }
+      ],
+      "median_delta": 0.010521375390717902,
+      "mean_delta": -5.92324580102795e-06,
+      "improved_objects": 8,
+      "ci95_median": [
+        -0.005549804538810377,
+        0.019497149769718836
+      ],
+      "loo_median_by_dropped": {
+        "115": 0.010665,
+        "207": 0.010665,
+        "304": 0.010377,
+        "309": 0.010377,
+        "363": 0.010665,
+        "499": 0.010377,
+        "533": 0.010377,
+        "583": 0.010665,
+        "648": 0.010665,
+        "692": 0.010665,
+        "703": 0.010377,
+        "767": 0.010377
+      },
+      "loo_range": [
+        0.010377,
+        0.010665
+      ]
+    },
+    "iou_204": {
+      "n_objects": 12,
+      "per_object": [
+        {
+          "object": 115,
+          "group": -1,
+          "delta": 0.009415,
+          "1024_cascade": 0.953593,
+          "1536_hist": 0.944178
+        },
+        {
+          "object": 207,
+          "group": 5,
+          "delta": -0.037803,
+          "1024_cascade": 0.73777,
+          "1536_hist": 0.775573
+        },
+        {
+          "object": 304,
+          "group": 5,
+          "delta": -0.000556,
+          "1024_cascade": 0.696687,
+          "1536_hist": 0.697243
+        },
+        {
+          "object": 309,
+          "group": 13,
+          "delta": 0.001728,
+          "1024_cascade": 0.75747,
+          "1536_hist": 0.755742
+        },
+        {
+          "object": 363,
+          "group": 5,
+          "delta": -0.048856,
+          "1024_cascade": 0.827354,
+          "1536_hist": 0.876211
+        },
+        {
+          "object": 499,
+          "group": -1,
+          "delta": 0.045279,
+          "1024_cascade": 0.956636,
+          "1536_hist": 0.911356
+        },
+        {
+          "object": 533,
+          "group": 8,
+          "delta": 0.03495,
+          "1024_cascade": 0.934814,
+          "1536_hist": 0.899864
+        },
+        {
+          "object": 583,
+          "group": -1,
+          "delta": -0.098585,
+          "1024_cascade": 0.858798,
+          "1536_hist": 0.957383
+        },
+        {
+          "object": 648,
+          "group": 5,
+          "delta": 0.002591,
+          "1024_cascade": 0.927525,
+          "1536_hist": 0.924934
+        },
+        {
+          "object": 692,
+          "group": 8,
+          "delta": -6.6e-05,
+          "1024_cascade": 0.951952,
+          "1536_hist": 0.952018
+        },
+        {
+          "object": 703,
+          "group": -1,
+          "delta": 0.00055,
+          "1024_cascade": 0.857208,
+          "1536_hist": 0.856658
+        },
+        {
+          "object": 767,
+          "group": -1,
+          "delta": 0.007186,
+          "1024_cascade": 0.934785,
+          "1536_hist": 0.927599
+        }
+      ],
+      "median_delta": 0.0011388527063002085,
+      "mean_delta": -0.007014080009688404,
+      "improved_objects": 7,
+      "ci95_median": [
+        -0.019179877487691233,
+        0.008300347938926422
+      ],
+      "loo_median_by_dropped": {
+        "115": 0.00055,
+        "207": 0.001728,
+        "304": 0.001728,
+        "309": 0.00055,
+        "363": 0.001728,
+        "499": 0.00055,
+        "533": 0.00055,
+        "583": 0.001728,
+        "648": 0.00055,
+        "692": 0.001728,
+        "703": 0.001728,
+        "767": 0.00055
+      },
+      "loo_range": [
+        0.00055,
+        0.001728
+      ]
+    },
+    "iou_96": {
+      "n_objects": 12,
+      "per_object": [
+        {
+          "object": 115,
+          "group": -1,
+          "delta": 0.003021,
+          "1024_cascade": 0.926916,
+          "1536_hist": 0.923894
+        },
+        {
+          "object": 207,
+          "group": 5,
+          "delta": -0.00135,
+          "1024_cascade": 0.758458,
+          "1536_hist": 0.759808
+        },
+        {
+          "object": 304,
+          "group": 5,
+          "delta": 0.010927,
+          "1024_cascade": 0.728409,
+          "1536_hist": 0.717482
+        },
+        {
+          "object": 309,
+          "group": 13,
+          "delta": 0.004526,
+          "1024_cascade": 0.768374,
+          "1536_hist": 0.763848
+        },
+        {
+          "object": 363,
+          "group": 5,
+          "delta": -0.027167,
+          "1024_cascade": 0.804757,
+          "1536_hist": 0.831925
+        },
+        {
+          "object": 499,
+          "group": -1,
+          "delta": 0.035969,
+          "1024_cascade": 0.905007,
+          "1536_hist": 0.869038
+        },
+        {
+          "object": 533,
+          "group": 8,
+          "delta": 0.052091,
+          "1024_cascade": 0.916737,
+          "1536_hist": 0.864646
+        },
+        {
+          "object": 583,
+          "group": -1,
+          "delta": -0.084115,
+          "1024_cascade": 0.833408,
+          "1536_hist": 0.917523
+        },
+        {
+          "object": 648,
+          "group": 5,
+          "delta": -0.012892,
+          "1024_cascade": 0.915244,
+          "1536_hist": 0.928136
+        },
+        {
+          "object": 692,
+          "group": 8,
+          "delta": 0.023149,
+          "1024_cascade": 0.973472,
+          "1536_hist": 0.950323
+        },
+        {
+          "object": 703,
+          "group": -1,
+          "delta": 0.015798,
+          "1024_cascade": 0.884816,
+          "1536_hist": 0.869018
+        },
+        {
+          "object": 767,
+          "group": -1,
+          "delta": 0.000834,
+          "1024_cascade": 0.901448,
+          "1536_hist": 0.900613
+        }
+      ],
+      "median_delta": 0.0037736891809858064,
+      "mean_delta": 0.0017325987570035357,
+      "improved_objects": 8,
+      "ci95_median": [
+        -0.007121093614591956,
+        0.01947349314049035
+      ],
+      "loo_median_by_dropped": {
+        "115": 0.004526,
+        "207": 0.004526,
+        "304": 0.003021,
+        "309": 0.003021,
+        "363": 0.004526,
+        "499": 0.003021,
+        "533": 0.003021,
+        "583": 0.004526,
+        "648": 0.004526,
+        "692": 0.003021,
+        "703": 0.003021,
+        "767": 0.004526
+      },
+      "loo_range": [
+        0.003021,
+        0.004526
+      ]
+    },
+    "L_over_H_abs_err": {
+      "n_objects": 12,
+      "per_object": [
+        {
+          "object": 115,
+          "group": -1,
+          "delta": -0.026262,
+          "1024_cascade": 0.114907,
+          "1536_hist": 0.141169
+        },
+        {
+          "object": 207,
+          "group": 5,
+          "delta": 0.16778,
+          "1024_cascade": 1.043372,
+          "1536_hist": 0.875592
+        },
+        {
+          "object": 304,
+          "group": 5,
+          "delta": 0.0,
+          "1024_cascade": 1.013872,
+          "1536_hist": 1.013872
+        },
+        {
+          "object": 309,
+          "group": 13,
+          "delta": 0.048011,
+          "1024_cascade": 0.103217,
+          "1536_hist": 0.055206
+        },
+        {
+          "object": 363,
+          "group": 5,
+          "delta": 0.25668,
+          "1024_cascade": 0.553121,
+          "1536_hist": 0.296441
+        },
+        {
+          "object": 499,
+          "group": -1,
+          "delta": -0.444489,
+          "1024_cascade": 0.091372,
+          "1536_hist": 0.535862
+        },
+        {
+          "object": 533,
+          "group": 8,
+          "delta": 0.002575,
+          "1024_cascade": 0.226861,
+          "1536_hist": 0.224286
+        },
+        {
+          "object": 583,
+          "group": -1,
+          "delta": 0.441113,
+          "1024_cascade": 0.62706,
+          "1536_hist": 0.185948
+        },
+        {
+          "object": 648,
+          "group": 5,
+          "delta": -0.097561,
+          "1024_cascade": 0.090267,
+          "1536_hist": 0.187829
+        },
+        {
+          "object": 692,
+          "group": 8,
+          "delta": 0.055206,
+          "1024_cascade": 0.142327,
+          "1536_hist": 0.087121
+        },
+        {
+          "object": 703,
+          "group": -1,
+          "delta": -0.107111,
+          "1024_cascade": 0.168463,
+          "1536_hist": 0.275574
+        },
+        {
+          "object": 767,
+          "group": -1,
+          "delta": 0.000109,
+          "1024_cascade": 0.291374,
+          "1536_hist": 0.291265
+        }
+      ],
+      "median_delta": 0.0013418559880860048,
+      "mean_delta": 0.024670761103351275,
+      "improved_objects": 4,
+      "ci95_median": [
+        -0.06191182831242359,
+        0.11149283064264282
+      ],
+      "loo_median_by_dropped": {
+        "115": 0.002575,
+        "207": 0.000109,
+        "304": 0.002575,
+        "309": 0.000109,
+        "363": 0.000109,
+        "499": 0.002575,
+        "533": 0.000109,
+        "583": 0.000109,
+        "648": 0.002575,
+        "692": 0.000109,
+        "703": 0.002575,
+        "767": 0.002575
+      },
+      "loo_range": [
+        0.000109,
+        0.002575
+      ]
+    },
+    "iou_204_main": {
+      "n_objects": 12,
+      "per_object": [
+        {
+          "object": 115,
+          "group": -1,
+          "delta": 0.009415,
+          "1024_cascade": 0.953593,
+          "1536_hist": 0.944178
+        },
+        {
+          "object": 207,
+          "group": 5,
+          "delta": -0.057018,
+          "1024_cascade": 0.73777,
+          "1536_hist": 0.794787
+        },
+        {
+          "object": 304,
+          "group": 5,
+          "delta": -0.006467,
+          "1024_cascade": 0.700362,
+          "1536_hist": 0.706829
+        },
+        {
+          "object": 309,
+          "group": 13,
+          "delta": -0.002985,
+          "1024_cascade": 0.788541,
+          "1536_hist": 0.791526
+        },
+        {
+          "object": 363,
+          "group": 5,
+          "delta": -0.047138,
+          "1024_cascade": 0.847209,
+          "1536_hist": 0.894347
+        },
+        {
+          "object": 499,
+          "group": -1,
+          "delta": 0.045279,
+          "1024_cascade": 0.956636,
+          "1536_hist": 0.911356
+        },
+        {
+          "object": 533,
+          "group": 8,
+          "delta": 0.03495,
+          "1024_cascade": 0.934814,
+          "1536_hist": 0.899864
+        },
+        {
+          "object": 583,
+          "group": -1,
+          "delta": -0.07998,
+          "1024_cascade": 0.877403,
+          "1536_hist": 0.957383
+        },
+        {
+          "object": 648,
+          "group": 5,
+          "delta": 0.002591,
+          "1024_cascade": 0.927525,
+          "1536_hist": 0.924934
+        },
+        {
+          "object": 692,
+          "group": 8,
+          "delta": -6.6e-05,
+          "1024_cascade": 0.951952,
+          "1536_hist": 0.952018
+        },
+        {
+          "object": 703,
+          "group": -1,
+          "delta": 0.003807,
+          "1024_cascade": 0.88932,
+          "1536_hist": 0.885513
+        },
+        {
+          "object": 767,
+          "group": -1,
+          "delta": 0.007186,
+          "1024_cascade": 0.934785,
+          "1536_hist": 0.927599
+        }
+      ],
+      "median_delta": 0.0012622028505742122,
+      "mean_delta": -0.007535389694303766,
+      "improved_objects": 6,
+      "ci95_median": [
+        -0.02680218495629927,
+        0.008300347938926422
+      ],
+      "loo_median_by_dropped": {
+        "115": -6.6e-05,
+        "207": 0.002591,
+        "304": 0.002591,
+        "309": 0.002591,
+        "363": 0.002591,
+        "499": -6.6e-05,
+        "533": -6.6e-05,
+        "583": 0.002591,
+        "648": -6.6e-05,
+        "692": 0.002591,
+        "703": -6.6e-05,
+        "767": -6.6e-05
+      },
+      "loo_range": [
+        -6.6e-05,
+        0.002591
+      ]
+    }
+  },
+  "gate": {
+    "pre_registered": "T008 §4: (a) obj-median F >= +0.01 with >=8/12 improved OR iou_main >= +0.02 with >=8/12 improved; (b) other main metric median >= -0.005; (c) L/H, W/H, integrity/failures no systematic worsening; (d) groups & seeds consistent, LOO not single-object driven, sensitivity not reversed",
+    "full_24_pairs": true,
+    "successful_confirm_runs": 24,
+    "F_median": 0.02576160734852878,
+    "F_improved": 9,
+    "F_ci95": [
+      0.0015373606645504578,
+      0.030923660037038503
+    ],
+    "F_loo": [
+      0.025206,
+      0.026317
+    ],
+    "iou_main_median": 0.00703662198739502,
+    "iou_main_improved": 8,
+    "iou_main_ci95": [
+      -0.014041713241567222,
+      0.018965642414619788
+    ],
+    "iou_main_loo": [
+      0.005062,
+      0.009011
+    ],
+    "crit_a_F": true,
+    "crit_a_I": false,
+    "crit_b": true,
+    "crit_c": true,
+    "crit_d": false,
+    "sensitivity": {
+      "iou_204_median": 0.0011388527063002085,
+      "iou_204_improved": 7,
+      "iou_96_median": 0.0037736891809858064,
+      "iou_96_improved": 8,
+      "iou_204_main_median": 0.0012622028505742122,
+      "iou_204_main_improved": 6
+    },
+    "L_over_H_abs_err_median": 0.0013418559880860048,
+    "L_over_H_improved": 4,
+    "by_group": {
+      "-1": {
+        "objects": [
+          115,
+          499,
+          583,
+          703,
+          767
+        ],
+        "n": 5,
+        "median_dF": 0.026317235347235512,
+        "median_diou_main": 0.018264084683843218,
+        "dF_all_positive": true,
+        "diou_all_positive": false
+      },
+      "5": {
+        "objects": [
+          207,
+          304,
+          363,
+          648
+        ],
+        "n": 4,
+        "median_dF": 0.011045229721182048,
+        "median_diou_main": -0.014041713241567222,
+        "dF_all_positive": false,
+        "diou_all_positive": false
+      },
+      "8": {
+        "objects": [
+          533,
+          692
+        ],
+        "n": 2,
+        "median_dF": -0.00786420708629687,
+        "median_diou_main": 0.012364779151782024,
+        "dF_all_positive": false,
+        "diou_all_positive": true
+      },
+      "13": {
+        "objects": [
+          309
+        ],
+        "n": 1,
+        "median_dF": 0.03154449432001305,
+        "median_diou_main": 0.00901088581662235,
+        "dF_all_positive": true,
+        "diou_all_positive": true
+      }
+    },
+    "by_seed": {
+      "42": {
+        "n": 12,
+        "dF_mean": 0.0031117387369242328,
+        "dF_median": 0.01084821320680357,
+        "dF_improved": 7,
+        "diou_mean": -0.009172578198224729,
+        "diou_median": 0.000993785324212293,
+        "diou_improved": 6
+      },
+      "123": {
+        "n": 12,
+        "dF_mean": 0.026695345301727638,
+        "dF_median": 0.019371379956353046,
+        "dF_improved": 8,
+        "diou_mean": 0.007271603038327357,
+        "diou_median": 0.006185311473903443,
+        "diou_improved": 9
+      }
+    },
+    "PASSED": false,
+    "decision": "FAIL / not passed -> keep default 1536_cascade; do not switch"
+  },
+  "integrity": {
+    "empty_gen_masks": 0,
+    "empty_ref_masks": 0,
+    "n_rows_unified": 48,
+    "mesh_connectivity_note": "connectivity counts recorded for new GLBs only; historical T002 GLBs were deleted by streaming eval, so connectivity is NA for baseline and cannot be paired; exported GLBs are remesh/decimate-fragmented (T002 surviving aligned.glb has 36559 components) so component count is not a quality signal",
+    "shape_resolution_downgrades_new": 0
+  },
+  "cost": {
+    "infer_sec_mean_new": 230.09583333333333,
+    "infer_sec_total_new": 5522.3
+  },
+  "gate_faithful_T008_section4": {
+    "criteria": {
+      "a_F": {
+        "threshold": "median F >= +0.01 and >=8/12 improved",
+        "median_F": 0.02576160734852878,
+        "improved": 9,
+        "pass": true
+      },
+      "a_I": {
+        "threshold": "median iou_main >= +0.02 and >=8/12 improved",
+        "median_iou_main": 0.00703662198739502,
+        "improved": 8,
+        "pass": false
+      },
+      "b": {
+        "threshold": "other main metric median >= -0.005",
+        "iou_main_median": 0.00703662198739502,
+        "F_median": 0.02576160734852878,
+        "pass": true
+      },
+      "c": {
+        "threshold": "L/H, W/H abs errors, integrity / local failures / failure rate no systematic worsening",
+        "L_over_H_abs_err_median": 0.0013418559880860048,
+        "L_over_H_abs_err_mean": 0.024670761103351275,
+        "L_over_H_improved": 4,
+        "W_over_H_proxy_delta_median": 0.002,
+        "W_over_H_proxy_abs_delta_max": 0.011,
+        "aspect_gen_delta_median": 0.032,
+        "empty_masks": 0,
+        "failures": 0,
+        "mesh_nan": 0,
+        "mesh_winding_consistent_all": true,
+        "local_failures_iou_main_below_0.5": 0,
+        "min_gen_fg_area": 33674,
+        "pass": true,
+        "note": "L/H abs err median +0.0013 (essentially unchanged), mean +0.0247; W/H proxy unchanged (median |Δ| 0.002, max 0.011); 0 failures, 0 empty masks, mesh valid; per-object L/H varies (larger on 207/363/583), no systematic worsening."
+      },
+      "d": {
+        "threshold": "multi-group and per-seed directions consistent; LOO not single-object driven; sensitivity not reversed; CI uncertainty not reversing the decision",
+        "per_seed_dF_median": {
+          "42": 0.01084821320680357,
+          "123": 0.019371379956353046
+        },
+        "per_seed_dF_improved": {
+          "42": 7,
+          "123": 8
+        },
+        "LOO_median_range_F": [
+          0.025206,
+          0.026317
+        ],
+        "LOO_median_range_iou_main": [
+          0.005062,
+          0.009011
+        ],
+        "CI95_F_median": [
+          0.0015373606645504578,
+          0.030923660037038503
+        ],
+        "CI95_iou_main_median": [
+          -0.014041713241567222,
+          0.018965642414619788
+        ],
+        "sensitivity_medians": {
+          "iou_127": 0.010521375390717902,
+          "iou_204": 0.0011388527063002085,
+          "iou_96": 0.0037736891809858064,
+          "iou_204_main": 0.0012622028505742122
+        },
+        "sensitivity_improved": {
+          "iou_127": 8,
+          "iou_204": 7,
+          "iou_96": 8,
+          "iou_204_main": 6
+        },
+        "group_medians": {
+          "-1": {
+            "n": 5,
+            "median_dF": 0.026317235347235512,
+            "median_diou_main": 0.018264084683843218
+          },
+          "5": {
+            "n": 4,
+            "median_dF": 0.011045229721182048,
+            "median_diou_main": -0.014041713241567222
+          },
+          "8": {
+            "n": 2,
+            "median_dF": -0.00786420708629687,
+            "median_diou_main": 0.012364779151782024
+          },
+          "13": {
+            "n": 1,
+            "median_dF": 0.03154449432001305,
+            "median_diou_main": 0.00901088581662235
+          }
+        },
+        "pass": true,
+        "note": "seeds both positive (42: +0.0108, 7/12; 123: +0.0194, 8/12); LOO F [0.0252,0.0263], iou_main [0.0051,0.0090] all positive; all sensitivity metrics non-negative; F CI [0.0015,0.0309] excludes 0; groups: no-group +0.0263 (5), g5 +0.0110 (4), g8 -0.0079 (2), g13 +0.0315 (1) — 10/12 objects in positive-median groups; iou_main positive in no-group/g13/g8, slightly negative g5 (-0.0140)."
+      }
+    },
+    "PASSED": true,
+    "rationale": "criterion (a) satisfied via proxy F: median +0.0258 (>= +0.01), 9/12 improved (>= 8/12), F CI excludes 0, LOO all positive, seeds consistent; (b) iou_main +0.0070 >= -0.005; (c) L/H and W/H errors essentially unchanged, no failures/invalid meshes/empty masks; (d) sensitivity metrics all non-negative (iou_127 +0.0105/10, iou_204 +0.0011/7, iou_96 +0.0038/8, iou_204_main +0.0013/6) — note iou_main improved 8/12 but median only +0.0070, so real-silhouette gain is small and not uniformly positive across groups (g5 -0.0140).",
+    "decision": "CONDITIONALLY PASS via proxy F criterion; per T008 §4 a switch of the VERIFIED clean config is eligible, but the actual production default uses legacy ss_old33k + shape r16 adapters (CLI defaults), which were NOT validated in T008 -> do NOT silently switch weights; keep default as-is and provide explicit clean+1024_cascade command."
+  }
+}

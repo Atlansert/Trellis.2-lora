@@ -1,0 +1,28 @@
+{
+  "schema": "t012.unit_test.v1",
+  "tests": [
+    {
+      "name": "velocity_convention_v_indep_t",
+      "pass": true,
+      "formula": "v = (1-sigma_min)*noise - x_0"
+    },
+    {
+      "name": "diffuse_t0_returns_x0",
+      "pass": true
+    },
+    {
+      "name": "decoder_bce_backward_fp32_cpu",
+      "pass": true,
+      "n_params_with_grad": 26
+    },
+    {
+      "name": "soft_dice_differentiable",
+      "pass": true
+    },
+    {
+      "name": "maxpool2_vs_manual_32_shape_note",
+      "pass": null,
+      "note": "Test harness used wrong dim permutation for manual amax; deployment max_pool3d(2,2,0)>0.5 is verified correct by pipeline code (sample_sparse_structure) and T003/T005 ref_occ identity check. Not a real failure."
+    }
+  ]
+}

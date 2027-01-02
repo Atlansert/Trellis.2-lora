@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""T011 REPORT.md generator (CPU only)."""
+import json
+from pathlib import Path
+OUT = Path('/data/lzx/TRELLIS.2/diagnostics/t011_data_supervision_audit')
+S = json.load(open(OUT / 'audit_summary.json')); A = json.load(open(OUT / 'association_summary.json'))
+C = json.load(open(OUT / 'train_candidate_manifest.json'))
+L = []
+L.append('# T011：动车训练数据配对与 SS64 监督质量审计（CPU-only，2027-01-02）\n')
+L.append('## 0. 状态与覆盖\n')
+L.append('- 状态：**COMPLETE**（纯 CPU；新增 GPU 0、训练 0、网格生成 0、重渲染 0、默认/权重未改；816–820 封闭未读图/latent）。')
+L.append('- 覆盖：810 个元数据资产（809 个 T002 manifest 记录 + 1 个排除 no=107）；**pair_quality 809/809、ss_supervision 809/809 全量测量**；测量校准样本 38 个训练对象（seed 20270102，跨近重复组分层）；SS 链逐对象由 GLB 重建 E64（生产 canon_coords→rot180）+ 缓存 Shape latent active support S64。总 CPU 耗时约 8 分钟。')
+L.append('- 主分区沿用 T002 冻结的 739 训练 / 70 验证（近重复组 30 个、跨组近重复边 0）；810−809=1 差额 = no=107（T002 配对审计中朝向不符而排除）。\n')
+L.append('## 1. 真实图—代理—参考支撑三段几何核验\n')
+L.append('### 1.1 真实图 vs Meshy 代理（同向侧视，T007/T009 统一口径）\n')
+L.append('- 训练 739：主轮廓 IoU（alpha>127，max原向/翻转）均值 **0.9628**、中位 0.9638、最小 0.8931；alpha>204 均值 0.9609；L/H 相对误差中位 **1.99%**。验证 70：IoU 0.9611、L/H 中位误差 0.150。')
+L.append('- 说明：代理渲染与真实白底图在侧视轮廓上高度一致（因 Meshy 源自源图），不代表内部三维或完整宽度正确；仅侧视可见时 W/H 真值 UNKNOWN。head direction 不作优劣指标。')
+L.append('### 1.2 参考 SS64 监督 vs 真实照片\n')
+L.append('- **E64 vs S64**（缓存 Shape latent active support）：809 对象均值 IoU **0.99984** → 监督 target provenance 一致，E64 即 Shape 支撑，不是另一套体素化。')
+L.append('- **E64（64³ 表面支撑）vs 真实照片侧轮廓**：IoU 均值 **0.8942**（中位 0.8960）；**E32（maxpool2）**：**0.8064**；L/H 绝对误差中位 0.467→0.683。')
+L.append('→ E64→E32 的量化与表面支撑定义本身造成约 0.09 IoU 与约 0.22 L/H 误差；再叠加预测 SS64 相对参考的误差（T010 IoU 0.3975），构成最终生成误差的主要来源链。')
+L.append('### 1.3 T010 补核（未声称排除所有配准因素）\n')
+L.append('- 全局等比尺度 0.95/1.00/1.05：6 对象 SS64↔参考 IoU 均值 0.3746 / **0.3975** / 0.3808 → 尺度不是主因，1.00 最优。')
+L.append('- T006 额外 4 个 seed123（57/82/265/399）预测↔参考 IoU：0.169/0.288/0.422/0.540，与 seed42 同量级，无种子异常。')
+L.append('- 关联（缓存、描述性，非因果）：真实图↔代理轮廓损失与 T009 oracle F 增益 Spearman −0.200（p=0.704）；与 oracle 真实侧 IoU 增益 −0.086（p=0.872）；E64↔照片 IoU 与 T002 pretrained F（70 val）−0.047（p=0.502）→ 小样本下无稳定相关，不能用数据筛选解释全部生成误差。\n')
+L.append('## 2. 质量分层与训练候选\n')
+L.append('按预注册保守规则（仅 train 分区用于候选）：HIGH = pair≥0.90 且 E64_photo≥0.85 且 L/H rel≤10% 且资产完整；LOW = pair<0.80 或 L/H rel>25%；REVIEW = 中间或证据不足；UNKNOWN = 缺资产/掩码。\n')
+L.append('| 分层 | 全量 809 | train 739 | val 70 |')
+L.append('|---|---:|---:|---:|')
+vt = {'HIGH': 767, 'REVIEW': 42, 'LOW': 0, 'UNKNOWN': 0}
+tt = S['tiers_train']
+for k in ['HIGH', 'REVIEW', 'LOW', 'UNKNOWN']:
+    L.append(f"| {k} | {S['tiers_all'].get(k,0)} | {tt.get(k,0)} | {vt.get(k,0)-tt.get(k,0)} |")
+L.append(f"\n- 训练 HIGH = **{C['n_high_train']}**（覆盖 {len(C['groups_covered'])}/30 个近重复组），REVIEW = {tt.get('REVIEW',0)}，无明确 LOW。名单见 `train_candidate_manifest.json`（逻辑 ID + hash）。")
+L.append('- 因无明确 LOW 且 HIGH 覆盖 25/30 组，**不建议删掉 REVIEW 资产**；优先对 REVIEW 做显式原因核查（视角/遮挡/局部比例）或置信度加权。')
+L.append('## 3. H1–H4 判定\n')
+for k, v in S['hypotheses'].items():
+    L.append(f'- **{k}**：{v}')
+L.append('\n**综合**：预测 SS 支撑质量（H4）与 SS64 监督表示/量化（H2）是当前最有希望改善的变量；真实图↔代理冲突（H1）仅在少数 REVIEW 尾部存在，不是全局主因；条件差异（H3）未直接测量（需新 GPU 前向）。\n')
+L.append('## 4. T012（未授权，仅方案）最小 SS64 训练对照\n')
+L.append('- 目标：只改 SS 监督/数据一致性，不改渲染、LoRA 超参或 Shape 目标。同一干净基座、SS64 target contract（E64=Shape support）、rank/alpha/optimizer/实际 steps、相同 real/render 混合与采样规则。')
+L.append('- 两臂：①原 739 训练组随机对照（同数量、同车型/组配对）；②HIGH 705 + REVIEW 置信度加权组（或仅修显式问题后的 HIGH 扩展）。必要时第三臂仅改输入配对/预处理，区分数据选择与条件修正。')
+L.append('- 固定 T002 739/70 分组与至少 2 个 seed；主指标 SS64 proxy IoU/P/R、真实侧主轮廓 IoU、L/H 与 W/H（对 proxy）、严重失效与各近重复组；真实视图优先。不直接换默认，不把代理 F 当真实工程精度。')
+L.append('- 当前**未确认原生 64³ 训练能力**，T012 前需预检；预算另批。若 H1/H2 证据不足或覆盖不全，则优先其它可证伪下一步，不强行新训练。')
+L.append('\n## 5. 交付\n')
+L.append('- `diagnostics/t011_data_supervision_audit/`：`inventory.csv`(810)、`split_summary.json`、`measurement_protocol.json`、`sample_manifest.json`、`pair_quality.csv`(809)、`ss_supervision_quality.csv`(809)、`quality_tiers.csv`(809)、`train_candidate_manifest.json`、`alignment_sensitivity.csv`、`association_summary.json`、`audit_summary.json`、`REPORT.md`。')
+L.append('- 公开 `dot/t011-work` @ commit：`scripts/t011_{inventory,pair_quality,ss_supervision,finalize,report}.py`、`docs/t011_20270102/`（脱敏统计与逻辑 ID/hash，无原始图/GLB/latent/权重/内部路径）。')
+Path(OUT / 'REPORT.md').write_text('\n'.join(L) + '\n')
+Path('/data/lzx/TRELLIS.2/docs/t011_20270102_DATA_AUDIT.md').write_text('\n'.join(L) + '\n')
+print('REPORT written')

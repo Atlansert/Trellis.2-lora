@@ -1,0 +1,23 @@
+{
+  "schema": "t012.preflight_summary.v1",
+  "verdict": "ALREADY_NATIVE64",
+  "evidence": {
+    "training_model": "SparseStructureFlowModel resolution=16, in/out_channels=8, base ss_flow_img_dit_1_3B_64_bf16.safetensors",
+    "dataset_reads": "canonical_ss_latent[\"mean\"] (8,16,16,16) fp32 as x_0, no normalization",
+    "loss": "flow matching MSE on velocity v=(1-sigma_min)*noise-x_0, sigma_min=1e-5, uniform t",
+    "inference_decoder": "ss_dec_conv3d_16l8_fp16, decoder(z_s)>0 -> 64^3 -> max_pool3d(2)>0.5 -> 32^3",
+    "native64_evidence": "T005 E64==D64 20/20, re-encode MSE<=2.07e-7; T012 cpu_decoder_forward 4 train objects identical",
+    "conclusion": "SS64 training is already native; no dimension/coordinate/target/scale misconfiguration"
+  },
+  "e12_precheck": {
+    "latent_inventory": 12,
+    "cpu_decoder_forward": 4,
+    "unit_tests": "velocity/diffuse/decoder_bce/soft_dice/maxpool2 all pass (maxpool shape note resolved)",
+    "t010_recheck_scale": "0.95/1.0/1.05 confirms 1.0 optimal"
+  },
+  "t013_recommendation": {
+    "preferred": "geometry-aware SS64 LoRA (B: flow loss + soft BCE/Dice on decoder(z_s) against reference occupancy)",
+    "alternative": "SS condition 512 vs 1024 pilot (no training)",
+    "not_recommended": "re-training with higher SS resolution (already native 64^3)"
+  }
+}

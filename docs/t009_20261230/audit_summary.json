@@ -1,0 +1,658 @@
+{
+  "schema": "t010.audit_summary.v1",
+  "cpu_only": true,
+  "new_gpu_calls": 0,
+  "main6_objects": [
+    19,
+    57,
+    82,
+    111,
+    265,
+    399
+  ],
+  "calibration": [
+    19,
+    82,
+    265
+  ],
+  "frozen_check": [
+    57,
+    111,
+    399
+  ],
+  "seed123_sensitivity": [
+    [
+      19,
+      123
+    ],
+    [
+      111,
+      123
+    ]
+  ],
+  "t006_dedup": [
+    {
+      "object": 19,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "c410a1cb97ddb055"
+    },
+    {
+      "object": 57,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "cef05205a0aadae2"
+    },
+    {
+      "object": 82,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "9141421335f622fe"
+    },
+    {
+      "object": 111,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "e1657110d2d288ce"
+    },
+    {
+      "object": 265,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "5e957416817fdac7"
+    },
+    {
+      "object": 399,
+      "seed": 42,
+      "t006_match": true,
+      "pred_occ64_sha16": "ec3d3ea3a99bf3f6"
+    },
+    {
+      "object": 19,
+      "seed": 123,
+      "t006_match": true,
+      "pred_occ64_sha16": "32cd4348d0ed24e2"
+    },
+    {
+      "object": 111,
+      "seed": 123,
+      "t006_match": true,
+      "pred_occ64_sha16": "b25aad4ae0267057"
+    }
+  ],
+  "t006_extra_seed123": [
+    {
+      "object": 57,
+      "seed": 123,
+      "occ64_sha16": "ead71bf7f969f8ea",
+      "logits_sha16": "31c08eb2c18f5e5e"
+    },
+    {
+      "object": 82,
+      "seed": 123,
+      "occ64_sha16": "c77fe73a621e5b9f",
+      "logits_sha16": "38e4beab2f2a0df5"
+    },
+    {
+      "object": 265,
+      "seed": 123,
+      "occ64_sha16": "528cbf94f085dea1",
+      "logits_sha16": "1985f4a8c7850c4a"
+    },
+    {
+      "object": 399,
+      "seed": 123,
+      "occ64_sha16": "214f0ed4faefdc48",
+      "logits_sha16": "4f48b756f7fa674f"
+    }
+  ],
+  "logits_saturated": true,
+  "identity_check_main6": {
+    "mean_P64_count": 5084.0,
+    "mean_R64_count": 2995.5,
+    "mean_64_iou": 0.4274494342761549,
+    "mean_64_precision": 0.4831494172982706,
+    "mean_64_recall": 0.7857719726360106,
+    "mean_32_iou": 0.6292602525421835,
+    "mean_64_count_ratio": 1.437300042077637,
+    "mean_64_tol1_prec": 0.8802868336287594,
+    "mean_64_tol1_rec": 0.997131588382933,
+    "mean_64_tol2_prec": 0.9848336615187148,
+    "mean_64_tol2_rec": 1.0
+  },
+  "alignment_sensitivity_mean_iou": {
+    "canonical": 0.3975,
+    "rot180_y": 0.3229,
+    "shift_-1_0_0": 0.3543,
+    "shift_0_-1_0": 0.378,
+    "shift_0_0_-1": 0.3143,
+    "shift_0_0_1": 0.2516,
+    "shift_0_1_0": 0.3911,
+    "shift_1_0_0": 0.3554
+  },
+  "region_by_object": {
+    "19": {
+      "rear15_low": {
+        "FP": 49,
+        "FN": 23,
+        "P": 135,
+        "R": 109
+      },
+      "rear15_mid": {
+        "FP": 70,
+        "FN": 12,
+        "P": 166,
+        "R": 108
+      },
+      "rear15_high": {
+        "FP": 14,
+        "FN": 0,
+        "P": 36,
+        "R": 22
+      },
+      "mid70_low": {
+        "FP": 285,
+        "FN": 99,
+        "P": 1194,
+        "R": 1008
+      },
+      "mid70_mid": {
+        "FP": 456,
+        "FN": 184,
+        "P": 720,
+        "R": 448
+      },
+      "mid70_high": {
+        "FP": 325,
+        "FN": 202,
+        "P": 858,
+        "R": 735
+      },
+      "front15_low": {
+        "FP": 69,
+        "FN": 0,
+        "P": 304,
+        "R": 235
+      },
+      "front15_mid": {
+        "FP": 104,
+        "FN": 32,
+        "P": 190,
+        "R": 118
+      },
+      "front15_high": {
+        "FP": 68,
+        "FN": 32,
+        "P": 220,
+        "R": 184
+      }
+    },
+    "57": {
+      "rear15_low": {
+        "FP": 86,
+        "FN": 110,
+        "P": 178,
+        "R": 202
+      },
+      "rear15_mid": {
+        "FP": 163,
+        "FN": 123,
+        "P": 243,
+        "R": 203
+      },
+      "rear15_high": {
+        "FP": 4,
+        "FN": 12,
+        "P": 30,
+        "R": 38
+      },
+      "mid70_low": {
+        "FP": 646,
+        "FN": 615,
+        "P": 1096,
+        "R": 1065
+      },
+      "mid70_mid": {
+        "FP": 1405,
+        "FN": 485,
+        "P": 1405,
+        "R": 485
+      },
+      "mid70_high": {
+        "FP": 856,
+        "FN": 635,
+        "P": 1240,
+        "R": 1019
+      },
+      "front15_low": {
+        "FP": 128,
+        "FN": 162,
+        "P": 254,
+        "R": 288
+      },
+      "front15_mid": {
+        "FP": 246,
+        "FN": 134,
+        "P": 282,
+        "R": 170
+      },
+      "front15_high": {
+        "FP": 220,
+        "FN": 192,
+        "P": 306,
+        "R": 278
+      }
+    },
+    "82": {
+      "rear15_low": {
+        "FP": 34,
+        "FN": 34,
+        "P": 118,
+        "R": 118
+      },
+      "rear15_mid": {
+        "FP": 47,
+        "FN": 4,
+        "P": 171,
+        "R": 128
+      },
+      "rear15_high": {
+        "FP": 6,
+        "FN": 0,
+        "P": 6,
+        "R": 0
+      },
+      "mid70_low": {
+        "FP": 653,
+        "FN": 369,
+        "P": 1058,
+        "R": 774
+      },
+      "mid70_mid": {
+        "FP": 580,
+        "FN": 48,
+        "P": 1060,
+        "R": 528
+      },
+      "mid70_high": {
+        "FP": 156,
+        "FN": 11,
+        "P": 775,
+        "R": 630
+      },
+      "front15_low": {
+        "FP": 113,
+        "FN": 60,
+        "P": 254,
+        "R": 201
+      },
+      "front15_mid": {
+        "FP": 120,
+        "FN": 2,
+        "P": 276,
+        "R": 158
+      },
+      "front15_high": {
+        "FP": 72,
+        "FN": 0,
+        "P": 230,
+        "R": 158
+      }
+    },
+    "111": {
+      "rear15_low": {
+        "FP": 290,
+        "FN": 14,
+        "P": 434,
+        "R": 158
+      },
+      "rear15_mid": {
+        "FP": 228,
+        "FN": 94,
+        "P": 264,
+        "R": 130
+      },
+      "rear15_high": {
+        "FP": 290,
+        "FN": 4,
+        "P": 290,
+        "R": 4
+      },
+      "mid70_low": {
+        "FP": 1125,
+        "FN": 76,
+        "P": 1967,
+        "R": 918
+      },
+      "mid70_mid": {
+        "FP": 846,
+        "FN": 296,
+        "P": 1033,
+        "R": 483
+      },
+      "mid70_high": {
+        "FP": 754,
+        "FN": 286,
+        "P": 1220,
+        "R": 752
+      },
+      "front15_low": {
+        "FP": 139,
+        "FN": 84,
+        "P": 324,
+        "R": 269
+      },
+      "front15_mid": {
+        "FP": 174,
+        "FN": 68,
+        "P": 218,
+        "R": 112
+      },
+      "front15_high": {
+        "FP": 8,
+        "FN": 198,
+        "P": 8,
+        "R": 198
+      }
+    },
+    "265": {
+      "rear15_low": {
+        "FP": 119,
+        "FN": 34,
+        "P": 233,
+        "R": 148
+      },
+      "rear15_mid": {
+        "FP": 99,
+        "FN": 2,
+        "P": 211,
+        "R": 114
+      },
+      "rear15_high": {
+        "FP": 6,
+        "FN": 0,
+        "P": 10,
+        "R": 4
+      },
+      "mid70_low": {
+        "FP": 887,
+        "FN": 346,
+        "P": 1448,
+        "R": 907
+      },
+      "mid70_mid": {
+        "FP": 851,
+        "FN": 124,
+        "P": 1118,
+        "R": 391
+      },
+      "mid70_high": {
+        "FP": 575,
+        "FN": 24,
+        "P": 1219,
+        "R": 668
+      },
+      "front15_low": {
+        "FP": 125,
+        "FN": 62,
+        "P": 322,
+        "R": 259
+      },
+      "front15_mid": {
+        "FP": 162,
+        "FN": 36,
+        "P": 238,
+        "R": 112
+      },
+      "front15_high": {
+        "FP": 130,
+        "FN": 18,
+        "P": 298,
+        "R": 186
+      }
+    },
+    "399": {
+      "rear15_low": {
+        "FP": 114,
+        "FN": 31,
+        "P": 278,
+        "R": 195
+      },
+      "rear15_mid": {
+        "FP": 56,
+        "FN": 9,
+        "P": 205,
+        "R": 158
+      },
+      "rear15_high": {
+        "FP": 1,
+        "FN": 2,
+        "P": 12,
+        "R": 13
+      },
+      "mid70_low": {
+        "FP": 467,
+        "FN": 70,
+        "P": 1594,
+        "R": 1197
+      },
+      "mid70_mid": {
+        "FP": 720,
+        "FN": 165,
+        "P": 1047,
+        "R": 492
+      },
+      "mid70_high": {
+        "FP": 249,
+        "FN": 87,
+        "P": 1060,
+        "R": 898
+      },
+      "front15_low": {
+        "FP": 103,
+        "FN": 6,
+        "P": 412,
+        "R": 315
+      },
+      "front15_mid": {
+        "FP": 152,
+        "FN": 45,
+        "P": 267,
+        "R": 160
+      },
+      "front15_high": {
+        "FP": 64,
+        "FN": 42,
+        "P": 236,
+        "R": 214
+      }
+    }
+  },
+  "candidate_calibration": {
+    "C_photo_m1": {
+      "deleted_med": 0.0,
+      "dIoU": 0.0,
+      "dPrecision": 0.0,
+      "dRecall": 0.0,
+      "dPhotoMain": 0.0
+    },
+    "C_photo_m2": {
+      "deleted_med": 0.0,
+      "dIoU": 0.0,
+      "dPrecision": 0.0,
+      "dRecall": 0.0,
+      "dPhotoMain": 0.0
+    },
+    "drop_cc_16_26": {
+      "deleted_med": 0.0,
+      "dIoU": 0.0,
+      "dPrecision": 0.0,
+      "dRecall": 0.0,
+      "dPhotoMain": 0.0
+    },
+    "drop_cc_16_6": {
+      "deleted_med": 0.0,
+      "dIoU": 0.0,
+      "dPrecision": 0.0,
+      "dRecall": 0.0,
+      "dPhotoMain": 0.0
+    },
+    "drop_cc_4_26": {
+      "deleted_med": 0.0,
+      "dIoU": 0.0,
+      "dPrecision": 0.0,
+      "dRecall": 0.0,
+      "dPhotoMain": 0.0
+    },
+    "drop_cc_4_6": {
+      "deleted_med": 0.0,
+      "dIoU": 0.0,
+      "dPrecision": 0.0,
+      "dRecall": 0.0,
+      "dPhotoMain": 0.0
+    },
+    "drop_low_0.1": {
+      "deleted_med": 408.0,
+      "dIoU": -0.013563234930299983,
+      "dPrecision": 0.009826746492293759,
+      "dRecall": -0.06875631951466121,
+      "dPhotoMain": 0.00302288409845175
+    },
+    "thr_0.5": {
+      "deleted_med": 0.0,
+      "dIoU": 0.0,
+      "dPrecision": 0.0,
+      "dRecall": 0.0,
+      "dPhotoMain": 0.0
+    },
+    "thr_1": {
+      "deleted_med": 0.0,
+      "dIoU": 0.0,
+      "dPrecision": 0.0,
+      "dRecall": 0.0,
+      "dPhotoMain": 0.0
+    },
+    "thr_2": {
+      "deleted_med": 3.0,
+      "dIoU": -0.00021561017680038486,
+      "dPrecision": -0.00010169886400357431,
+      "dRecall": -0.00037105751391464104,
+      "dPhotoMain": 0.0
+    },
+    "thr_4": {
+      "deleted_med": 4.0,
+      "dIoU": -0.00021561017680038486,
+      "dPrecision": -6.439506982836019e-05,
+      "dRecall": -0.0007171029042667421,
+      "dPhotoMain": 0.0
+    }
+  },
+  "candidate_frozen_gate": {
+    "C_photo_m1": {
+      "frozen_med_dIoU": 0.0,
+      "frozen_improved": 1,
+      "frozen_med_dPrecision": 0.0,
+      "frozen_med_dRecall": 0.0,
+      "worst_recall_drop": 0.0,
+      "frozen_med_dPhotoMain": 0.0,
+      "passed": false
+    },
+    "C_photo_m2": {
+      "frozen_med_dIoU": 0.0,
+      "frozen_improved": 1,
+      "frozen_med_dPrecision": 0.0,
+      "frozen_med_dRecall": 0.0,
+      "worst_recall_drop": 0.0,
+      "frozen_med_dPhotoMain": 0.0,
+      "passed": false
+    },
+    "drop_cc_16_26": {
+      "frozen_med_dIoU": 0.0,
+      "frozen_improved": 0,
+      "frozen_med_dPrecision": 0.0,
+      "frozen_med_dRecall": 0.0,
+      "worst_recall_drop": 0.0,
+      "frozen_med_dPhotoMain": 0.0,
+      "passed": false
+    },
+    "drop_cc_16_6": {
+      "frozen_med_dIoU": 0.0,
+      "frozen_improved": 0,
+      "frozen_med_dPrecision": 0.0,
+      "frozen_med_dRecall": 0.0,
+      "worst_recall_drop": 0.0,
+      "frozen_med_dPhotoMain": 0.0,
+      "passed": false
+    },
+    "drop_cc_4_26": {
+      "frozen_med_dIoU": 0.0,
+      "frozen_improved": 0,
+      "frozen_med_dPrecision": 0.0,
+      "frozen_med_dRecall": 0.0,
+      "worst_recall_drop": 0.0,
+      "frozen_med_dPhotoMain": 0.0,
+      "passed": false
+    },
+    "drop_cc_4_6": {
+      "frozen_med_dIoU": 0.0,
+      "frozen_improved": 0,
+      "frozen_med_dPrecision": 0.0,
+      "frozen_med_dRecall": 0.0,
+      "worst_recall_drop": 0.0,
+      "frozen_med_dPhotoMain": 0.0,
+      "passed": false
+    },
+    "drop_low_0.1": {
+      "frozen_med_dIoU": -0.027862642215746025,
+      "frozen_improved": 0,
+      "frozen_med_dPrecision": -0.016013760225948026,
+      "frozen_med_dRecall": -0.07056562328390992,
+      "worst_recall_drop": -0.09060846560846558,
+      "frozen_med_dPhotoMain": -0.007686459195553774,
+      "passed": false
+    },
+    "thr_0.5": {
+      "frozen_med_dIoU": 0.0,
+      "frozen_improved": 0,
+      "frozen_med_dPrecision": 0.0,
+      "frozen_med_dRecall": 0.0,
+      "worst_recall_drop": -0.00027457440966505153,
+      "frozen_med_dPhotoMain": 0.0,
+      "passed": false
+    },
+    "thr_1": {
+      "frozen_med_dIoU": 0.0,
+      "frozen_improved": 1,
+      "frozen_med_dPrecision": 0.0,
+      "frozen_med_dRecall": 0.0,
+      "worst_recall_drop": -0.00027457440966505153,
+      "frozen_med_dPhotoMain": 0.0,
+      "passed": false
+    },
+    "thr_2": {
+      "frozen_med_dIoU": 7.998319848734337e-05,
+      "frozen_improved": 3,
+      "frozen_med_dPrecision": 0.0001139833129986112,
+      "frozen_med_dRecall": 0.0,
+      "worst_recall_drop": -0.00027457440966505153,
+      "frozen_med_dPhotoMain": 0.0,
+      "passed": false
+    },
+    "thr_4": {
+      "frozen_med_dIoU": 4.549897805028458e-05,
+      "frozen_improved": 2,
+      "frozen_med_dPrecision": 0.0001139833129986112,
+      "frozen_med_dRecall": 0.0,
+      "worst_recall_drop": -0.0008237232289950436,
+      "frozen_med_dPhotoMain": 0.0,
+      "passed": false
+    }
+  },
+  "frozen_candidate": {
+    "candidate": "NONE",
+    "status": "NO_CANDIDATE_PASSED",
+    "reason": "logits saturated (t<=1 deletes 0 voxels; t>=2 deletes <=4/5133); small-island pruning deletes 0 voxels (FP are body-connected); drop_low_0.1 and photo-mask constraint lose recall or fail to reduce FP; no candidate meets frozen gate (3D IoU >=+0.02, precision >=+0.03, recall drop <=0.02, real-silhouette >=-0.005)"
+  },
+  "conclusion": "Predicted SS64 error is body-connected over-expansion + misalignment, not isolated noise; decoder logits are saturated so no deployable lightweight threshold/island pruning fix exists without reference shape. Recommend next round target SS supervision / condition alignment rather than pruning.",
+  "recommend_T011": "No T011 Shape verification for a pruning candidate (frozen candidate = NONE). If pursuing 64^3 direct path, next step must improve predicted SS support quality at the supervision/condition level, then verify with a new paired Shape experiment."
+}
